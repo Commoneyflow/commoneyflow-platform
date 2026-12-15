@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COMMONEYFLOW — Dashboard & AI Execution</title>
+  <style>
+    :root {
+      --dark-blue: #050b16;
+      --dark-blue-2: #0a162c;
+      --card-blue: #0d1d38;
+      --blue: #2563eb;
+      --bright-blue: #0ea5e9;
+      --gold: #facc15;
+      --yellow: #fde047;
+      --green: #16a34a;
+      --bright-green: #22c55e;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: #1e3a66;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(14, 165, 233, 0.22), transparent 42%),
+        radial-gradient(circle at top left, rgba(250, 204, 21, 0.14), transparent 38%),
+        var(--dark-blue);
+      color: var(--text);
+      padding: 14px;
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Banner */
+    .topbar {
+      background: linear-gradient(125deg, #0b1f44 0%, #1d4ed8 52%, #0284c7 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.25);
+    }
+
+    .brand-title {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      color: var(--yellow);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: #e0f2fe;
+      margin-top: 3px;
+    }
+
+    .status-pill {
+      background: rgba(5, 11, 22, 0.72);
+      border: 1.5px solid var(--bright-green);
+      color: var(--bright-green);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--bright-green);
+      box-shadow: 0 0 8px var(--bright-green);
+    }
+
+    /* Quick Options / Navigation Strip */
+    .options-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .opt-btn {
+      background: var(--dark-blue-2);
+      color: var(--muted);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--bright-blue);
+      color: #ffffff;
+    }
+
+    .opt-btn.active {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--yellow) 100%);
+      color: var(--dark-blue);
+      border-color: var(--yellow);
+      box-shadow: 0 6px 18px rgba(250, 204, 21, 0.28);
+    }
+
+    /* KPI / Dashboard Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: linear-gradient(180deg, var(--card-blue) 0%, var(--dark-blue-2) 100%);
+      border: 1.5px solid var(--bright-blue);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .kpi-card.gold-border {
+      border-color: var(--gold);
+    }
+
+    .kpi-card.green-border {
+      border-color: var(--bright-green);
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 900;
+      margin-top: 4px;
+      color: var(--yellow);
+    }
+
+    .kpi-value.green-txt {
+      color: var(--bright-green);
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Main Panels */
+    .main-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, var(--card-blue) 0%, var(--dark-blue-2) 100%);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 16px;
+    }
+
+    .panel-title {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tag-blue {
+      background: rgba(14, 165, 233, 0.2);
+      border: 1px solid var(--bright-blue);
+      color: #7dd3fc;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #bae6fd;
+      margin: 8px 0 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--dark-blue);
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    textarea {
+      min-height: 74px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    button.action-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button.action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-bright-blue {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--bright-blue) 100%);
+      color: #ffffff;
+      border: 1px solid #7dd3fc;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--yellow) 100%);
+      color: var(--dark-blue);
+    }
+
+    .btn-bright-green {
+      background: linear-gradient(135deg, var(--green) 0%, var(--bright-green) 100%);
+      color: #04150b;
+      border: 1px solid #86efac;
+    }
+
+    .btn-red {
+      background: linear-gradient(135deg, #dc2626 0%, var(--red) 100%);
+      color: #ffffff;
+      border: 1px solid #fca5a5;
+    }
+
+    .signal-card {
+      margin-top: 12px;
+      background: var(--dark-blue);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-row {
+      background: var(--dark-blue);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--bright-blue);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-buy {
+      background: rgba(34, 197, 94, 0.18);
+      color: var(--bright-green);
+      border: 1px solid var(--bright-green);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .pill-sell {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid var(--red);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .disclaimer {
+      font-size: 12px;
+      color: #fde047;
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+
+    .section-hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="topbar">
+      <div>
+        <div class="brand-title">
+          <span>&#9889; COMMONEYFLOW</span>
+        </div>
+        <div class="brand-sub">AI Chart Analysis, Risk Guard &amp; MT4/MT5 Bridge</div>
+      </div>
+      <div id="mt5StatusPill" class="status-pill">
+        <span class="dot"></span>
+        <span id="mt5StatusText">MT5: DEMO / Ready</span>
+      </div>
+    </header>
+
+    <!-- Options / Navigation -->
+    <nav class="options-bar" aria-label="Dashboard Options">
+      <button type="button" class="opt-btn active" data-tab="all">Dashboard Yote</button>
+      <button type="button" class="opt-btn" data-tab="analysis">Chart &amp; AI Signal</button>
+      <button type="button" class="opt-btn" data-tab="mt5">MT5 &amp; Risk Guard</button>
+      <button type="button" class="opt-btn" data-tab="auto">Auto-Trader</button>
+      <button type="button" class="opt-btn" data-tab="history">History</button>
+    </nav>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid">
+      <div class="kpi-card gold-border">
+        <div class="kpi-label">Account Balance</div>
+        <div id="kpiBalance" class="kpi-value">$10,000.00</div>
+        <div id="kpiMode" class="kpi-sub">Mode: DEMO</div>
+      </div>
+      <div class="kpi-card green-border">
+        <div class="kpi-label">Equity &amp; Floating</div>
+        <div id="kpiEquity" class="kpi-value green-txt">$10,000.00</div>
+        <div id="kpiFloating" class="kpi-sub">Floating P/L: $0.00</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Risk Guard</div>
+        <div id="kpiRisk" class="kpi-value">1.0% / 3.0%</div>
+        <div class="kpi-sub">Max Trade / Max Daily Loss</div>
+      </div>
+      <div class="kpi-card gold-border">
+        <div class="kpi-label">Auto-Trader</div>
+        <div id="kpiAuto" class="kpi-value">OFF</div>
+        <div id="kpiAutoPair" class="kpi-sub">XAUUSD • 1H</div>
+      </div>
+    </section>
+
+    <!-- Main Panels -->
+    <section class="main-grid">
+      <!-- MT5 & Risk Guard -->
+      <div id="panel-mt5" class="panel">
+        <h2 class="panel-title">
+          <span>MT5 Connection &amp; Risk Guard</span>
+          <span class="tag-blue">Bridge</span>
+        </h2>
+
+        <label for="mt5Login">MT5 Login</label>
+        <input id="mt5Login" type="text" placeholder="Mfano: 50123456" />
+
+        <label for="mt5Server">MT5 Server</label>
+        <input id="mt5Server" type="text" placeholder="Mfano: MetaQuotes-Demo" />
+
+        <div class="row-2">
+          <div>
+            <label for="mt5Mode">Account Mode</label>
+            <select id="mt5Mode">
+              <option value="DEMO">DEMO</option>
+              <option value="LIVE">LIVE</option>
+            </select>
+          </div>
+          <div>
+            <label for="maxOpenInput">Max Open Trades</label>
+            <input id="maxOpenInput" type="number" min="1" max="20" value="3" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="riskPctInput">Max Risk / Trade (%)</label>
+            <input id="riskPctInput" type="number" step="0.1" value="1.0" />
+          </div>
+          <div>
+            <label for="dailyLossInput">Max Daily Loss (%)</label>
+            <input id="dailyLossInput" type="number" step="0.5" value="3.0" />
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" id="connectMt5Btn" class="action-btn btn-bright-blue">Unganisha MT5</button>
+          <button type="button" id="saveRiskBtn" class="action-btn btn-gold">Hifadhi Risk Guard</button>
+        </div>
+
+        <div class="disclaimer">
+          Hakuna mfumo unaohakikisha faida bila hasara. Tumia <strong>DEMO</strong> kwanza na weka mipaka ya hatari kabla ya akaunti ya LIVE.
+        </div>
+      </div>
+
+      <!-- Chart Analysis & Auto-Trader -->
+      <div id="panel-analysis" class="panel">
+        <h2 class="panel-title">
+          <span>Chart Analysis &amp; Execution</span>
+          <span class="tag-blue">Signals</span>
+        </h2>
+
+        <div class="row-2">
+          <div>
+            <label for="symbolInput">Symbol</label>
+            <input id="symbolInput" type="text" value="XAUUSD" />
+          </div>
+          <div>
+            <label for="tfInput">Timeframe</label>
+            <select id="tfInput">
+              <option value="M15">M15</option>
+              <option value="1H" selected>1H</option>
+              <option value="4H">4H</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="candlesInput">Mishumaa ya Soko (JSON: open, high, low, close)</label>
+        <textarea id="candlesInput">[{"open":2650,"high":2658,"low":2646,"close":2655},{"open":2655,"high":2662,"low":2651,"close":2659},{"open":2659,"high":2665,"low":2654,"close":2661},{"open":2661,"high":2668,"low":2657,"close":2664},{"open":2664,"high":2670,"low":2660,"close":2667},{"open":2667,"high":2672,"low":2661,"close":2665},{"open":2665,"high":2669,"low":2658,"close":2662},{"open":2662,"high":2666,"low":2655,"close":2660},{"open":2660,"high":2668,"low":2657,"close":2666},{"open":2666,"high":2674,"low":2662,"close":2671}]</textarea>
+
+        <div class="btn-group">
+          <button type="button" id="analyzeBtn" class="action-btn btn-gold">Chambua Soko</button>
+          <button type="button" id="buyBtn" class="action-btn btn-bright-green">BUY Oda</button>
+          <button type="button" id="sellBtn" class="action-btn btn-red">SELL Oda</button>
+        </div>
+
+        <div id="panel-auto" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <strong style="color:var(--yellow);font-size:13.5px;">Auto-Trader Mode</strong>
+            <button type="button" id="toggleAutoBtn" class="action-btn btn-bright-blue" style="padding:7px 12px;font-size:12px;">
+              Washa / Zima Auto-Trader
+            </button>
+          </div>
+        </div>
+
+        <div id="signalBox" class="signal-card">
+          Bonyeza <strong>Chambua Soko</strong> ili kuona mwelekeo, Entry, Stop Loss, Take Profit, na lot inayopendekezwa.
+        </div>
+      </div>
+    </section>
+
+    <!-- History Panel -->
+    <section id="panel-history" class="panel">
+      <h2 class="panel-title">
+        <span>History ya Uchambuzi</span>
+        <span class="tag-blue">Records</span>
+      </h2>
+      <div id="historyContainer" class="history-list">
+        <div class="history-row">Hakuna uchambuzi uliorekodiwa bado.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let latestAnalysis = null;
+    let autoEnabled = false;
+
+    // Tab switching for Dashboard & Options
+    document.querySelectorAll(".opt-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.getAttribute("data-tab");
+
+        const mt5Panel = document.getElementById("panel-mt5");
+        const analysisPanel = document.getElementById("panel-analysis");
+        const historyPanel = document.getElementById("panel-history");
+
+        mt5Panel.classList.remove("section-hidden");
+        analysisPanel.classList.remove("section-hidden");
+        historyPanel.classList.remove("section-hidden");
+
+        if (tab === "mt5") {
+          analysisPanel.classList.add("section-hidden");
+          historyPanel.classList.add("section-hidden");
+        } else if (tab === "analysis" || tab === "auto") {
+          mt5Panel.classList.add("section-hidden");
+          historyPanel.classList.add("section-hidden");
+        } else if (tab === "history") {
+          mt5Panel.classList.add("section-hidden");
+          analysisPanel.classList.add("section-hidden");
+        }
+      });
+    });
+
+    async function loadStatus() {
+      try {
+        const res = await fetch("/api/commoneyflow/status");
+        const data = await res.json();
+        if (!data.ok) return;
+
+        const acc = data.mt5Account || {};
+        const risk = data.riskConfig || {};
+        const auto = data.autoTrader || {};
+
+        autoEnabled = Boolean(auto.enabled);
+
+        document.getElementById("mt5StatusText").textContent = acc.connected
+          ? `MT5: ${acc.mode} Connected`
+          : `MT5: ${acc.mode || "DEMO"} Ready`;
+
+        document.getElementById("kpiBalance").textContent = `$${Number(acc.balance || 0).toFixed(2)}`;
+        document.getElementById("kpiMode").textContent = `Mode: ${acc.mode || "DEMO"}`;
+        document.getElementById("kpiEquity").textContent = `$${Number(acc.equity || 0).toFixed(2)}`;
+        document.getElementById("kpiFloating").textContent = `Floating P/L: $${Number(acc.floatingPnl || 0).toFixed(2)}`;
+        document.getElementById("kpiRisk").textContent = `${Number(risk.maxRiskPercentPerTrade || 1).toFixed(1)}% / ${Number(risk.maxDailyLossPercent || 3).toFixed(1)}%`;
+        document.getElementById("kpiAuto").textContent = autoEnabled ? "ACTIVE" : "OFF";
+        document.getElementById("kpiAutoPair").textContent = `${auto.symbol || "XAUUSD"} • ${auto.timeframe || "1H"}`;
+      } catch (_) {}
+    }
+
+    document.getElementById("connectMt5Btn").addEventListener("click", async () => {
+      const login = document.getElementById("mt5Login").value.trim();
+      const server = document.getElementById("mt5Server").value.trim();
+      const mode = document.getElementById("mt5Mode").value;
+
+      const res = await fetch("/api/commoneyflow/mt5/connect", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ login, server, mode })
+      });
+      const data = await res.json();
+      alert(data.ok ? "Akaunti ya MT5 imeunganishwa." : (data.error || "Imeshindikana kuunganisha."));
+      loadStatus();
+    });
+
+    document.getElementById("saveRiskBtn").addEventListener("click", async () => {
+      const maxRiskPercentPerTrade = Number(document.getElementById("riskPctInput").value);
+      const maxDailyLossPercent = Number(document.getElementById("dailyLossInput").value);
+      const maxOpenTrades = Number(document.getElementById("maxOpenInput").value);
+
+      const res = await fetch("/api/commoneyflow/risk", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ maxRiskPercentPerTrade, maxDailyLossPercent, maxOpenTrades })
+      });
+      const data = await res.json();
+      alert(data.ok ? "Mipangilio ya Risk Guard imehifadhiwa." : (data.error || "Imeshindikana kuhifadhi."));
+      loadStatus();
+    });
+
+    document.getElementById("toggleAutoBtn").addEventListener("click", async () => {
+      const symbol = document.getElementById("symbolInput").value.trim();
+      const timeframe = document.getElementById("tfInput").value;
+      const res = await fetch("/api/commoneyflow/auto-trader", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ enabled: !autoEnabled, symbol, timeframe })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        autoEnabled = Boolean(data.autoTrader.enabled);
+        loadStatus();
+      }
+    });
+
+    document.getElementById("analyzeBtn").addEventListener("click", async () => {
+      const symbol = document.getElementById("symbolInput").value.trim();
+      const timeframe = document.getElementById("tfInput").value;
+      let candles = [];
+      try {
+        candles = JSON.parse(document.getElementById("candlesInput").value);
+      } catch (_) {
+        return alert("Muundo wa JSON wa mishumaa si sahihi.");
+      }
+
+      const res = await fetch("/api/commoneyflow/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ symbol, timeframe, candles })
+      });
+      const data = await res.json();
+      if (!data.ok) {
+        return alert(data.error || "Uchambuzi umeshindikana.");
+      }
+
+      latestAnalysis = data.analysis;
+      const a = data.analysis;
+      document.getElementById("signalBox").innerHTML = `
+        <div><strong>${a.symbol} (${a.timeframe})</strong> — <span class="${a.side === "BUY" ? "pill-buy" : "pill-sell"}">${a.side}</span> • <strong>${a.trend}</strong></div>
+        <div style="margin-top:6px;">Entry: <strong>${a.entry}</strong> | SL: <strong>${a.stopLoss}</strong> | TP: <strong>${a.takeProfit}</strong> | R:R: <strong>1:${a.rrRatio}</strong></div>
+        <div style="margin-top:4px;color:var(--yellow);">Lot Inayopendekezwa: <strong>${a.suggestedLot}</strong></div>
+      `;
+
+      const histEl = document.getElementById("historyContainer");
+      histEl.innerHTML = (data.history || [])
+        .map((h) => `
+          <div class="history-row">
+            <div>
+              <strong>${h.symbol}</strong> (${h.timeframe}) @ <strong>${h.entry}</strong>
+              <span style="color:#94a3b8;">| SL ${h.stopLoss} • TP ${h.takeProfit}</span>
+            </div>
+            <span class="${h.side === "BUY" ? "pill-buy" : "pill-sell"}">${h.side}</span>
+          </div>
+        `)
+        .join("");
+    });
+
+    async function dispatchOrder(side) {
+      const symbol = document.getElementById("symbolInput").value.trim();
+      const lot = latestAnalysis ? latestAnalysis.suggestedLot : 0.01;
+      const stopLoss = latestAnalysis ? latestAnalysis.stopLoss : 0;
+      const takeProfit = latestAnalysis ? latestAnalysis.takeProfit : 0;
+
+      const res = await fetch("/api/commoneyflow/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ symbol, side, lot, stopLoss, takeProfit })
+      });
+      const data = await res.json();
+      alert(data.ok ? `Oda ya ${side} imewekwa kwenye foleni ya MT5.` : (data.error || "Oda imekataliwa na Risk Guard."));
+    }
+
+    document.getElementById("buyBtn").addEventListener("click", () => dispatchOrder("BUY"));
+    document.getElementById("sellBtn").addEventListener("click", () => dispatchOrder("SELL"));
+
+    loadStatus();
+  </script>
+</body>
+</html>

@@ -219,6 +219,16 @@
       font-weight: 800;
     }
 
+    .live-pill {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid var(--bright-green);
+      color: var(--bright-green);
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
     /* Market Chart Graph */
     .chart-toolbar {
       display: flex;
@@ -247,6 +257,7 @@
     .chart-mode-btns {
       display: flex;
       gap: 6px;
+      align-items: center;
     }
 
     .mini-btn {
@@ -573,7 +584,10 @@
     <!-- Market Movement Chart Graph -->
     <section id="sec-chart" class="section-card">
       <div class="section-head">
-        <h2 class="section-title">Market Movement Chart</h2>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h2 class="section-title">Market Movement Chart</h2>
+          <span id="liveTickBadge" class="live-pill">LIVE TICKS</span>
+        </div>
         <span id="chartBadge" class="badge-info">Gold/USD • 1H</span>
       </div>
 
@@ -586,6 +600,7 @@
         <div class="chart-mode-btns">
           <button type="button" id="modeCandlesBtn" class="mini-btn active">Candles</button>
           <button type="button" id="modeLineBtn" class="mini-btn">Line</button>
+          <button type="button" id="toggleStreamBtn" class="mini-btn active">Stream: ON</button>
         </div>
       </div>
 
@@ -837,6 +852,8 @@
     let favorites = new Set(["Gold/USD", "BTC/USD", "EUR/USD", "Volatility 75 (1s) Index", "Boom 1000 Index", "Crash 1000 Index"]);
     let selectedSymbol = "Gold/USD";
     let chartMode = "candles";
+    let streamActive = true;
+    let tickCounter = 0;
     let currentCandles = [];
     let latestAnalysis = null;
     let autoEnabled = false;
@@ -849,20 +866,33 @@
         .replace(/"/g, "&quot;");
     }
 
+    function getDecimals(val) {
+      const n = Math.abs(Number(val) || 0);
+      if (n < 10) return 5;
+      if (n < 500) return 3;
+      return 2;
+    }
+
+    function formatPrice(val) {
+      const num = Number(val) || 0;
+      const dec = getDecimals(num);
+      return num.toFixed(dec);
+    }
+
     function generateSampleCandles(basePriceStr, tf = "1H") {
       const base = Math.max(0.01, Number(String(basePriceStr).replace(/,/g, "")) || 100);
-      const decimals = base < 10 ? 5 : 2;
+      const dec = getDecimals(base);
       const mult = tf === "M15" ? 0.0016 : tf === "4H" ? 0.0042 : 0.0026;
-      const step = Math.max(0.0001, Number((base * mult).toFixed(decimals)));
+      const step = Math.max(0.0001, Number((base * mult).toFixed(dec)));
       const dirs = [-1.4, -1.1, 0.7, 1.6, 1.3, -0.7, 1.1, -0.5, 1.4, 0.9, -0.4, 1.2, 0.8, -0.6, 1.0, 0.6];
       let cur = base - step * 3.5;
       const out = [];
       for (let i = 0; i < dirs.length; i++) {
-        const open = Number(cur.toFixed(decimals));
+        const open = Number(cur.toFixed(dec));
         const delta = step * dirs[i];
-        const close = Number((open + delta).toFixed(decimals));
-        const high = Number((Math.max(open, close) + step * 0.55).toFixed(decimals));
-        const low = Number((Math.min(open, close) - step * 0.55).toFixed(decimals));
+        const close = Number((open + delta).toFixed(dec));
+        const high = Number((Math.max(open, close) + step * 0.55).toFixed(dec));
+        const low = Number((Math.min(open, close) - step * 0.55).toFixed(dec));
         out.push({ open, high, low, close });
         cur = close;
       }
@@ -896,7 +926,7 @@
       maxVal += padRange;
 
       const leftPad = 14;
-      const rightPad = 78;
+      const rightPad = 84;
       const topPad = 16;
       const bottomPad = 24;
       const plotW = w - leftPad - rightPad;
@@ -921,8 +951,7 @@
         ctx.lineTo(leftPad + plotW, y);
         ctx.stroke();
 
-        const label = priceVal < 10 ? priceVal.toFixed(5) : priceVal.toFixed(2);
-        ctx.fillText(label, leftPad + plotW + 8, y + 4);
+        ctx.fillText(formatPrice(priceVal), leftPad + plotW + 8, y + 4);
       }
 
       const n = data.length;
@@ -980,8 +1009,7 @@
         ctx.fillRect(leftPad + plotW + 2, lastY - 10, rightPad - 4, 20);
         ctx.fillStyle = "#050811";
         ctx.font = "bold 11px sans-serif";
-        const lastTxt = last.close < 10 ? last.close.toFixed(5) : last.close.toFixed(2);
-        ctx.fillText(lastTxt, leftPad + plotW + 6, lastY + 4);
+        ctx.fillText(formatPrice(last.close), leftPad + plotW + 6, lastY + 4);
       }
     }
 
@@ -1069,6 +1097,59 @@
       });
     }
 
+    function stepLiveMarket() {
+      if (!streamActive) return;
+      tickCounter += 1;
+
+      MARKET_INSTRUMENTS.forEach((item, idx) => {
+        const curNum = Math.max(0.0001, Number(String(item.price).replace(/,/g, "")) || 100);
+        const dec = getDecimals(curNum);
+        const wave = Math.sin(tickCounter * 0.65 + idx * 0.7) * 0.65 + Math.cos(tickCounter * 0.35 + idx) * 0.35;
+        const pctStep = 0.0007 * wave;
+        const nextNum = Math.max(0.00001, curNum * (1 + pctStep));
+        item.price = nextNum.toFixed(dec);
+
+        const baseChg = parseFloat(String(item.chg).replace("%", "")) || 0;
+        const nextChg = Number((baseChg + pctStep * 40).toFixed(2));
+        item.up = nextChg >= 0;
+        item.chg = `${nextChg >= 0 ? "+" : ""}${nextChg.toFixed(2)}%`;
+      });
+
+      const activeItem = MARKET_INSTRUMENTS.find((x) => x.symbol === selectedSymbol);
+      if (activeItem) {
+        const liveNum = Number(activeItem.price);
+        const dec = getDecimals(liveNum);
+        document.getElementById("chartLivePrice").textContent = activeItem.price;
+        const chgEl = document.getElementById("chartChange");
+        chgEl.textContent = activeItem.chg;
+        chgEl.className = activeItem.up ? "up" : "dn";
+
+        if (currentCandles.length) {
+          const lastIdx = currentCandles.length - 1;
+          const lastC = { ...currentCandles[lastIdx] };
+          if (tickCounter % 6 === 0) {
+            const newOpen = Number(lastC.close.toFixed(dec));
+            currentCandles.push({
+              open: newOpen,
+              high: Number(Math.max(newOpen, liveNum).toFixed(dec)),
+              low: Number(Math.min(newOpen, liveNum).toFixed(dec)),
+              close: Number(liveNum.toFixed(dec))
+            });
+            if (currentCandles.length > 22) currentCandles.shift();
+          } else {
+            lastC.close = Number(liveNum.toFixed(dec));
+            lastC.high = Number(Math.max(lastC.high, liveNum).toFixed(dec));
+            lastC.low = Number(Math.min(lastC.low, liveNum).toFixed(dec));
+            currentCandles[lastIdx] = lastC;
+          }
+          document.getElementById("candlesInput").value = JSON.stringify(currentCandles);
+        }
+      }
+
+      renderPairs();
+      drawChart();
+    }
+
     document.getElementById("modeCandlesBtn").addEventListener("click", () => {
       chartMode = "candles";
       document.getElementById("modeCandlesBtn").classList.add("active");
@@ -1081,6 +1162,13 @@
       document.getElementById("modeLineBtn").classList.add("active");
       document.getElementById("modeCandlesBtn").classList.remove("active");
       drawChart();
+    });
+
+    document.getElementById("toggleStreamBtn").addEventListener("click", (e) => {
+      streamActive = !streamActive;
+      e.target.textContent = streamActive ? "Stream: ON" : "Stream: PAUSED";
+      e.target.classList.toggle("active", streamActive);
+      document.getElementById("liveTickBadge").textContent = streamActive ? "LIVE TICKS" : "PAUSED";
     });
 
     document.querySelectorAll(".cat-pill").forEach((btn) => {
@@ -1312,6 +1400,7 @@
     selectInstrument("Gold/USD");
     loadStatus();
     loadHistory();
+    setInterval(stepLiveMarket, 2000);
   </script>
 </body>
 </html>

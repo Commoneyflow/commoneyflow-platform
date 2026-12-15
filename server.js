@@ -91,8 +91,8 @@ function computeTechnicalSignal({ symbol = "XAUUSD", timeframe = "1H", candles =
   const analysisRecord = {
     id: "ANL-" + Date.now(),
     createdAt: new Date().toISOString(),
-    symbol,
-    timeframe,
+    symbol: String(symbol || "XAUUSD").trim().toUpperCase(),
+    timeframe: String(timeframe || "1H").trim().toUpperCase(),
     focus,
     prompt: String(prompt || "").trim(),
     trend,
@@ -187,3 +187,89 @@ app.post("/api/commoneyflow/risk", (req, res) => {
 
 app.post("/api/commoneyflow/auto-trader", (req, res) => {
   const { enabled, symbol, timeframe, strategy } = req.body || {};
+  if (typeof enabled === "boolean") state.autoTrader.enabled = enabled;
+  if (symbol) state.autoTrader.symbol = String(symbol).trim().toUpperCase();
+  if (timeframe) state.autoTrader.timeframe = String(timeframe).trim().toUpperCase();
+  if (strategy) state.autoTrader.strategy = String(strategy).trim();
+  res.json({ ok: true, autoTrader: state.autoTrader });
+});
+
+app.post("/api/commoneyflow/analyze", (req, res) => {
+  const result = computeTechnicalSignal(req.body || {});
+  if (!result.ok) {
+    return res.status(400).json(result);
+  }
+  state.history.unshift(result.analysis);
+  if (state.history.length > 100) state.history.pop();
+  res.json({ ok: true, analysis: result.analysis, history: state.history });
+});
+
+app.get("/api/commoneyflow/history", (req, res) => {
+  res.json({ ok: true, history: state.history });
+});
+
+app.post("/api/commoneyflow/order", (req, res) => {
+  const { symbol, side, lot, stopLoss, takeProfit, source = "MANUAL" } = req.body || {};
+  const check = validateRiskBeforeTrade({ symbol, side, lot });
+  if (!check.allowed) {
+    return res.status(400).json({ ok: false, error: check.reason });
+  }
+
+  const command = {
+    id: "CMD-" + Date.now(),
+    type: "OPEN_ORDER",
+    symbol: String(symbol).trim().toUpperCase(),
+    side: String(side).toUpperCase(),
+    lot: Number(lot),
+    stopLoss: Number(stopLoss) || 0,
+    takeProfit: Number(takeProfit) || 0,
+    source,
+    createdAt: new Date().toISOString()
+  };
+
+  state.pendingCommands.push(command);
+  state.tradeLog.unshift({
+    ...command,
+    status: "QUEUED_FOR_MT5"
+  });
+
+  res.json({ ok: true, command, tradeLog: state.tradeLog });
+});
+
+app.get("/api/commoneyflow/mt5/commands", (req, res) => {
+  const batch = [...state.pendingCommands];
+  state.pendingCommands = [];
+  res.json({ ok: true, commands: batch });
+});
+
+app.post("/api/commoneyflow/mt5/telemetry", (req, res) => {
+  const { login, server, balance, equity, floatingPnl, commandId, ticket, status, closedPnl } = req.body || {};
+
+  state.mt5Account.connected = true;
+  state.mt5Account.lastHeartbeat = new Date().toISOString();
+  if (login) state.mt5Account.login = String(login);
+  if (server) state.mt5Account.server = String(server);
+  if (Number.isFinite(Number(balance))) state.mt5Account.balance = Number(balance);
+  if (Number.isFinite(Number(equity))) state.mt5Account.equity = Number(equity);
+  if (Number.isFinite(Number(floatingPnl))) state.mt5Account.floatingPnl = Number(floatingPnl);
+
+  if (typeof closedPnl === "number" && closedPnl < 0) {
+    state.autoTrader.dailyLossUsed += Math.abs(closedPnl);
+  }
+
+  if (commandId) {
+    const entry = state.tradeLog.find((t) => t.id === commandId);
+    if (entry) {
+      entry.status = status || "EXECUTED";
+      entry.ticket = ticket || entry.ticket;
+      entry.updatedAt = new Date().toISOString();
+    }
+  }
+
+  res.json({ ok: true, mt5Account: state.mt5Account, tradeLog: state.tradeLog });
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`COMMONEYFLOW server running on port ${PORT}`);
+});

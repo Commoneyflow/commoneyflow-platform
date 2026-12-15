@@ -229,6 +229,61 @@
       font-weight: 800;
     }
 
+    /* Left-Right Panning Live Chat Strip */
+    .pan-chat-box {
+      background: #04070e;
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      border-radius: 12px;
+      padding: 10px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: thin;
+    }
+
+    .pan-chat-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 24px;
+    }
+
+    .chat-bubble-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .chat-user {
+      color: var(--yellow);
+      font-weight: 900;
+    }
+
+    .chat-feed-list {
+      margin-top: 10px;
+      max-height: 150px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chat-msg-row {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     /* Market Chart Graph */
     .chart-toolbar {
       display: flex;
@@ -258,6 +313,7 @@
       display: flex;
       gap: 6px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .mini-btn {
@@ -282,7 +338,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 8px;
-      overflow: hidden;
+      overflow-x: auto;
     }
 
     canvas#marketChart {
@@ -446,6 +502,13 @@
       gap: 8px;
     }
 
+    .chat-send-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
     .btn-row {
       display: flex;
       flex-wrap: wrap;
@@ -578,6 +641,32 @@
         <div class="kpi-label">Auto-Trader</div>
         <div id="kpiAuto" class="kpi-value">OFF</div>
         <div id="kpiAutoPair" class="kpi-sub">Gold/USD • 1H</div>
+      </div>
+    </section>
+
+    <!-- Left-Right Panning Live Chat -->
+    <section id="sec-livechat" class="section-card">
+      <div class="section-head">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h2 class="section-title">Live Chat (Left &amp; Right Auto-Pan)</h2>
+          <span id="panDirBadge" class="live-pill">PAN RIGHT &#8594;</span>
+        </div>
+        <div class="chart-mode-btns">
+          <button type="button" id="panLeftBtn" class="mini-btn">&#8592; Left</button>
+          <button type="button" id="panRightBtn" class="mini-btn">Right &#8594;</button>
+          <button type="button" id="togglePanBtn" class="mini-btn active">Auto-Pan: ON</button>
+        </div>
+      </div>
+
+      <div id="panChatBox" class="pan-chat-box">
+        <div id="panChatTrack" class="pan-chat-track"></div>
+      </div>
+
+      <div id="chatFeedList" class="chat-feed-list"></div>
+
+      <div class="chat-send-row">
+        <input id="chatInput" type="text" placeholder="Type live chat message..." />
+        <button type="button" id="sendChatBtn" class="btn btn-gold">Send Chat</button>
       </div>
     </section>
 
@@ -741,16 +830,11 @@
 
   <script>
     const MARKET_INSTRUMENTS = [
-      // Commodities
       { symbol: "Gold/USD", cat: "Commodities", price: "3715.53", chg: "+1.39%", up: true },
       { symbol: "Silver/USD", cat: "Commodities", price: "31.42", chg: "+0.82%", up: true },
       { symbol: "WTI Crude Oil", cat: "Commodities", price: "70.18", chg: "-0.45%", up: false },
-
-      // Crypto
       { symbol: "BTC/USD", cat: "Crypto", price: "45619.20", chg: "+2.15%", up: true },
       { symbol: "ETH/USD", cat: "Crypto", price: "1412.75", chg: "+1.48%", up: true },
-
-      // Forex
       { symbol: "AUD/CAD", cat: "Forex", price: "0.92836", chg: "+0.14%", up: true },
       { symbol: "AUD/CHF", cat: "Forex", price: "0.55902", chg: "-0.08%", up: false },
       { symbol: "AUD/JPY", cat: "Forex", price: "104.247", chg: "+0.26%", up: true },
@@ -776,8 +860,6 @@
       { symbol: "USD/JPY", cat: "Forex", price: "161.787", chg: "-0.22%", up: false },
       { symbol: "USD/MXN", cat: "Forex", price: "19.9015", chg: "+0.44%", up: true },
       { symbol: "USD/PLN", cat: "Forex", price: "4.1379", chg: "-0.18%", up: false },
-
-      // Indices
       { symbol: "Netherlands 25", cat: "Indices", price: "1108.77", chg: "+0.24%", up: true },
       { symbol: "Australia 200", cat: "Indices", price: "8290.40", chg: "+0.19%", up: true },
       { symbol: "Wall Street 30", cat: "Indices", price: "47944.10", chg: "+0.54%", up: true },
@@ -790,8 +872,6 @@
       { symbol: "US 500", cat: "Indices", price: "6946.90", chg: "+0.42%", up: true },
       { symbol: "Swiss 20", cat: "Indices", price: "12380.50", chg: "+0.13%", up: true },
       { symbol: "Euro 50", cat: "Indices", price: "5992.10", chg: "+0.27%", up: true },
-
-      // Synthetics
       { symbol: "Volatility 100 (1s) Index", cat: "Synthetics", price: "2294.47", chg: "-0.34%", up: false },
       { symbol: "Volatility 10 (1s) Index", cat: "Synthetics", price: "9802.28", chg: "+0.18%", up: true },
       { symbol: "Volatility 15 (1s) Index", cat: "Synthetics", price: "13976.346", chg: "+0.42%", up: true },
@@ -846,6 +926,14 @@
       { symbol: "Step Index 500", cat: "Synthetics", price: "17840.2", chg: "+0.21%", up: true }
     ];
 
+    const liveChatMessages = [
+      { user: "FlowDesk", text: "Live chat stream active on Boom 1000 Index & Gold/USD", tag: "LIVE" },
+      { user: "RiskGuard", text: "Max risk per trade set to 1.0% — capital shield armed", tag: "SHIELD" },
+      { user: "SignalBot", text: "Watching momentum candles & liquidity sweeps across pairs", tag: "SIGNAL" },
+      { user: "MT5Bridge", text: "Execution bridge ready for DEMO / LIVE orders", tag: "MT5" },
+      { user: "DeskRoom", text: "Screen horizontal auto-panning left and right smoothly", tag: "PAN" }
+    ];
+
     let activeCat = "All";
     let searchTerm = "";
     let favOnly = false;
@@ -853,6 +941,8 @@
     let selectedSymbol = "Gold/USD";
     let chartMode = "candles";
     let streamActive = true;
+    let autoPanActive = true;
+    let panDir = 1; // 1 = right, -1 = left
     let tickCounter = 0;
     let currentCandles = [];
     let latestAnalysis = null;
@@ -864,6 +954,59 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function renderLiveChat() {
+      const track = document.getElementById("panChatTrack");
+      const list = document.getElementById("chatFeedList");
+      if (track) {
+        const doubled = [...liveChatMessages, ...liveChatMessages];
+        track.innerHTML = doubled
+          .map((m) => `
+            <span class="chat-bubble-pill">
+              <span class="chat-user">${esc(m.user)}:</span>
+              <span>${esc(m.text)}</span>
+              <span class="badge-info">${esc(m.tag)}</span>
+            </span>
+          `)
+          .join("");
+      }
+      if (list) {
+        list.innerHTML = liveChatMessages
+          .slice(-5)
+          .reverse()
+          .map((m) => `
+            <div class="chat-msg-row">
+              <div><strong style="color:var(--yellow);">${esc(m.user)}:</strong> ${esc(m.text)}</div>
+              <span class="badge-info">${esc(m.tag)}</span>
+            </div>
+          `)
+          .join("");
+      }
+    }
+
+    function panHorizontal(dir) {
+      panDir = dir;
+      const box = document.getElementById("panChatBox");
+      const badge = document.getElementById("panDirBadge");
+      if (badge) {
+        badge.textContent = dir > 0 ? "PAN RIGHT \u2192" : "\u2190 PAN LEFT";
+      }
+      if (!box) return;
+      const maxScroll = Math.max(0, box.scrollWidth - box.clientWidth);
+      if (maxScroll === 0) return;
+
+      let nextPos = box.scrollLeft + dir * 36;
+      if (nextPos >= maxScroll) {
+        nextPos = maxScroll;
+        panDir = -1;
+        if (badge) badge.textContent = "\u2190 PAN LEFT";
+      } else if (nextPos <= 0) {
+        nextPos = 0;
+        panDir = 1;
+        if (badge) badge.textContent = "PAN RIGHT \u2192";
+      }
+      box.scrollLeft = nextPos;
     }
 
     function getDecimals(val) {
@@ -934,7 +1077,6 @@
 
       const yFor = (val) => topPad + ((maxVal - val) / (maxVal - minVal)) * plotH;
 
-      // Grid lines & price labels
       ctx.strokeStyle = "#111b30";
       ctx.lineWidth = 1;
       ctx.fillStyle = "#94a3b8";
@@ -975,7 +1117,6 @@
           const isBull = c.close >= c.open;
           const color = isBull ? "#22c55e" : "#ef4444";
 
-          // Wick
           ctx.strokeStyle = color;
           ctx.lineWidth = 1.6;
           ctx.beginPath();
@@ -983,7 +1124,6 @@
           ctx.lineTo(xCenter, yFor(c.low));
           ctx.stroke();
 
-          // Body
           const yOpen = yFor(c.open);
           const yClose = yFor(c.close);
           const bodyTop = Math.min(yOpen, yClose);
@@ -993,7 +1133,6 @@
         });
       }
 
-      // Current price dashed line
       const last = data[data.length - 1];
       if (last) {
         const lastY = yFor(last.close);
@@ -1098,6 +1237,9 @@
     }
 
     function stepLiveMarket() {
+      if (autoPanActive) {
+        panHorizontal(panDir);
+      }
       if (!streamActive) return;
       tickCounter += 1;
 
@@ -1149,6 +1291,30 @@
       renderPairs();
       drawChart();
     }
+
+    document.getElementById("panLeftBtn").addEventListener("click", () => panHorizontal(-1));
+    document.getElementById("panRightBtn").addEventListener("click", () => panHorizontal(1));
+    document.getElementById("togglePanBtn").addEventListener("click", (e) => {
+      autoPanActive = !autoPanActive;
+      e.target.textContent = autoPanActive ? "Auto-Pan: ON" : "Auto-Pan: OFF";
+      e.target.classList.toggle("active", autoPanActive);
+    });
+
+    document.getElementById("sendChatBtn").addEventListener("click", () => {
+      const inp = document.getElementById("chatInput");
+      const txt = inp.value.trim();
+      if (!txt) return;
+      liveChatMessages.push({ user: "Trader", text: txt, tag: "LIVE" });
+      inp.value = "";
+      renderLiveChat();
+    });
+
+    document.getElementById("chatInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("sendChatBtn").click();
+      }
+    });
 
     document.getElementById("modeCandlesBtn").addEventListener("click", () => {
       chartMode = "candles";
@@ -1221,7 +1387,6 @@
       } catch (_) {}
     });
 
-    // View / Tab Switcher
     document.querySelectorAll(".nav-btn[data-view]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".nav-btn[data-view]").forEach((b) => b.classList.remove("active"));
@@ -1229,6 +1394,7 @@
         const view = btn.getAttribute("data-view");
 
         const kpi = document.getElementById("sec-kpi");
+        const chat = document.getElementById("sec-livechat");
         const chart = document.getElementById("sec-chart");
         const pairs = document.getElementById("sec-pairs");
         const main = document.getElementById("sec-main");
@@ -1236,18 +1402,18 @@
         const mt5Card = document.getElementById("card-mt5");
         const hist = document.getElementById("sec-history");
 
-        [kpi, chart, pairs, main, execCard, mt5Card, hist].forEach((el) => el.classList.remove("hidden"));
+        [kpi, chat, chart, pairs, main, execCard, mt5Card, hist].forEach((el) => el.classList.remove("hidden"));
 
         if (view === "chart") {
-          [pairs, main, hist].forEach((el) => el.classList.add("hidden"));
+          [chat, pairs, main, hist].forEach((el) => el.classList.add("hidden"));
         } else if (view === "pairs") {
-          [chart, main, hist].forEach((el) => el.classList.add("hidden"));
+          [chat, chart, main, hist].forEach((el) => el.classList.add("hidden"));
         } else if (view === "execution") {
-          [chart, pairs, mt5Card, hist].forEach((el) => el.classList.add("hidden"));
+          [chat, chart, pairs, mt5Card, hist].forEach((el) => el.classList.add("hidden"));
         } else if (view === "mt5") {
-          [chart, pairs, execCard, hist].forEach((el) => el.classList.add("hidden"));
+          [chat, chart, pairs, execCard, hist].forEach((el) => el.classList.add("hidden"));
         } else if (view === "history") {
-          [chart, pairs, main].forEach((el) => el.classList.add("hidden"));
+          [chat, chart, pairs, main].forEach((el) => el.classList.add("hidden"));
         }
         drawChart();
       });
@@ -1397,10 +1563,11 @@
     document.getElementById("buyBtn").addEventListener("click", () => sendOrder("BUY"));
     document.getElementById("sellBtn").addEventListener("click", () => sendOrder("SELL"));
 
+    renderLiveChat();
     selectInstrument("Gold/USD");
     loadStatus();
     loadHistory();
-    setInterval(stepLiveMarket, 2000);
+    setInterval(stepLiveMarket, 1000);
   </script>
 </body>
 </html>

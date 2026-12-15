@@ -229,61 +229,6 @@
       font-weight: 800;
     }
 
-    /* Left-Right Panning Live Chat Strip */
-    .pan-chat-box {
-      background: #04070e;
-      border: 1px solid rgba(250, 204, 21, 0.42);
-      border-radius: 12px;
-      padding: 10px;
-      overflow-x: auto;
-      white-space: nowrap;
-      scrollbar-width: thin;
-    }
-
-    .pan-chat-track {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding-right: 24px;
-    }
-
-    .chat-bubble-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 12px;
-      color: var(--text);
-    }
-
-    .chat-user {
-      color: var(--yellow);
-      font-weight: 900;
-    }
-
-    .chat-feed-list {
-      margin-top: 10px;
-      max-height: 150px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .chat-msg-row {
-      background: var(--bg-dark);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 10px;
-      font-size: 12px;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
     /* Market Chart Graph */
     .chart-toolbar {
       display: flex;
@@ -309,6 +254,15 @@
       font-weight: 900;
     }
 
+    .chart-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
     .chart-mode-btns {
       display: flex;
       gap: 6px;
@@ -321,10 +275,15 @@
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 5px 10px;
+      padding: 6px 11px;
       font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--bright-blue);
+      color: var(--text);
     }
 
     .mini-btn.active {
@@ -338,13 +297,19 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 8px;
-      overflow-x: auto;
+      overflow: hidden;
     }
 
     canvas#marketChart {
       width: 100%;
-      height: 310px;
+      height: 330px;
       display: block;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+
+    canvas#marketChart:active {
+      cursor: grabbing;
     }
 
     /* Pairs Browser */
@@ -502,13 +467,6 @@
       gap: 8px;
     }
 
-    .chat-send-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
     .btn-row {
       display: flex;
       flex-wrap: wrap;
@@ -599,7 +557,7 @@
     <header class="topbar">
       <div>
         <div class="brand-title">&#9889; COMMONEYFLOW</div>
-        <div class="brand-sub">Global Markets, Live Movement Chart, Risk Guard &amp; MT4/MT5 Bridge</div>
+        <div class="brand-sub">Global Markets, Candlestick Movement Chart, Risk Guard &amp; MT4/MT5 Bridge</div>
       </div>
       <div class="header-badges">
         <div id="activePairChip" class="pair-chip">Active Pair: Gold/USD</div>
@@ -644,32 +602,6 @@
       </div>
     </section>
 
-    <!-- Left-Right Panning Live Chat -->
-    <section id="sec-livechat" class="section-card">
-      <div class="section-head">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <h2 class="section-title">Live Chat (Left &amp; Right Auto-Pan)</h2>
-          <span id="panDirBadge" class="live-pill">PAN RIGHT &#8594;</span>
-        </div>
-        <div class="chart-mode-btns">
-          <button type="button" id="panLeftBtn" class="mini-btn">&#8592; Left</button>
-          <button type="button" id="panRightBtn" class="mini-btn">Right &#8594;</button>
-          <button type="button" id="togglePanBtn" class="mini-btn active">Auto-Pan: ON</button>
-        </div>
-      </div>
-
-      <div id="panChatBox" class="pan-chat-box">
-        <div id="panChatTrack" class="pan-chat-track"></div>
-      </div>
-
-      <div id="chatFeedList" class="chat-feed-list"></div>
-
-      <div class="chat-send-row">
-        <input id="chatInput" type="text" placeholder="Type live chat message..." />
-        <button type="button" id="sendChatBtn" class="btn btn-gold">Send Chat</button>
-      </div>
-    </section>
-
     <!-- Market Movement Chart Graph -->
     <section id="sec-chart" class="section-card">
       <div class="section-head">
@@ -693,8 +625,17 @@
         </div>
       </div>
 
+      <div class="chart-controls-row">
+        <div class="chart-mode-btns">
+          <button type="button" id="panLeftBtn" class="mini-btn">&#8592; Left</button>
+          <button type="button" id="panRightBtn" class="mini-btn">Right &#8594;</button>
+          <button type="button" id="togglePanBtn" class="mini-btn">Auto-Pan: OFF</button>
+        </div>
+        <span id="panPosLabel" class="badge-info">Latest View</span>
+      </div>
+
       <div class="chart-wrap">
-        <canvas id="marketChart" width="960" height="310"></canvas>
+        <canvas id="marketChart" width="960" height="330"></canvas>
       </div>
     </section>
 
@@ -926,14 +867,7 @@
       { symbol: "Step Index 500", cat: "Synthetics", price: "17840.2", chg: "+0.21%", up: true }
     ];
 
-    const liveChatMessages = [
-      { user: "FlowDesk", text: "Live chat stream active on Boom 1000 Index & Gold/USD", tag: "LIVE" },
-      { user: "RiskGuard", text: "Max risk per trade set to 1.0% — capital shield armed", tag: "SHIELD" },
-      { user: "SignalBot", text: "Watching momentum candles & liquidity sweeps across pairs", tag: "SIGNAL" },
-      { user: "MT5Bridge", text: "Execution bridge ready for DEMO / LIVE orders", tag: "MT5" },
-      { user: "DeskRoom", text: "Screen horizontal auto-panning left and right smoothly", tag: "PAN" }
-    ];
-
+    const VISIBLE_CANDLES = 24;
     let activeCat = "All";
     let searchTerm = "";
     let favOnly = false;
@@ -941,12 +875,15 @@
     let selectedSymbol = "Gold/USD";
     let chartMode = "candles";
     let streamActive = true;
-    let autoPanActive = true;
-    let panDir = 1; // 1 = right, -1 = left
+    let autoPanActive = false;
+    let panDir = -1; // -1 = scroll back left, +1 = scroll forward right
+    let panOffset = 0; // candles shifted back from the newest candle
     let tickCounter = 0;
     let currentCandles = [];
     let latestAnalysis = null;
     let autoEnabled = false;
+    let dragStartX = null;
+    let dragStartOffset = 0;
 
     function esc(v) {
       return String(v ?? "")
@@ -954,59 +891,6 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
-    }
-
-    function renderLiveChat() {
-      const track = document.getElementById("panChatTrack");
-      const list = document.getElementById("chatFeedList");
-      if (track) {
-        const doubled = [...liveChatMessages, ...liveChatMessages];
-        track.innerHTML = doubled
-          .map((m) => `
-            <span class="chat-bubble-pill">
-              <span class="chat-user">${esc(m.user)}:</span>
-              <span>${esc(m.text)}</span>
-              <span class="badge-info">${esc(m.tag)}</span>
-            </span>
-          `)
-          .join("");
-      }
-      if (list) {
-        list.innerHTML = liveChatMessages
-          .slice(-5)
-          .reverse()
-          .map((m) => `
-            <div class="chat-msg-row">
-              <div><strong style="color:var(--yellow);">${esc(m.user)}:</strong> ${esc(m.text)}</div>
-              <span class="badge-info">${esc(m.tag)}</span>
-            </div>
-          `)
-          .join("");
-      }
-    }
-
-    function panHorizontal(dir) {
-      panDir = dir;
-      const box = document.getElementById("panChatBox");
-      const badge = document.getElementById("panDirBadge");
-      if (badge) {
-        badge.textContent = dir > 0 ? "PAN RIGHT \u2192" : "\u2190 PAN LEFT";
-      }
-      if (!box) return;
-      const maxScroll = Math.max(0, box.scrollWidth - box.clientWidth);
-      if (maxScroll === 0) return;
-
-      let nextPos = box.scrollLeft + dir * 36;
-      if (nextPos >= maxScroll) {
-        nextPos = maxScroll;
-        panDir = -1;
-        if (badge) badge.textContent = "\u2190 PAN LEFT";
-      } else if (nextPos <= 0) {
-        nextPos = 0;
-        panDir = 1;
-        if (badge) badge.textContent = "PAN RIGHT \u2192";
-      }
-      box.scrollLeft = nextPos;
     }
 
     function getDecimals(val) {
@@ -1025,10 +909,15 @@
     function generateSampleCandles(basePriceStr, tf = "1H") {
       const base = Math.max(0.01, Number(String(basePriceStr).replace(/,/g, "")) || 100);
       const dec = getDecimals(base);
-      const mult = tf === "M15" ? 0.0016 : tf === "4H" ? 0.0042 : 0.0026;
+      const mult = tf === "M15" ? 0.0018 : tf === "4H" ? 0.0046 : 0.0028;
       const step = Math.max(0.0001, Number((base * mult).toFixed(dec)));
-      const dirs = [-1.4, -1.1, 0.7, 1.6, 1.3, -0.7, 1.1, -0.5, 1.4, 0.9, -0.4, 1.2, 0.8, -0.6, 1.0, 0.6];
-      let cur = base - step * 3.5;
+      const dirs = [
+        -1.3, -0.9, 0.8, 1.5, 1.2, -0.8, 1.4, -0.6, 1.1, 0.7,
+        -1.2, -0.7, 0.9, 1.7, 1.1, -0.5, 1.3, -0.8, 0.6, 1.4,
+        -0.6, 1.0, 0.7, -0.4, 1.2, 0.8, -0.5, 1.1, -0.3, 0.9,
+        0.5, -0.4, 0.8, 0.6, -0.3, 0.7, 0.4, -0.2, 0.6, 0.5
+      ];
+      let cur = base - step * 4.0;
       const out = [];
       for (let i = 0; i < dirs.length; i++) {
         const open = Number(cur.toFixed(dec));
@@ -1042,6 +931,27 @@
       return out;
     }
 
+    function getMaxPanOffset() {
+      return Math.max(0, currentCandles.length - VISIBLE_CANDLES);
+    }
+
+    function updatePanBadge() {
+      const el = document.getElementById("panPosLabel");
+      if (!el) return;
+      if (panOffset <= 0) {
+        el.textContent = "Latest View";
+      } else {
+        el.textContent = `-${panOffset} candles`;
+      }
+    }
+
+    function panChartCandles(deltaCandles) {
+      const maxOff = getMaxPanOffset();
+      panOffset = Math.max(0, Math.min(maxOff, panOffset + deltaCandles));
+      updatePanBadge();
+      drawChart();
+    }
+
     function drawChart() {
       const canvas = document.getElementById("marketChart");
       if (!canvas) return;
@@ -1053,7 +963,14 @@
       ctx.fillStyle = "#04070e";
       ctx.fillRect(0, 0, w, h);
 
-      const data = currentCandles.length ? currentCandles : generateSampleCandles("3715.53");
+      const allData = currentCandles.length ? currentCandles : generateSampleCandles("3715.53");
+      const maxOff = Math.max(0, allData.length - VISIBLE_CANDLES);
+      if (panOffset > maxOff) panOffset = maxOff;
+
+      const endIdx = Math.max(1, allData.length - panOffset);
+      const startIdx = Math.max(0, endIdx - VISIBLE_CANDLES);
+      const data = allData.slice(startIdx, endIdx);
+
       let minVal = Infinity;
       let maxVal = -Infinity;
       data.forEach((c) => {
@@ -1111,7 +1028,7 @@
         });
         ctx.stroke();
       } else {
-        const candleW = Math.max(6, Math.min(26, slotW * 0.58));
+        const candleW = Math.max(6, Math.min(24, slotW * 0.6));
         data.forEach((c, idx) => {
           const xCenter = leftPad + idx * slotW + slotW / 2;
           const isBull = c.close >= c.open;
@@ -1154,6 +1071,8 @@
 
     function selectInstrument(sym) {
       selectedSymbol = sym;
+      panOffset = 0;
+      updatePanBadge();
       const tf = document.getElementById("tfInput").value;
       const found = MARKET_INSTRUMENTS.find((x) => x.symbol === sym);
       const priceStr = found ? found.price : "100.00";
@@ -1172,7 +1091,7 @@
       chgEl.className = isUp ? "up" : "dn";
 
       currentCandles = generateSampleCandles(priceStr, tf);
-      document.getElementById("candlesInput").value = JSON.stringify(currentCandles);
+      document.getElementById("candlesInput").value = JSON.stringify(currentCandles.slice(-16));
       renderPairs();
       drawChart();
     }
@@ -1238,9 +1157,25 @@
 
     function stepLiveMarket() {
       if (autoPanActive) {
-        panHorizontal(panDir);
+        const maxOff = getMaxPanOffset();
+        if (maxOff > 0) {
+          let nextOff = panOffset - panDir * 2;
+          if (nextOff >= maxOff) {
+            nextOff = maxOff;
+            panDir = 1;
+          } else if (nextOff <= 0) {
+            nextOff = 0;
+            panDir = -1;
+          }
+          panOffset = nextOff;
+          updatePanBadge();
+        }
       }
-      if (!streamActive) return;
+
+      if (!streamActive) {
+        drawChart();
+        return;
+      }
       tickCounter += 1;
 
       MARKET_INSTRUMENTS.forEach((item, idx) => {
@@ -1277,14 +1212,14 @@
               low: Number(Math.min(newOpen, liveNum).toFixed(dec)),
               close: Number(liveNum.toFixed(dec))
             });
-            if (currentCandles.length > 22) currentCandles.shift();
+            if (currentCandles.length > 48) currentCandles.shift();
           } else {
             lastC.close = Number(liveNum.toFixed(dec));
             lastC.high = Number(Math.max(lastC.high, liveNum).toFixed(dec));
             lastC.low = Number(Math.min(lastC.low, liveNum).toFixed(dec));
             currentCandles[lastIdx] = lastC;
           }
-          document.getElementById("candlesInput").value = JSON.stringify(currentCandles);
+          document.getElementById("candlesInput").value = JSON.stringify(currentCandles.slice(-16));
         }
       }
 
@@ -1292,28 +1227,31 @@
       drawChart();
     }
 
-    document.getElementById("panLeftBtn").addEventListener("click", () => panHorizontal(-1));
-    document.getElementById("panRightBtn").addEventListener("click", () => panHorizontal(1));
+    // Touch / Mouse drag left-right on candlestick canvas
+    const chartCanvasEl = document.getElementById("marketChart");
+    chartCanvasEl.addEventListener("pointerdown", (e) => {
+      dragStartX = e.clientX;
+      dragStartOffset = panOffset;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (dragStartX === null) return;
+      const dx = e.clientX - dragStartX;
+      const candleShift = Math.round(dx / 24);
+      const maxOff = getMaxPanOffset();
+      panOffset = Math.max(0, Math.min(maxOff, dragStartOffset + candleShift));
+      updatePanBadge();
+      drawChart();
+    });
+    window.addEventListener("pointerup", () => {
+      dragStartX = null;
+    });
+
+    document.getElementById("panLeftBtn").addEventListener("click", () => panChartCandles(4));
+    document.getElementById("panRightBtn").addEventListener("click", () => panChartCandles(-4));
     document.getElementById("togglePanBtn").addEventListener("click", (e) => {
       autoPanActive = !autoPanActive;
       e.target.textContent = autoPanActive ? "Auto-Pan: ON" : "Auto-Pan: OFF";
       e.target.classList.toggle("active", autoPanActive);
-    });
-
-    document.getElementById("sendChatBtn").addEventListener("click", () => {
-      const inp = document.getElementById("chatInput");
-      const txt = inp.value.trim();
-      if (!txt) return;
-      liveChatMessages.push({ user: "Trader", text: txt, tag: "LIVE" });
-      inp.value = "";
-      renderLiveChat();
-    });
-
-    document.getElementById("chatInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        document.getElementById("sendChatBtn").click();
-      }
     });
 
     document.getElementById("modeCandlesBtn").addEventListener("click", () => {
@@ -1369,11 +1307,13 @@
 
     document.getElementById("tfInput").addEventListener("change", (e) => {
       const tf = e.target.value;
+      panOffset = 0;
+      updatePanBadge();
       document.getElementById("kpiAutoPair").textContent = `${selectedSymbol} • ${tf}`;
       document.getElementById("chartBadge").textContent = `${selectedSymbol} • ${tf}`;
       const found = MARKET_INSTRUMENTS.find((x) => x.symbol === selectedSymbol);
       currentCandles = generateSampleCandles(found ? found.price : "100", tf);
-      document.getElementById("candlesInput").value = JSON.stringify(currentCandles);
+      document.getElementById("candlesInput").value = JSON.stringify(currentCandles.slice(-16));
       drawChart();
     });
 
@@ -1382,6 +1322,8 @@
         const parsed = JSON.parse(e.target.value);
         if (Array.isArray(parsed) && parsed.length) {
           currentCandles = parsed;
+          panOffset = 0;
+          updatePanBadge();
           drawChart();
         }
       } catch (_) {}
@@ -1394,7 +1336,6 @@
         const view = btn.getAttribute("data-view");
 
         const kpi = document.getElementById("sec-kpi");
-        const chat = document.getElementById("sec-livechat");
         const chart = document.getElementById("sec-chart");
         const pairs = document.getElementById("sec-pairs");
         const main = document.getElementById("sec-main");
@@ -1402,18 +1343,18 @@
         const mt5Card = document.getElementById("card-mt5");
         const hist = document.getElementById("sec-history");
 
-        [kpi, chat, chart, pairs, main, execCard, mt5Card, hist].forEach((el) => el.classList.remove("hidden"));
+        [kpi, chart, pairs, main, execCard, mt5Card, hist].forEach((el) => el.classList.remove("hidden"));
 
         if (view === "chart") {
-          [chat, pairs, main, hist].forEach((el) => el.classList.add("hidden"));
+          [pairs, main, hist].forEach((el) => el.classList.add("hidden"));
         } else if (view === "pairs") {
-          [chat, chart, main, hist].forEach((el) => el.classList.add("hidden"));
+          [chart, main, hist].forEach((el) => el.classList.add("hidden"));
         } else if (view === "execution") {
-          [chat, chart, pairs, mt5Card, hist].forEach((el) => el.classList.add("hidden"));
+          [chart, pairs, mt5Card, hist].forEach((el) => el.classList.add("hidden"));
         } else if (view === "mt5") {
-          [chat, chart, pairs, execCard, hist].forEach((el) => el.classList.add("hidden"));
+          [chart, pairs, execCard, hist].forEach((el) => el.classList.add("hidden"));
         } else if (view === "history") {
-          [chat, chart, pairs, main].forEach((el) => el.classList.add("hidden"));
+          [chart, pairs, main].forEach((el) => el.classList.add("hidden"));
         }
         drawChart();
       });
@@ -1563,7 +1504,6 @@
     document.getElementById("buyBtn").addEventListener("click", () => sendOrder("BUY"));
     document.getElementById("sellBtn").addEventListener("click", () => sendOrder("SELL"));
 
-    renderLiveChat();
     selectInstrument("Gold/USD");
     loadStatus();
     loadHistory();

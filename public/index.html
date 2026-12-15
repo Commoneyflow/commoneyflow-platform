@@ -6,10 +6,10 @@
   <title>COMMONEYFLOW — Global Trading & Execution Terminal</title>
   <style>
     :root {
-      --bg-primary: #060911;
-      --bg-elevated: #0c1220;
-      --bg-card: #10182b;
-      --bg-hover: #17233d;
+      --bg-dark: #050811;
+      --bg-surface: #0b1120;
+      --bg-card: #10192e;
+      --bg-card-hover: #172442;
       --blue: #2563eb;
       --bright-blue: #0ea5e9;
       --gold: #facc15;
@@ -19,35 +19,37 @@
       --red: #ef4444;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: #1e2d4a;
+      --border: #1e2f4d;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background:
-        radial-gradient(circle at 85% 0%, rgba(14, 165, 233, 0.14), transparent 38%),
-        radial-gradient(circle at 12% 0%, rgba(250, 204, 21, 0.09), transparent 34%),
-        var(--bg-primary);
+        radial-gradient(circle at 88% 0%, rgba(14, 165, 233, 0.16), transparent 36%),
+        radial-gradient(circle at 10% 0%, rgba(250, 204, 21, 0.10), transparent 34%),
+        var(--bg-dark);
       color: var(--text);
       padding: 14px;
       min-height: 100vh;
     }
 
     .app {
-      max-width: 1040px;
+      max-width: 1100px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    /* Top Bar */
+    /* Top Header */
     .topbar {
-      background: linear-gradient(120deg, #0b162c 0%, #11254a 55%, #0c3154 100%);
-      border: 1px solid rgba(250, 204, 21, 0.45);
+      background: linear-gradient(125deg, #091326 0%, #10254a 55%, #0a2d4d 100%);
+      border: 1px solid rgba(250, 204, 21, 0.48);
       border-radius: 16px;
       padding: 15px 18px;
       display: flex;
@@ -55,7 +57,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
     }
 
     .brand-title {
@@ -63,9 +65,6 @@
       font-weight: 900;
       letter-spacing: 0.04em;
       color: var(--yellow);
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .brand-sub {
@@ -74,14 +73,14 @@
       margin-top: 2px;
     }
 
-    .header-right {
+    .header-badges {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .active-pair-badge {
+    .pair-chip {
       background: rgba(250, 204, 21, 0.14);
       border: 1px solid var(--gold);
       color: var(--yellow);
@@ -91,8 +90,8 @@
       font-weight: 800;
     }
 
-    .status-pill {
-      background: rgba(6, 9, 17, 0.72);
+    .status-chip {
+      background: rgba(5, 8, 17, 0.78);
       border: 1px solid var(--bright-green);
       color: var(--bright-green);
       padding: 6px 12px;
@@ -112,16 +111,16 @@
       box-shadow: 0 0 8px var(--bright-green);
     }
 
-    /* Navigation Strip */
-    .options-bar {
+    /* Navigation Tabs */
+    .nav-tabs {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 4px;
     }
 
-    .opt-btn {
-      background: var(--bg-elevated);
+    .nav-btn {
+      background: var(--bg-surface);
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -130,21 +129,21 @@
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
     }
 
-    .opt-btn:hover {
+    .nav-btn:hover {
       border-color: var(--bright-blue);
       color: var(--text);
     }
 
-    .opt-btn.active {
+    .nav-btn.active {
       background: linear-gradient(135deg, var(--gold) 0%, var(--yellow) 100%);
-      color: #060911;
+      color: #050811;
       border-color: var(--yellow);
     }
 
-    /* KPI Strip */
+    /* KPI Grid */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -152,15 +151,15 @@
     }
 
     .kpi-card {
-      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-elevated) 100%);
+      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-surface) 100%);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
     }
 
-    .kpi-card.gold { border-color: rgba(250, 204, 21, 0.55); }
-    .kpi-card.green { border-color: rgba(34, 197, 94, 0.55); }
-    .kpi-card.blue { border-color: rgba(14, 165, 233, 0.55); }
+    .kpi-card.gold { border-color: rgba(250, 204, 21, 0.5); }
+    .kpi-card.green { border-color: rgba(34, 197, 94, 0.5); }
+    .kpi-card.blue { border-color: rgba(14, 165, 233, 0.5); }
 
     .kpi-label {
       font-size: 11px;
@@ -177,8 +176,8 @@
       color: var(--yellow);
     }
 
-    .kpi-value.green-txt { color: var(--bright-green); }
-    .kpi-value.blue-txt { color: #38bdf8; }
+    .kpi-value.green { color: var(--bright-green); }
+    .kpi-value.blue { color: #38bdf8; }
 
     .kpi-sub {
       font-size: 11.5px;
@@ -186,59 +185,58 @@
       margin-top: 3px;
     }
 
-    /* Panels */
-    .panel {
-      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-elevated) 100%);
+    /* Section Card */
+    .section-card {
+      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-surface) 100%);
       border: 1px solid var(--border);
       border-radius: 15px;
       padding: 16px;
     }
 
-    .panel-title {
-      margin: 0 0 12px;
-      font-size: 15.5px;
-      font-weight: 900;
-      color: var(--yellow);
+    .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
+      margin-bottom: 12px;
     }
 
-    .tag-blue {
+    .section-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--yellow);
+    }
+
+    .badge-info {
       background: rgba(14, 165, 233, 0.15);
       border: 1px solid rgba(14, 165, 233, 0.45);
       color: #7dd3fc;
       font-size: 11px;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-weight: 800;
     }
 
-    /* Markets / Screen Pairs Browser */
-    .market-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .search-row {
+    /* Pairs Browser */
+    .search-bar {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 8px;
+      margin-bottom: 10px;
     }
 
-    .cat-tabs {
+    .cat-row {
       display: flex;
       gap: 7px;
       overflow-x: auto;
-      padding-bottom: 3px;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
     }
 
-    .cat-btn {
-      background: var(--bg-primary);
+    .cat-pill {
+      background: var(--bg-dark);
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -249,26 +247,26 @@
       white-space: nowrap;
     }
 
-    .cat-btn.active {
+    .cat-pill.active {
       background: var(--blue);
       color: #ffffff;
       border-color: var(--bright-blue);
     }
 
-    .pairs-grid {
+    .pairs-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
       gap: 9px;
-      max-height: 360px;
+      max-height: 420px;
       overflow-y: auto;
       padding-right: 2px;
     }
 
-    .pair-card {
-      background: var(--bg-primary);
+    .pair-item {
+      background: var(--bg-dark);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -277,59 +275,60 @@
       transition: all 0.14s ease;
     }
 
-    .pair-card:hover {
+    .pair-item:hover {
       border-color: var(--bright-blue);
-      background: var(--bg-hover);
+      background: var(--bg-card-hover);
     }
 
-    .pair-card.selected {
+    .pair-item.active {
       border-color: var(--gold);
       background: rgba(250, 204, 21, 0.08);
     }
 
-    .pair-main {
+    .pair-left {
       display: flex;
       align-items: center;
       gap: 9px;
       min-width: 0;
     }
 
-    .star-btn {
-      background: transparent;
+    .fav-star {
+      background: none;
       border: none;
       color: var(--muted);
       font-size: 15px;
       cursor: pointer;
       padding: 0;
-      line-height: 1;
     }
 
-    .star-btn.fav {
-      color: var(--gold);
-    }
+    .fav-star.on { color: var(--gold); }
 
-    .pair-symbol {
-      font-size: 13.5px;
+    .pair-name {
+      font-size: 13px;
       font-weight: 900;
       color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .pair-cat {
+    .pair-meta {
       font-size: 11px;
       color: var(--muted);
     }
 
-    .pair-right {
+    .pair-price-box {
       text-align: right;
       font-size: 12px;
       font-weight: 800;
+      white-space: nowrap;
     }
 
-    .chg-up { color: var(--bright-green); }
-    .chg-dn { color: var(--red); }
+    .up { color: var(--bright-green); }
+    .dn { color: var(--red); }
 
-    /* Main 2-Column Grid */
-    .main-grid {
+    /* Two-column layout */
+    .two-col {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
       gap: 14px;
@@ -348,7 +347,7 @@
       padding: 9px 11px;
       border-radius: 9px;
       border: 1px solid var(--border);
-      background: var(--bg-primary);
+      background: var(--bg-dark);
       color: var(--text);
       font-size: 13px;
     }
@@ -359,9 +358,9 @@
     }
 
     textarea {
-      min-height: 70px;
+      min-height: 68px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
+      font-size: 11.5px;
     }
 
     .row-2 {
@@ -370,14 +369,14 @@
       gap: 8px;
     }
 
-    .btn-group {
+    .btn-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-top: 12px;
     }
 
-    button.action-btn {
+    .btn {
       border: none;
       border-radius: 10px;
       padding: 10px 14px;
@@ -386,29 +385,14 @@
       cursor: pointer;
     }
 
-    .btn-bright-blue {
-      background: linear-gradient(135deg, var(--blue) 0%, var(--bright-blue) 100%);
-      color: #ffffff;
-    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold) 0%, var(--yellow) 100%); color: #050811; }
+    .btn-blue { background: linear-gradient(135deg, var(--blue) 0%, var(--bright-blue) 100%); color: #ffffff; }
+    .btn-green { background: linear-gradient(135deg, var(--green) 0%, var(--bright-green) 100%); color: #04150b; }
+    .btn-red { background: linear-gradient(135deg, #dc2626 0%, var(--red) 100%); color: #ffffff; }
 
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold) 0%, var(--yellow) 100%);
-      color: #060911;
-    }
-
-    .btn-bright-green {
-      background: linear-gradient(135deg, var(--green) 0%, var(--bright-green) 100%);
-      color: #04150b;
-    }
-
-    .btn-red {
-      background: linear-gradient(135deg, #dc2626 0%, var(--red) 100%);
-      color: #ffffff;
-    }
-
-    .signal-card {
+    .signal-box {
       margin-top: 12px;
-      background: var(--bg-primary);
+      background: var(--bg-dark);
       border: 1px solid rgba(250, 204, 21, 0.5);
       border-radius: 12px;
       padding: 12px;
@@ -442,8 +426,8 @@
       gap: 8px;
     }
 
-    .history-row {
-      background: var(--bg-primary);
+    .history-item {
+      background: var(--bg-dark);
       border: 1px solid var(--border);
       border-left: 4px solid var(--bright-blue);
       border-radius: 10px;
@@ -456,7 +440,7 @@
       flex-wrap: wrap;
     }
 
-    .disclaimer {
+    .risk-note {
       font-size: 12px;
       color: var(--yellow);
       background: rgba(250, 204, 21, 0.07);
@@ -466,9 +450,7 @@
       margin-top: 10px;
     }
 
-    .section-hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -476,31 +458,29 @@
     <!-- Top Header -->
     <header class="topbar">
       <div>
-        <div class="brand-title">
-          <span>&#9889; COMMONEYFLOW</span>
-        </div>
-        <div class="brand-sub">Global Markets, Risk Guard &amp; MT4/MT5 Execution Bridge</div>
+        <div class="brand-title">&#9889; COMMONEYFLOW</div>
+        <div class="brand-sub">Global Markets, Risk Guard &amp; MT4/MT5 Execution Terminal</div>
       </div>
-      <div class="header-right">
-        <div id="activePairBadge" class="active-pair-badge">Pair: XAUUSD</div>
-        <div id="mt5StatusPill" class="status-pill">
+      <div class="header-badges">
+        <div id="activePairChip" class="pair-chip">Pair: Gold/USD</div>
+        <div id="mt5StatusChip" class="status-chip">
           <span class="dot"></span>
           <span id="mt5StatusText">MT5: DEMO / Ready</span>
         </div>
       </div>
     </header>
 
-    <!-- Options / Tabs -->
-    <nav class="options-bar" aria-label="Dashboard Options">
-      <button type="button" class="opt-btn active" data-tab="all">Dashboard Yote</button>
-      <button type="button" class="opt-btn" data-tab="pairs">All Pairs &amp; Markets</button>
-      <button type="button" class="opt-btn" data-tab="analysis">Signal &amp; Execution</button>
-      <button type="button" class="opt-btn" data-tab="mt5">MT5 &amp; Risk Guard</button>
-      <button type="button" class="opt-btn" data-tab="history">History</button>
+    <!-- Navigation -->
+    <nav class="nav-tabs" aria-label="Main Navigation">
+      <button type="button" class="nav-btn active" data-view="all">Dashboard</button>
+      <button type="button" class="nav-btn" data-view="pairs">All Pairs</button>
+      <button type="button" class="nav-btn" data-view="execution">Signal &amp; Execution</button>
+      <button type="button" class="nav-btn" data-view="mt5">MT5 &amp; Risk Guard</button>
+      <button type="button" class="nav-btn" data-view="history">History</button>
     </nav>
 
     <!-- KPI Cards -->
-    <section class="kpi-grid">
+    <section id="sec-kpi" class="kpi-grid">
       <div class="kpi-card gold">
         <div class="kpi-label">Account Balance</div>
         <div id="kpiBalance" class="kpi-value">$10,000.00</div>
@@ -508,60 +488,58 @@
       </div>
       <div class="kpi-card green">
         <div class="kpi-label">Equity &amp; Floating</div>
-        <div id="kpiEquity" class="kpi-value green-txt">$10,000.00</div>
+        <div id="kpiEquity" class="kpi-value green">$10,000.00</div>
         <div id="kpiFloating" class="kpi-sub">Floating P/L: $0.00</div>
       </div>
       <div class="kpi-card blue">
         <div class="kpi-label">Risk Guard</div>
-        <div id="kpiRisk" class="kpi-value blue-txt">1.0% / 3.0%</div>
+        <div id="kpiRisk" class="kpi-value blue">1.0% / 3.0%</div>
         <div class="kpi-sub">Max Trade / Max Daily Loss</div>
       </div>
       <div class="kpi-card gold">
         <div class="kpi-label">Auto-Trader</div>
         <div id="kpiAuto" class="kpi-value">OFF</div>
-        <div id="kpiAutoPair" class="kpi-sub">XAUUSD • 1H</div>
+        <div id="kpiAutoPair" class="kpi-sub">Gold/USD • 1H</div>
       </div>
     </section>
 
-    <!-- All Pairs / Screen Pairs Section -->
-    <section id="panel-pairs" class="panel">
-      <h2 class="panel-title">
-        <span>Screen Pairs &amp; Global Instruments</span>
-        <span id="pairsCountTag" class="tag-blue">Instruments</span>
-      </h2>
-
-      <div class="market-controls">
-        <div class="search-row">
-          <input id="pairSearchInput" type="text" placeholder="Tafuta pair au index (mfano: XAUUSD, EURUSD, BTCUSD, Volatility 100)..." />
-          <button type="button" id="favOnlyBtn" class="opt-btn" style="padding:8px 12px;">&#9733; Favorites</button>
-        </div>
-
-        <div class="cat-tabs" id="categoryTabs">
-          <button type="button" class="cat-btn active" data-cat="All">All</button>
-          <button type="button" class="cat-btn" data-cat="Commodities">Commodities</button>
-          <button type="button" class="cat-btn" data-cat="Crypto">Crypto</button>
-          <button type="button" class="cat-btn" data-cat="Forex">Forex</button>
-          <button type="button" class="cat-btn" data-cat="Indices">Indices</button>
-          <button type="button" class="cat-btn" data-cat="Synthetics">Synthetics</button>
-        </div>
+    <!-- All Pairs Browser -->
+    <section id="sec-pairs" class="section-card">
+      <div class="section-head">
+        <h2 class="section-title">All Instruments &amp; Pairs</h2>
+        <span id="pairsCountBadge" class="badge-info">Loading...</span>
       </div>
 
-      <div id="pairsGrid" class="pairs-grid"></div>
+      <div class="search-bar">
+        <input id="pairSearch" type="text" placeholder="Search instruments... (mfano: Gold/USD, Volatility 100 (1s), Boom 1000, EUR/USD)" />
+        <button type="button" id="favFilterBtn" class="nav-btn">&#9733; Favorites</button>
+      </div>
+
+      <div class="cat-row" id="catRow">
+        <button type="button" class="cat-pill active" data-cat="All">All</button>
+        <button type="button" class="cat-pill" data-cat="Commodities">Commodities</button>
+        <button type="button" class="cat-pill" data-cat="Crypto">Crypto</button>
+        <button type="button" class="cat-pill" data-cat="Forex">Forex</button>
+        <button type="button" class="cat-pill" data-cat="Indices">Indices</button>
+        <button type="button" class="cat-pill" data-cat="Synthetics">Synthetics</button>
+      </div>
+
+      <div id="pairsList" class="pairs-list"></div>
     </section>
 
-    <!-- Main Execution & Risk Panels -->
-    <section class="main-grid">
+    <!-- Execution & MT5 Two Columns -->
+    <section id="sec-main" class="two-col">
       <!-- Signal & Execution -->
-      <div id="panel-analysis" class="panel">
-        <h2 class="panel-title">
-          <span>Signal &amp; Order Execution</span>
-          <span class="tag-blue">Execution</span>
-        </h2>
+      <div id="card-execution" class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">Signal &amp; Order Execution</h2>
+          <span class="badge-info">AI &amp; Orders</span>
+        </div>
 
         <div class="row-2">
           <div>
-            <label for="symbolInput">Selected Pair / Symbol</label>
-            <input id="symbolInput" type="text" value="XAUUSD" />
+            <label for="symbolInput">Selected Pair / Instrument</label>
+            <input id="symbolInput" type="text" value="Gold/USD" />
           </div>
           <div>
             <label for="tfInput">Timeframe</label>
@@ -573,33 +551,33 @@
           </div>
         </div>
 
-        <label for="candlesInput">Market Candles (JSON: open, high, low, close)</label>
-        <textarea id="candlesInput">[{"open":2650,"high":2658,"low":2646,"close":2655},{"open":2655,"high":2662,"low":2651,"close":2659},{"open":2659,"high":2665,"low":2654,"close":2661},{"open":2661,"high":2668,"low":2657,"close":2664},{"open":2664,"high":2670,"low":2660,"close":2667},{"open":2667,"high":2672,"low":2661,"close":2665},{"open":2665,"high":2669,"low":2658,"close":2662},{"open":2662,"high":2666,"low":2655,"close":2660},{"open":2660,"high":2668,"low":2657,"close":2666},{"open":2666,"high":2674,"low":2662,"close":2671}]</textarea>
+        <label for="candlesInput">Price Candles (JSON: open, high, low, close)</label>
+        <textarea id="candlesInput"></textarea>
 
-        <div class="btn-group">
-          <button type="button" id="analyzeBtn" class="action-btn btn-gold">Analyze Pair</button>
-          <button type="button" id="buyBtn" class="action-btn btn-bright-green">BUY Oda</button>
-          <button type="button" id="sellBtn" class="action-btn btn-red">SELL Oda</button>
+        <div class="btn-row">
+          <button type="button" id="analyzeBtn" class="btn btn-gold">Analyze Pair</button>
+          <button type="button" id="buyBtn" class="btn btn-green">BUY Oda</button>
+          <button type="button" id="sellBtn" class="btn btn-red">SELL Oda</button>
         </div>
 
-        <div id="panel-auto" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;">
           <strong style="color:var(--yellow);font-size:13px;">Auto-Trader Mode</strong>
-          <button type="button" id="toggleAutoBtn" class="action-btn btn-bright-blue" style="padding:7px 12px;font-size:12px;">
+          <button type="button" id="toggleAutoBtn" class="btn btn-blue" style="padding:7px 12px;font-size:12px;">
             Washa / Zima Auto-Trader
           </button>
         </div>
 
-        <div id="signalBox" class="signal-card">
-          Chagua pair yoyote juu kisha bonyeza <strong>Analyze Pair</strong> kuona mwelekeo, Entry, Stop Loss, Take Profit, na lot inayopendekezwa.
+        <div id="signalOutput" class="signal-box">
+          Chagua pair yoyote juu kisha bonyeza <strong>Analyze Pair</strong> kupata Entry, Stop Loss, Take Profit, na lot size.
         </div>
       </div>
 
       <!-- MT5 & Risk Guard -->
-      <div id="panel-mt5" class="panel">
-        <h2 class="panel-title">
-          <span>MT5 Bridge &amp; Risk Guard</span>
-          <span class="tag-blue">Risk</span>
-        </h2>
+      <div id="card-mt5" class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">MT5 Bridge &amp; Risk Guard</h2>
+          <span class="badge-info">Capital Shield</span>
+        </div>
 
         <label for="mt5Login">MT5 Login</label>
         <input id="mt5Login" type="text" placeholder="Mfano: 50123456" />
@@ -632,128 +610,227 @@
           </div>
         </div>
 
-        <div class="btn-group">
-          <button type="button" id="connectMt5Btn" class="action-btn btn-bright-blue">Unganisha MT5</button>
-          <button type="button" id="saveRiskBtn" class="action-btn btn-gold">Hifadhi Risk Guard</button>
+        <div class="btn-row">
+          <button type="button" id="connectMt5Btn" class="btn btn-blue">Unganisha MT5</button>
+          <button type="button" id="saveRiskBtn" class="btn btn-gold">Hifadhi Risk Guard</button>
         </div>
 
-        <div class="disclaimer">
-          Hakuna mfumo unaohakikisha faida bila hasara. Tumia <strong>DEMO</strong> kwanza na weka mipaka ya hatari kabla ya akaunti ya LIVE.
+        <div class="risk-note">
+          Jaribu kwanza kwenye <strong>DEMO</strong> na weka mipaka ya hatari kabla ya kutumia akaunti ya LIVE.
         </div>
       </div>
     </section>
 
     <!-- History Section -->
-    <section id="panel-history" class="panel">
-      <h2 class="panel-title">
-        <span>History ya Uchambuzi</span>
-        <span class="tag-blue">Logs</span>
-      </h2>
-      <div id="historyContainer" class="history-list">
-        <div class="history-row">Hakuna uchambuzi uliorekodiwa bado.</div>
+    <section id="sec-history" class="section-card">
+      <div class="section-head">
+        <h2 class="section-title">History ya Uchambuzi</h2>
+        <span class="badge-info">Records</span>
+      </div>
+      <div id="historyList" class="history-list">
+        <div class="history-item">Hakuna uchambuzi uliorekodiwa bado.</div>
       </div>
     </section>
   </div>
 
   <script>
-    const INSTRUMENTS = [
+    const MARKET_INSTRUMENTS = [
       // Commodities
-      { symbol: "XAUUSD", name: "Gold / USD", cat: "Commodities", price: "2671.40", chg: "+1.24%", up: true },
-      { symbol: "XAGUSD", name: "Silver / USD", cat: "Commodities", price: "31.42", chg: "+0.82%", up: true },
-      { symbol: "USOIL", name: "WTI Crude Oil", cat: "Commodities", price: "70.18", chg: "-0.45%", up: false },
+      { symbol: "Gold/USD", cat: "Commodities", price: "3715.53", chg: "+1.39%", up: true },
+      { symbol: "Silver/USD", cat: "Commodities", price: "31.42", chg: "+0.82%", up: true },
+      { symbol: "WTI Crude Oil", cat: "Commodities", price: "70.18", chg: "-0.45%", up: false },
+
       // Crypto
-      { symbol: "BTCUSD", name: "Bitcoin / USD", cat: "Crypto", price: "97420.00", chg: "+2.15%", up: true },
-      { symbol: "ETHUSD", name: "Ethereum / USD", cat: "Crypto", price: "3640.50", chg: "+1.48%", up: true },
-      { symbol: "SOLUSD", name: "Solana / USD", cat: "Crypto", price: "214.80", chg: "-0.63%", up: false },
+      { symbol: "BTC/USD", cat: "Crypto", price: "45619.20", chg: "+2.15%", up: true },
+      { symbol: "ETH/USD", cat: "Crypto", price: "1412.75", chg: "+1.48%", up: true },
+
       // Forex
-      { symbol: "EURUSD", name: "Euro / US Dollar", cat: "Forex", price: "1.0512", chg: "+0.18%", up: true },
-      { symbol: "GBPUSD", name: "British Pound / USD", cat: "Forex", price: "1.2684", chg: "+0.31%", up: true },
-      { symbol: "USDJPY", name: "US Dollar / Yen", cat: "Forex", price: "153.42", chg: "-0.22%", up: false },
-      { symbol: "USDCHF", name: "US Dollar / Franc", cat: "Forex", price: "0.8845", chg: "+0.12%", up: true },
-      { symbol: "AUDUSD", name: "Aussie / US Dollar", cat: "Forex", price: "0.6390", chg: "-0.19%", up: false },
+      { symbol: "AUD/CAD", cat: "Forex", price: "0.92836", chg: "+0.14%", up: true },
+      { symbol: "AUD/CHF", cat: "Forex", price: "0.55902", chg: "-0.08%", up: false },
+      { symbol: "AUD/JPY", cat: "Forex", price: "104.247", chg: "+0.26%", up: true },
+      { symbol: "AUD/NZD", cat: "Forex", price: "1.20079", chg: "+0.05%", up: true },
+      { symbol: "AUD/USD", cat: "Forex", price: "0.64433", chg: "-0.19%", up: false },
+      { symbol: "EUR/AUD", cat: "Forex", price: "1.67172", chg: "+0.32%", up: true },
+      { symbol: "EUR/CAD", cat: "Forex", price: "1.55209", chg: "+0.11%", up: true },
+      { symbol: "EUR/CHF", cat: "Forex", price: "0.93461", chg: "-0.06%", up: false },
+      { symbol: "EUR/GBP", cat: "Forex", price: "0.83815", chg: "-0.12%", up: false },
+      { symbol: "EUR/JPY", cat: "Forex", price: "174.290", chg: "+0.29%", up: true },
+      { symbol: "EUR/NZD", cat: "Forex", price: "2.00767", chg: "+0.17%", up: true },
+      { symbol: "EUR/USD", cat: "Forex", price: "1.07725", chg: "+0.18%", up: true },
+      { symbol: "GBP/AUD", cat: "Forex", price: "1.99441", chg: "+0.34%", up: true },
+      { symbol: "GBP/CAD", cat: "Forex", price: "1.85167", chg: "+0.21%", up: true },
+      { symbol: "GBP/CHF", cat: "Forex", price: "1.11502", chg: "-0.09%", up: false },
+      { symbol: "GBP/JPY", cat: "Forex", price: "207.931", chg: "+0.41%", up: true },
+      { symbol: "GBP/NZD", cat: "Forex", price: "2.39502", chg: "+0.25%", up: true },
+      { symbol: "GBP/USD", cat: "Forex", price: "1.28520", chg: "+0.31%", up: true },
+      { symbol: "NZD/JPY", cat: "Forex", price: "86.797", chg: "+0.16%", up: true },
+      { symbol: "NZD/USD", cat: "Forex", price: "0.53653", chg: "-0.15%", up: false },
+      { symbol: "USD/CAD", cat: "Forex", price: "1.44080", chg: "+0.10%", up: true },
+      { symbol: "USD/CHF", cat: "Forex", price: "0.86755", chg: "+0.12%", up: true },
+      { symbol: "USD/JPY", cat: "Forex", price: "161.787", chg: "-0.22%", up: false },
+      { symbol: "USD/MXN", cat: "Forex", price: "19.9015", chg: "+0.44%", up: true },
+      { symbol: "USD/PLN", cat: "Forex", price: "4.1379", chg: "-0.18%", up: false },
+
       // Indices
-      { symbol: "US30", name: "Wall Street 30", cat: "Indices", price: "43890.00", chg: "+0.54%", up: true },
-      { symbol: "US100", name: "US Tech 100", cat: "Indices", price: "21140.00", chg: "+0.91%", up: true },
-      { symbol: "US500", name: "US 500 Index", cat: "Indices", price: "6045.00", chg: "+0.42%", up: true },
-      { symbol: "GER40", name: "Germany 40", cat: "Indices", price: "20285.00", chg: "+0.37%", up: true },
+      { symbol: "Netherlands 25", cat: "Indices", price: "1108.77", chg: "+0.24%", up: true },
+      { symbol: "Australia 200", cat: "Indices", price: "8290.40", chg: "+0.19%", up: true },
+      { symbol: "Wall Street 30", cat: "Indices", price: "47944.10", chg: "+0.54%", up: true },
+      { symbol: "France 40", cat: "Indices", price: "8104.40", chg: "-0.15%", up: false },
+      { symbol: "UK 100", cat: "Indices", price: "10591.20", chg: "+0.22%", up: true },
+      { symbol: "Germany 40", cat: "Indices", price: "25038.90", chg: "+0.37%", up: true },
+      { symbol: "Hong Kong 50", cat: "Indices", price: "21450.00", chg: "+0.62%", up: true },
+      { symbol: "Japan 225", cat: "Indices", price: "58034.00", chg: "+0.48%", up: true },
+      { symbol: "US Tech 100", cat: "Indices", price: "25993.90", chg: "+0.91%", up: true },
+      { symbol: "US 500", cat: "Indices", price: "6946.90", chg: "+0.42%", up: true },
+      { symbol: "Swiss 20", cat: "Indices", price: "12380.50", chg: "+0.13%", up: true },
+      { symbol: "Euro 50", cat: "Indices", price: "5992.10", chg: "+0.27%", up: true },
+
       // Synthetics
-      { symbol: "Volatility 100 Index", name: "Synthetics V100", cat: "Synthetics", price: "2274.59", chg: "+0.65%", up: true },
-      { symbol: "Volatility 75 Index", name: "Synthetics V75", cat: "Synthetics", price: "2915.34", chg: "-0.48%", up: false },
-      { symbol: "Boom 1000 Index", name: "Synthetics Boom 1000", cat: "Synthetics", price: "16074.95", chg: "+0.29%", up: true },
-      { symbol: "Crash 1000 Index", name: "Synthetics Crash 1000", cat: "Synthetics", price: "5453.83", chg: "-0.52%", up: false },
-      { symbol: "Step Index", name: "Synthetics Step", cat: "Synthetics", price: "7237.00", chg: "+0.15%", up: true }
+      { symbol: "Volatility 100 (1s) Index", cat: "Synthetics", price: "2294.47", chg: "-0.34%", up: false },
+      { symbol: "Volatility 10 (1s) Index", cat: "Synthetics", price: "9802.28", chg: "+0.18%", up: true },
+      { symbol: "Volatility 15 (1s) Index", cat: "Synthetics", price: "13976.346", chg: "+0.42%", up: true },
+      { symbol: "Volatility 25 (1s) Index", cat: "Synthetics", price: "1034215.59", chg: "+0.76%", up: true },
+      { symbol: "Volatility 30 (1s) Index", cat: "Synthetics", price: "7381.867", chg: "-0.25%", up: false },
+      { symbol: "Volatility 50 (1s) Index", cat: "Synthetics", price: "260076.88", chg: "+0.53%", up: true },
+      { symbol: "Volatility 75 (1s) Index", cat: "Synthetics", price: "2922.71", chg: "+0.39%", up: true },
+      { symbol: "Volatility 90 (1s) Index", cat: "Synthetics", price: "26672.317", chg: "+0.61%", up: true },
+      { symbol: "Boom 100 Index", cat: "Synthetics", price: "96623.291", chg: "+0.14%", up: true },
+      { symbol: "Boom 1000 Index", cat: "Synthetics", price: "16051.990", chg: "+0.29%", up: true },
+      { symbol: "Boom 150 Index", cat: "Synthetics", price: "9749.56966", chg: "-0.19%", up: false },
+      { symbol: "Boom 200 Index", cat: "Synthetics", price: "101678.887", chg: "+0.33%", up: true },
+      { symbol: "Boom 300 Index", cat: "Synthetics", price: "437.010", chg: "+0.11%", up: true },
+      { symbol: "Boom 50 Index", cat: "Synthetics", price: "102894.726", chg: "-0.28%", up: false },
+      { symbol: "Boom 500 Index", cat: "Synthetics", price: "6442.156", chg: "+0.17%", up: true },
+      { symbol: "Boom 600 Index", cat: "Synthetics", price: "5379.175", chg: "-0.15%", up: false },
+      { symbol: "Boom 900 Index", cat: "Synthetics", price: "9628.200", chg: "+0.21%", up: true },
+      { symbol: "Boom 99 Index", cat: "Synthetics", price: "106080.037", chg: "+0.24%", up: true },
+      { symbol: "Crash 100 Index", cat: "Synthetics", price: "94203.409", chg: "-0.46%", up: false },
+      { symbol: "Crash 1000 Index", cat: "Synthetics", price: "5469.292", chg: "-0.52%", up: false },
+      { symbol: "Crash 150 Index", cat: "Synthetics", price: "9434.35207", chg: "+0.19%", up: true },
+      { symbol: "Crash 200 Index", cat: "Synthetics", price: "102494.530", chg: "-0.31%", up: false },
+      { symbol: "Crash 300 Index", cat: "Synthetics", price: "2203.792", chg: "-0.12%", up: false },
+      { symbol: "Crash 50 Index", cat: "Synthetics", price: "99666.540", chg: "+0.27%", up: true },
+      { symbol: "Crash 500 Index", cat: "Synthetics", price: "2969.678", chg: "-0.22%", up: false },
+      { symbol: "Crash 600 Index", cat: "Synthetics", price: "19754.072", chg: "+0.16%", up: true },
+      { symbol: "Crash 900 Index", cat: "Synthetics", price: "15291.751", chg: "-0.18%", up: false },
+      { symbol: "Crash 99 Index", cat: "Synthetics", price: "95667.444", chg: "+0.20%", up: true },
+      { symbol: "Jump 10 Index", cat: "Synthetics", price: "86728.97", chg: "+0.45%", up: true },
+      { symbol: "Jump 100 Index", cat: "Synthetics", price: "24.76", chg: "-0.64%", up: false },
+      { symbol: "Jump 25 Index", cat: "Synthetics", price: "118297.17", chg: "+0.52%", up: true },
+      { symbol: "Jump 50 Index", cat: "Synthetics", price: "65146.73", chg: "-0.38%", up: false },
+      { symbol: "Jump 75 Index", cat: "Synthetics", price: "2987.45", chg: "+0.29%", up: true },
+      { symbol: "Range Break 100 Index", cat: "Synthetics", price: "50634.0", chg: "+0.14%", up: true },
+      { symbol: "Range Break 200 Index", cat: "Synthetics", price: "70615.0", chg: "-0.11%", up: false },
+      { symbol: "Bear Market Index", cat: "Synthetics", price: "821.8714", chg: "-0.35%", up: false },
+      { symbol: "Bull Market Index", cat: "Synthetics", price: "982.6865", chg: "+0.58%", up: true },
+      { symbol: "Volatility 10 Index", cat: "Synthetics", price: "4949.023", chg: "+0.15%", up: true },
+      { symbol: "Volatility 100 Index", cat: "Synthetics", price: "443.85", chg: "-0.27%", up: false },
+      { symbol: "Volatility 25 Index", cat: "Synthetics", price: "3027.909", chg: "+0.31%", up: true },
+      { symbol: "Volatility 50 Index", cat: "Synthetics", price: "78.4712", chg: "+0.24%", up: true },
+      { symbol: "Volatility 75 Index", cat: "Synthetics", price: "43477.8009", chg: "-0.48%", up: false },
+      { symbol: "AUD Basket", cat: "Synthetics", price: "889.363", chg: "+0.19%", up: true },
+      { symbol: "EUR Basket", cat: "Synthetics", price: "1041.294", chg: "+0.22%", up: true },
+      { symbol: "GBP Basket", cat: "Synthetics", price: "1004.421", chg: "-0.14%", up: false },
+      { symbol: "USD Basket", cat: "Synthetics", price: "1287.173", chg: "+0.12%", up: true },
+      { symbol: "Gold Basket", cat: "Synthetics", price: "891673.887", chg: "+1.18%", up: true },
+      { symbol: "Step Index 100", cat: "Synthetics", price: "7239.2", chg: "+0.15%", up: true },
+      { symbol: "Step Index 200", cat: "Synthetics", price: "11323.4", chg: "+0.18%", up: true },
+      { symbol: "Step Index 300", cat: "Synthetics", price: "13415.5", chg: "-0.09%", up: false },
+      { symbol: "Step Index 400", cat: "Synthetics", price: "15210.0", chg: "+0.12%", up: true },
+      { symbol: "Step Index 500", cat: "Synthetics", price: "17840.2", chg: "+0.21%", up: true }
     ];
 
-    let activeCategory = "All";
-    let searchQuery = "";
+    let activeCat = "All";
+    let searchTerm = "";
     let favOnly = false;
-    let favorites = new Set(["XAUUSD", "BTCUSD", "EURUSD", "Volatility 75 Index"]);
-    let selectedSymbol = "XAUUSD";
+    let favorites = new Set(["Gold/USD", "BTC/USD", "EUR/USD", "Volatility 75 (1s) Index", "Boom 1000 Index", "Crash 1000 Index"]);
+    let selectedSymbol = "Gold/USD";
     let latestAnalysis = null;
     let autoEnabled = false;
 
-    function escapeHtml(val) {
-      return String(val ?? "")
+    function esc(v) {
+      return String(v ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    function selectPair(sym) {
+    function generateSampleCandles(basePriceStr) {
+      const base = Math.max(0.01, Number(String(basePriceStr).replace(/,/g, "")) || 100);
+      const step = Math.max(0.0001, Number((base * 0.0025).toFixed(base < 10 ? 5 : 2)));
+      const dirs = [1, 1, -0.6, 1.2, 0.8, -0.5, 0.9, -0.4, 1.1, 0.7];
+      let cur = base - step * 4;
+      const out = [];
+      for (let i = 0; i < dirs.length; i++) {
+        const open = Number(cur.toFixed(base < 10 ? 5 : 2));
+        const delta = step * dirs[i];
+        const close = Number((open + delta).toFixed(base < 10 ? 5 : 2));
+        const high = Number((Math.max(open, close) + step * 0.45).toFixed(base < 10 ? 5 : 2));
+        const low = Number((Math.min(open, close) - step * 0.45).toFixed(base < 10 ? 5 : 2));
+        out.push({ open, high, low, close });
+        cur = close;
+      }
+      return out;
+    }
+
+    function selectInstrument(sym) {
       selectedSymbol = sym;
       document.getElementById("symbolInput").value = sym;
-      document.getElementById("activePairBadge").textContent = `Pair: ${sym}`;
+      document.getElementById("activePairChip").textContent = `Pair: ${sym}`;
+      document.getElementById("kpiAutoPair").textContent = `${sym} • ${document.getElementById("tfInput").value}`;
+      const found = MARKET_INSTRUMENTS.find((x) => x.symbol === sym);
+      const candles = generateSampleCandles(found ? found.price : "100");
+      document.getElementById("candlesInput").value = JSON.stringify(candles);
       renderPairs();
     }
 
-    function toggleFavorite(e, sym) {
-      e.stopPropagation();
+    function toggleFav(ev, sym) {
+      ev.stopPropagation();
       if (favorites.has(sym)) favorites.delete(sym);
       else favorites.add(sym);
       renderPairs();
     }
 
     function renderPairs() {
-      const grid = document.getElementById("pairsGrid");
-      const q = searchQuery.trim().toLowerCase();
+      const box = document.getElementById("pairsList");
+      const q = searchTerm.trim().toLowerCase();
 
-      const filtered = INSTRUMENTS.filter((item) => {
-        const matchCat = activeCategory === "All" || item.cat === activeCategory;
-        const matchFav = !favOnly || favorites.has(item.symbol);
-        const matchSearch =
+      const list = MARKET_INSTRUMENTS.filter((item) => {
+        const okCat = activeCat === "All" || item.cat === activeCat;
+        const okFav = !favOnly || favorites.has(item.symbol);
+        const okSearch =
           !q ||
           item.symbol.toLowerCase().includes(q) ||
-          item.name.toLowerCase().includes(q) ||
           item.cat.toLowerCase().includes(q);
-        return matchCat && matchFav && matchSearch;
+        return okCat && okFav && okSearch;
       });
 
-      document.getElementById("pairsCountTag").textContent = `${filtered.length} Pairs`;
+      document.getElementById("pairsCountBadge").textContent = `${list.length} / ${MARKET_INSTRUMENTS.length} Pairs`;
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="history-row">Hakuna pair iliyolingana na utafutaji wako.</div>`;
+      if (!list.length) {
+        box.innerHTML = `<div class="history-item">Hakuna pair iliyopatikana kwa utafutaji huu.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered
-        .map((item) => {
-          const isFav = favorites.has(item.symbol);
-          const isSelected = item.symbol === selectedSymbol;
+      box.innerHTML = list
+        .map((it) => {
+          const isFav = favorites.has(it.symbol);
+          const isSel = it.symbol === selectedSymbol;
           return `
-            <div class="pair-card ${isSelected ? "selected" : ""}" onclick="selectPair('${escapeHtml(item.symbol)}')">
-              <div class="pair-main">
-                <button type="button" class="star-btn ${isFav ? "fav" : ""}" title="Favorite" onclick="toggleFavorite(event, '${escapeHtml(item.symbol)}')">
+            <div class="pair-item ${isSel ? "active" : ""}" onclick="selectInstrument('${esc(it.symbol)}')">
+              <div class="pair-left">
+                <button type="button" class="fav-star ${isFav ? "on" : ""}" title="Favorite" onclick="toggleFav(event, '${esc(it.symbol)}')">
                   ${isFav ? "&#9733;" : "&#9734;"}
                 </button>
-                <div>
-                  <div class="pair-symbol">${escapeHtml(item.symbol)}</div>
-                  <div class="pair-cat">${escapeHtml(item.cat)} • ${escapeHtml(item.name)}</div>
+                <div style="min-width:0;">
+                  <div class="pair-name">${esc(it.symbol)}</div>
+                  <div class="pair-meta">${esc(it.cat)}</div>
                 </div>
               </div>
-              <div class="pair-right">
-                <div>${escapeHtml(item.price)}</div>
-                <div class="${item.up ? "chg-up" : "chg-dn"}">${escapeHtml(item.chg)}</div>
+              <div class="pair-price-box">
+                <div>${esc(it.price)}</div>
+                <div class="${it.up ? "up" : "dn"}">${esc(it.chg)}</div>
               </div>
             </div>
           `;
@@ -761,72 +838,79 @@
         .join("");
     }
 
-    document.querySelectorAll(".cat-btn").forEach((btn) => {
+    document.querySelectorAll(".cat-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".cat-pill").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        activeCategory = btn.getAttribute("data-cat");
+        activeCat = btn.getAttribute("data-cat");
         renderPairs();
       });
     });
 
-    document.getElementById("pairSearchInput").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
+    document.getElementById("pairSearch").addEventListener("input", (e) => {
+      searchTerm = e.target.value;
       renderPairs();
     });
 
-    document.getElementById("favOnlyBtn").addEventListener("click", (e) => {
+    document.getElementById("favFilterBtn").addEventListener("click", (e) => {
       favOnly = !favOnly;
       e.target.classList.toggle("active", favOnly);
       renderPairs();
     });
 
     document.getElementById("symbolInput").addEventListener("input", (e) => {
-      selectedSymbol = e.target.value.trim().toUpperCase() || "XAUUSD";
-      document.getElementById("activePairBadge").textContent = `Pair: ${selectedSymbol}`;
+      selectedSymbol = e.target.value.trim() || "Gold/USD";
+      document.getElementById("activePairChip").textContent = `Pair: ${selectedSymbol}`;
+      document.getElementById("kpiAutoPair").textContent = `${selectedSymbol} • ${document.getElementById("tfInput").value}`;
       renderPairs();
     });
 
-    // Tab switching
-    document.querySelectorAll(".opt-btn[data-tab]").forEach((btn) => {
+    document.getElementById("tfInput").addEventListener("change", (e) => {
+      document.getElementById("kpiAutoPair").textContent = `${selectedSymbol} • ${e.target.value}`;
+    });
+
+    // Proper View / Tab Switcher
+    document.querySelectorAll(".nav-btn[data-view]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".opt-btn[data-tab]").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".nav-btn[data-view]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        const tab = btn.getAttribute("data-tab");
+        const view = btn.getAttribute("data-view");
 
-        const pairsPanel = document.getElementById("panel-pairs");
-        const analysisPanel = document.getElementById("panel-analysis");
-        const mt5Panel = document.getElementById("panel-mt5");
-        const historyPanel = document.getElementById("panel-history");
+        const kpi = document.getElementById("sec-kpi");
+        const pairs = document.getElementById("sec-pairs");
+        const main = document.getElementById("sec-main");
+        const execCard = document.getElementById("card-execution");
+        const mt5Card = document.getElementById("card-mt5");
+        const hist = document.getElementById("sec-history");
 
-        [pairsPanel, analysisPanel, mt5Panel, historyPanel].forEach((p) => p.classList.remove("section-hidden"));
+        [kpi, pairs, main, execCard, mt5Card, hist].forEach((el) => el.classList.remove("hidden"));
 
-        if (tab === "pairs") {
-          [analysisPanel, mt5Panel, historyPanel].forEach((p) => p.classList.add("section-hidden"));
-        } else if (tab === "analysis") {
-          [pairsPanel, mt5Panel, historyPanel].forEach((p) => p.classList.add("section-hidden"));
-        } else if (tab === "mt5") {
-          [pairsPanel, analysisPanel, historyPanel].forEach((p) => p.classList.add("section-hidden"));
-        } else if (tab === "history") {
-          [pairsPanel, analysisPanel, mt5Panel].forEach((p) => p.classList.add("section-hidden"));
+        if (view === "pairs") {
+          [main, hist].forEach((el) => el.classList.add("hidden"));
+        } else if (view === "execution") {
+          [pairs, mt5Card, hist].forEach((el) => el.classList.add("hidden"));
+        } else if (view === "mt5") {
+          [pairs, execCard, hist].forEach((el) => el.classList.add("hidden"));
+        } else if (view === "history") {
+          [pairs, main].forEach((el) => el.classList.add("hidden"));
         }
       });
     });
 
     function renderHistory(items) {
-      const histEl = document.getElementById("historyContainer");
-      if (!Array.isArray(items) || items.length === 0) {
-        histEl.innerHTML = `<div class="history-row">Hakuna uchambuzi uliorekodiwa bado.</div>`;
+      const el = document.getElementById("historyList");
+      if (!Array.isArray(items) || !items.length) {
+        el.innerHTML = `<div class="history-item">Hakuna uchambuzi uliorekodiwa bado.</div>`;
         return;
       }
-      histEl.innerHTML = items
+      el.innerHTML = items
         .map((h) => `
-          <div class="history-row">
+          <div class="history-item">
             <div>
-              <strong>${escapeHtml(h.symbol)}</strong> (${escapeHtml(h.timeframe)}) @ <strong>${escapeHtml(h.entry)}</strong>
-              <span style="color:#94a3b8;">| SL ${escapeHtml(h.stopLoss)} • TP ${escapeHtml(h.takeProfit)}</span>
+              <strong>${esc(h.symbol)}</strong> (${esc(h.timeframe)}) @ <strong>${esc(h.entry)}</strong>
+              <span style="color:var(--muted);">| SL ${esc(h.stopLoss)} • TP ${esc(h.takeProfit)}</span>
             </div>
-            <span class="${h.side === "BUY" ? "pill-buy" : "pill-sell"}">${escapeHtml(h.side)}</span>
+            <span class="${h.side === "BUY" ? "pill-buy" : "pill-sell"}">${esc(h.side)}</span>
           </div>
         `)
         .join("");
@@ -834,21 +918,21 @@
 
     async function loadHistory() {
       try {
-        const res = await fetch("/api/commoneyflow/history");
-        const data = await res.json();
-        if (data.ok) renderHistory(data.history || []);
+        const r = await fetch("/api/commoneyflow/history");
+        const d = await r.json();
+        if (d.ok) renderHistory(d.history || []);
       } catch (_) {}
     }
 
     async function loadStatus() {
       try {
-        const res = await fetch("/api/commoneyflow/status");
-        const data = await res.json();
-        if (!data.ok) return;
+        const r = await fetch("/api/commoneyflow/status");
+        const d = await r.json();
+        if (!d.ok) return;
 
-        const acc = data.mt5Account || {};
-        const risk = data.riskConfig || {};
-        const auto = data.autoTrader || {};
+        const acc = d.mt5Account || {};
+        const risk = d.riskConfig || {};
+        const auto = d.autoTrader || {};
         autoEnabled = Boolean(auto.enabled);
 
         document.getElementById("mt5StatusText").textContent = acc.connected
@@ -861,7 +945,7 @@
         document.getElementById("kpiFloating").textContent = `Floating P/L: $${Number(acc.floatingPnl || 0).toFixed(2)}`;
         document.getElementById("kpiRisk").textContent = `${Number(risk.maxRiskPercentPerTrade || 1).toFixed(1)}% / ${Number(risk.maxDailyLossPercent || 3).toFixed(1)}%`;
         document.getElementById("kpiAuto").textContent = autoEnabled ? "ACTIVE" : "OFF";
-        document.getElementById("kpiAutoPair").textContent = `${auto.symbol || selectedSymbol} • ${auto.timeframe || "1H"}`;
+        document.getElementById("kpiAutoPair").textContent = `${selectedSymbol} • ${document.getElementById("tfInput").value}`;
 
         if (risk.maxRiskPercentPerTrade !== undefined) document.getElementById("riskPctInput").value = Number(risk.maxRiskPercentPerTrade);
         if (risk.maxDailyLossPercent !== undefined) document.getElementById("dailyLossInput").value = Number(risk.maxDailyLossPercent);
@@ -873,13 +957,13 @@
       const login = document.getElementById("mt5Login").value.trim();
       const server = document.getElementById("mt5Server").value.trim();
       const mode = document.getElementById("mt5Mode").value;
-      const res = await fetch("/api/commoneyflow/mt5/connect", {
+      const r = await fetch("/api/commoneyflow/mt5/connect", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ login, server, mode })
       });
-      const data = await res.json();
-      alert(data.ok ? "Akaunti ya MT5 imeunganishwa." : (data.error || "Imeshindikana kuunganisha."));
+      const d = await r.json();
+      alert(d.ok ? "Akaunti ya MT5 imeunganishwa." : (d.error || "Imeshindikana kuunganisha."));
       loadStatus();
     });
 
@@ -887,27 +971,27 @@
       const maxRiskPercentPerTrade = Number(document.getElementById("riskPctInput").value);
       const maxDailyLossPercent = Number(document.getElementById("dailyLossInput").value);
       const maxOpenTrades = Number(document.getElementById("maxOpenInput").value);
-      const res = await fetch("/api/commoneyflow/risk", {
+      const r = await fetch("/api/commoneyflow/risk", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ maxRiskPercentPerTrade, maxDailyLossPercent, maxOpenTrades })
       });
-      const data = await res.json();
-      alert(data.ok ? "Mipangilio ya Risk Guard imehifadhiwa." : (data.error || "Imeshindikana kuhifadhi."));
+      const d = await r.json();
+      alert(d.ok ? "Mipangilio ya Risk Guard imehifadhiwa." : (d.error || "Imeshindikana kuhifadhi."));
       loadStatus();
     });
 
     document.getElementById("toggleAutoBtn").addEventListener("click", async () => {
       const symbol = document.getElementById("symbolInput").value.trim();
       const timeframe = document.getElementById("tfInput").value;
-      const res = await fetch("/api/commoneyflow/auto-trader", {
+      const r = await fetch("/api/commoneyflow/auto-trader", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ enabled: !autoEnabled, symbol, timeframe })
       });
-      const data = await res.json();
-      if (data.ok) {
-        autoEnabled = Boolean(data.autoTrader.enabled);
+      const d = await r.json();
+      if (d.ok) {
+        autoEnabled = Boolean(d.autoTrader.enabled);
         loadStatus();
       }
     });
@@ -922,42 +1006,42 @@
         return alert("Muundo wa JSON wa mishumaa si sahihi.");
       }
 
-      const res = await fetch("/api/commoneyflow/analyze", {
+      const r = await fetch("/api/commoneyflow/analyze", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ symbol, timeframe, candles })
       });
-      const data = await res.json();
-      if (!data.ok) return alert(data.error || "Uchambuzi umeshindikana.");
+      const d = await r.json();
+      if (!d.ok) return alert(d.error || "Uchambuzi umeshindikana.");
 
-      latestAnalysis = data.analysis;
-      const a = data.analysis;
-      document.getElementById("signalBox").innerHTML = `
-        <div><strong>${escapeHtml(a.symbol)} (${escapeHtml(a.timeframe)})</strong> — <span class="${a.side === "BUY" ? "pill-buy" : "pill-sell"}">${escapeHtml(a.side)}</span> • <strong>${escapeHtml(a.trend)}</strong></div>
-        <div style="margin-top:6px;">Entry: <strong>${escapeHtml(a.entry)}</strong> | SL: <strong>${escapeHtml(a.stopLoss)}</strong> | TP: <strong>${escapeHtml(a.takeProfit)}</strong> | R:R: <strong>1:${escapeHtml(a.rrRatio)}</strong></div>
-        <div style="margin-top:4px;color:var(--yellow);">Lot Inayopendekezwa: <strong>${escapeHtml(a.suggestedLot)}</strong></div>
+      latestAnalysis = d.analysis;
+      const a = d.analysis;
+      document.getElementById("signalOutput").innerHTML = `
+        <div><strong>${esc(a.symbol)} (${esc(a.timeframe)})</strong> — <span class="${a.side === "BUY" ? "pill-buy" : "pill-sell"}">${esc(a.side)}</span> • <strong>${esc(a.trend)}</strong></div>
+        <div style="margin-top:6px;">Entry: <strong>${esc(a.entry)}</strong> | SL: <strong>${esc(a.stopLoss)}</strong> | TP: <strong>${esc(a.takeProfit)}</strong> | R:R: <strong>1:${esc(a.rrRatio)}</strong></div>
+        <div style="margin-top:4px;color:var(--yellow);">Lot Inayopendekezwa: <strong>${esc(a.suggestedLot)}</strong></div>
       `;
-      renderHistory(data.history || []);
+      renderHistory(d.history || []);
     });
 
-    async function dispatchOrder(side) {
+    async function sendOrder(side) {
       const symbol = document.getElementById("symbolInput").value.trim();
       const lot = latestAnalysis ? latestAnalysis.suggestedLot : 0.01;
       const stopLoss = latestAnalysis ? latestAnalysis.stopLoss : 0;
       const takeProfit = latestAnalysis ? latestAnalysis.takeProfit : 0;
-      const res = await fetch("/api/commoneyflow/order", {
+      const r = await fetch("/api/commoneyflow/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ symbol, side, lot, stopLoss, takeProfit })
       });
-      const data = await res.json();
-      alert(data.ok ? `Oda ya ${side} imewekwa kwenye foleni ya MT5.` : (data.error || "Oda imekataliwa na Risk Guard."));
+      const d = await r.json();
+      alert(d.ok ? `Oda ya ${side} imewekwa kwenye foleni ya MT5.` : (d.error || "Oda imekataliwa na Risk Guard."));
     }
 
-    document.getElementById("buyBtn").addEventListener("click", () => dispatchOrder("BUY"));
-    document.getElementById("sellBtn").addEventListener("click", () => dispatchOrder("SELL"));
+    document.getElementById("buyBtn").addEventListener("click", () => sendOrder("BUY"));
+    document.getElementById("sellBtn").addEventListener("click", () => sendOrder("SELL"));
 
-    renderPairs();
+    selectInstrument("Gold/USD");
     loadStatus();
     loadHistory();
   </script>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sw">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -39,7 +39,7 @@
     }
 
     .app {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -257,12 +257,14 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
       gap: 9px;
-      max-height: 420px;
+      max-height: 410px;
       overflow-y: auto;
       padding-right: 2px;
     }
 
     .pair-item {
+      width: 100%;
+      text-align: left;
       background: var(--bg-dark);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -273,6 +275,7 @@
       gap: 8px;
       cursor: pointer;
       transition: all 0.14s ease;
+      color: var(--text);
     }
 
     .pair-item:hover {
@@ -282,7 +285,8 @@
 
     .pair-item.active {
       border-color: var(--gold);
-      background: rgba(250, 204, 21, 0.08);
+      background: rgba(250, 204, 21, 0.10);
+      box-shadow: inset 0 0 0 1px rgba(250, 204, 21, 0.35);
     }
 
     .pair-left {
@@ -296,9 +300,10 @@
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 15px;
+      font-size: 16px;
       cursor: pointer;
       padding: 0;
+      line-height: 1;
     }
 
     .fav-star.on { color: var(--gold); }
@@ -420,6 +425,46 @@
       font-weight: 800;
     }
 
+    /* Chat Screen */
+    .chat-feed {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chat-msg {
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .chat-msg.sys {
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      color: #e0f2fe;
+    }
+
+    .chat-msg.user {
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: var(--yellow);
+      align-self: flex-end;
+    }
+
+    .chat-input-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
     .history-list {
       display: flex;
       flex-direction: column;
@@ -462,7 +507,7 @@
         <div class="brand-sub">Global Markets, Risk Guard &amp; MT4/MT5 Execution Terminal</div>
       </div>
       <div class="header-badges">
-        <div id="activePairChip" class="pair-chip">Pair: Gold/USD</div>
+        <div id="activePairChip" class="pair-chip">Active Pair: Gold/USD</div>
         <div id="mt5StatusChip" class="status-chip">
           <span class="dot"></span>
           <span id="mt5StatusText">MT5: DEMO / Ready</span>
@@ -474,6 +519,7 @@
     <nav class="nav-tabs" aria-label="Main Navigation">
       <button type="button" class="nav-btn active" data-view="all">Dashboard</button>
       <button type="button" class="nav-btn" data-view="pairs">All Pairs</button>
+      <button type="button" class="nav-btn" data-view="chat">Chat Screen</button>
       <button type="button" class="nav-btn" data-view="execution">Signal &amp; Execution</button>
       <button type="button" class="nav-btn" data-view="mt5">MT5 &amp; Risk Guard</button>
       <button type="button" class="nav-btn" data-view="history">History</button>
@@ -511,7 +557,7 @@
       </div>
 
       <div class="search-bar">
-        <input id="pairSearch" type="text" placeholder="Search instruments... (mfano: Gold/USD, Volatility 100 (1s), Boom 1000, EUR/USD)" />
+        <input id="pairSearch" type="text" placeholder="Search instruments (e.g. Gold/USD, Volatility 100 (1s), Boom 1000, EUR/USD)..." />
         <button type="button" id="favFilterBtn" class="nav-btn">&#9733; Favorites</button>
       </div>
 
@@ -527,13 +573,32 @@
       <div id="pairsList" class="pairs-list"></div>
     </section>
 
-    <!-- Execution & MT5 Two Columns -->
+    <!-- Chat Screen & Signal/Execution -->
     <section id="sec-main" class="two-col">
+      <!-- Chat Screen -->
+      <div id="card-chat" class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">Chat Screen</h2>
+          <span class="badge-info">Direct Console</span>
+        </div>
+
+        <div id="chatFeed" class="chat-feed">
+          <div class="chat-msg sys">
+            COMMONEYFLOW Chat ready. Select any pair above or type commands such as <strong>analyze Gold/USD</strong>, <strong>buy</strong>, <strong>sell</strong>, or <strong>auto on</strong>.
+          </div>
+        </div>
+
+        <div class="chat-input-row">
+          <input id="chatInput" type="text" placeholder="Type command (e.g. analyze EUR/USD, buy, sell, status)..." />
+          <button type="button" id="sendChatBtn" class="btn btn-gold">Send</button>
+        </div>
+      </div>
+
       <!-- Signal & Execution -->
       <div id="card-execution" class="section-card">
         <div class="section-head">
           <h2 class="section-title">Signal &amp; Order Execution</h2>
-          <span class="badge-info">AI &amp; Orders</span>
+          <span class="badge-info">Orders</span>
         </div>
 
         <div class="row-2">
@@ -556,22 +621,25 @@
 
         <div class="btn-row">
           <button type="button" id="analyzeBtn" class="btn btn-gold">Analyze Pair</button>
-          <button type="button" id="buyBtn" class="btn btn-green">BUY Oda</button>
-          <button type="button" id="sellBtn" class="btn btn-red">SELL Oda</button>
+          <button type="button" id="buyBtn" class="btn btn-green">BUY Order</button>
+          <button type="button" id="sellBtn" class="btn btn-red">SELL Order</button>
         </div>
 
         <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;">
           <strong style="color:var(--yellow);font-size:13px;">Auto-Trader Mode</strong>
           <button type="button" id="toggleAutoBtn" class="btn btn-blue" style="padding:7px 12px;font-size:12px;">
-            Washa / Zima Auto-Trader
+            Toggle Auto-Trader
           </button>
         </div>
 
         <div id="signalOutput" class="signal-box">
-          Chagua pair yoyote juu kisha bonyeza <strong>Analyze Pair</strong> kupata Entry, Stop Loss, Take Profit, na lot size.
+          Select any pair above and click <strong>Analyze Pair</strong> to view trend, Entry, Stop Loss, Take Profit, and suggested lot size.
         </div>
       </div>
+    </section>
 
+    <!-- MT5 & History -->
+    <section id="sec-secondary" class="two-col">
       <!-- MT5 & Risk Guard -->
       <div id="card-mt5" class="section-card">
         <div class="section-head">
@@ -580,10 +648,10 @@
         </div>
 
         <label for="mt5Login">MT5 Login</label>
-        <input id="mt5Login" type="text" placeholder="Mfano: 50123456" />
+        <input id="mt5Login" type="text" placeholder="e.g. 50123456" />
 
         <label for="mt5Server">MT5 Server</label>
-        <input id="mt5Server" type="text" placeholder="Mfano: MetaQuotes-Demo" />
+        <input id="mt5Server" type="text" placeholder="e.g. MetaQuotes-Demo" />
 
         <div class="row-2">
           <div>
@@ -611,24 +679,24 @@
         </div>
 
         <div class="btn-row">
-          <button type="button" id="connectMt5Btn" class="btn btn-blue">Unganisha MT5</button>
-          <button type="button" id="saveRiskBtn" class="btn btn-gold">Hifadhi Risk Guard</button>
+          <button type="button" id="connectMt5Btn" class="btn btn-blue">Connect MT5</button>
+          <button type="button" id="saveRiskBtn" class="btn btn-gold">Save Risk Guard</button>
         </div>
 
         <div class="risk-note">
-          Jaribu kwanza kwenye <strong>DEMO</strong> na weka mipaka ya hatari kabla ya kutumia akaunti ya LIVE.
+          Always test on <strong>DEMO</strong> first and set strict risk limits before using a LIVE account.
         </div>
       </div>
-    </section>
 
-    <!-- History Section -->
-    <section id="sec-history" class="section-card">
-      <div class="section-head">
-        <h2 class="section-title">History ya Uchambuzi</h2>
-        <span class="badge-info">Records</span>
-      </div>
-      <div id="historyList" class="history-list">
-        <div class="history-item">Hakuna uchambuzi uliorekodiwa bado.</div>
+      <!-- Analysis History -->
+      <div id="card-history" class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">Analysis History</h2>
+          <span class="badge-info">Records</span>
+        </div>
+        <div id="historyList" class="history-list">
+          <div class="history-item">No analysis recorded yet.</div>
+        </div>
       </div>
     </section>
   </div>
@@ -756,33 +824,47 @@
         .replace(/"/g, "&quot;");
     }
 
+    function appendChat(role, htmlText) {
+      const feed = document.getElementById("chatFeed");
+      const div = document.createElement("div");
+      div.className = `chat-msg ${role}`;
+      div.innerHTML = htmlText;
+      feed.appendChild(div);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
     function generateSampleCandles(basePriceStr) {
       const base = Math.max(0.01, Number(String(basePriceStr).replace(/,/g, "")) || 100);
-      const step = Math.max(0.0001, Number((base * 0.0025).toFixed(base < 10 ? 5 : 2)));
+      const decimals = base < 10 ? 5 : 2;
+      const step = Math.max(0.0001, Number((base * 0.0025).toFixed(decimals)));
       const dirs = [1, 1, -0.6, 1.2, 0.8, -0.5, 0.9, -0.4, 1.1, 0.7];
       let cur = base - step * 4;
       const out = [];
       for (let i = 0; i < dirs.length; i++) {
-        const open = Number(cur.toFixed(base < 10 ? 5 : 2));
+        const open = Number(cur.toFixed(decimals));
         const delta = step * dirs[i];
-        const close = Number((open + delta).toFixed(base < 10 ? 5 : 2));
-        const high = Number((Math.max(open, close) + step * 0.45).toFixed(base < 10 ? 5 : 2));
-        const low = Number((Math.min(open, close) - step * 0.45).toFixed(base < 10 ? 5 : 2));
+        const close = Number((open + delta).toFixed(decimals));
+        const high = Number((Math.max(open, close) + step * 0.45).toFixed(decimals));
+        const low = Number((Math.min(open, close) - step * 0.45).toFixed(decimals));
         out.push({ open, high, low, close });
         cur = close;
       }
       return out;
     }
 
-    function selectInstrument(sym) {
+    function selectInstrument(sym, runAutoAnalyze = false) {
       selectedSymbol = sym;
       document.getElementById("symbolInput").value = sym;
-      document.getElementById("activePairChip").textContent = `Pair: ${sym}`;
+      document.getElementById("activePairChip").textContent = `Active Pair: ${sym}`;
       document.getElementById("kpiAutoPair").textContent = `${sym} • ${document.getElementById("tfInput").value}`;
       const found = MARKET_INSTRUMENTS.find((x) => x.symbol === sym);
       const candles = generateSampleCandles(found ? found.price : "100");
       document.getElementById("candlesInput").value = JSON.stringify(candles);
       renderPairs();
+      appendChat("sys", `Selected <strong>${esc(sym)}</strong> (${found ? esc(found.cat) : "Instrument"}) @ <strong>${found ? esc(found.price) : "N/A"}</strong>.`);
+      if (runAutoAnalyze) {
+        runAnalysis();
+      }
     }
 
     function toggleFav(ev, sym) {
@@ -809,33 +891,46 @@
       document.getElementById("pairsCountBadge").textContent = `${list.length} / ${MARKET_INSTRUMENTS.length} Pairs`;
 
       if (!list.length) {
-        box.innerHTML = `<div class="history-item">Hakuna pair iliyopatikana kwa utafutaji huu.</div>`;
+        box.innerHTML = `<div class="history-item">No matching instruments found.</div>`;
         return;
       }
 
-      box.innerHTML = list
-        .map((it) => {
-          const isFav = favorites.has(it.symbol);
-          const isSel = it.symbol === selectedSymbol;
-          return `
-            <div class="pair-item ${isSel ? "active" : ""}" onclick="selectInstrument('${esc(it.symbol)}')">
-              <div class="pair-left">
-                <button type="button" class="fav-star ${isFav ? "on" : ""}" title="Favorite" onclick="toggleFav(event, '${esc(it.symbol)}')">
-                  ${isFav ? "&#9733;" : "&#9734;"}
-                </button>
-                <div style="min-width:0;">
-                  <div class="pair-name">${esc(it.symbol)}</div>
-                  <div class="pair-meta">${esc(it.cat)}</div>
-                </div>
-              </div>
-              <div class="pair-price-box">
-                <div>${esc(it.price)}</div>
-                <div class="${it.up ? "up" : "dn"}">${esc(it.chg)}</div>
-              </div>
+      box.innerHTML = "";
+      list.forEach((it) => {
+        const isFav = favorites.has(it.symbol);
+        const isSel = it.symbol === selectedSymbol;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `pair-item ${isSel ? "active" : ""}`;
+        btn.innerHTML = `
+          <div class="pair-left">
+            <span class="fav-star ${isFav ? "on" : ""}" title="Favorite">${isFav ? "&#9733;" : "&#9734;"}</span>
+            <div style="min-width:0;">
+              <div class="pair-name">${esc(it.symbol)}</div>
+              <div class="pair-meta">${esc(it.cat)}</div>
             </div>
-          `;
-        })
-        .join("");
+          </div>
+          <div class="pair-price-box">
+            <div>${esc(it.price)}</div>
+            <div class="${it.up ? "up" : "dn"}">${esc(it.chg)}</div>
+          </div>
+        `;
+
+        const starEl = btn.querySelector(".fav-star");
+        starEl.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          if (favorites.has(it.symbol)) favorites.delete(it.symbol);
+          else favorites.add(it.symbol);
+          renderPairs();
+        });
+
+        btn.addEventListener("click", () => {
+          selectInstrument(it.symbol, true);
+        });
+
+        box.appendChild(btn);
+      });
     }
 
     document.querySelectorAll(".cat-pill").forEach((btn) => {
@@ -860,7 +955,7 @@
 
     document.getElementById("symbolInput").addEventListener("input", (e) => {
       selectedSymbol = e.target.value.trim() || "Gold/USD";
-      document.getElementById("activePairChip").textContent = `Pair: ${selectedSymbol}`;
+      document.getElementById("activePairChip").textContent = `Active Pair: ${selectedSymbol}`;
       document.getElementById("kpiAutoPair").textContent = `${selectedSymbol} • ${document.getElementById("tfInput").value}`;
       renderPairs();
     });
@@ -869,7 +964,7 @@
       document.getElementById("kpiAutoPair").textContent = `${selectedSymbol} • ${e.target.value}`;
     });
 
-    // Proper View / Tab Switcher
+    // View / Tab Switcher
     document.querySelectorAll(".nav-btn[data-view]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".nav-btn[data-view]").forEach((b) => b.classList.remove("active"));
@@ -879,20 +974,24 @@
         const kpi = document.getElementById("sec-kpi");
         const pairs = document.getElementById("sec-pairs");
         const main = document.getElementById("sec-main");
+        const chatCard = document.getElementById("card-chat");
         const execCard = document.getElementById("card-execution");
+        const secondary = document.getElementById("sec-secondary");
         const mt5Card = document.getElementById("card-mt5");
-        const hist = document.getElementById("sec-history");
+        const histCard = document.getElementById("card-history");
 
-        [kpi, pairs, main, execCard, mt5Card, hist].forEach((el) => el.classList.remove("hidden"));
+        [kpi, pairs, main, chatCard, execCard, secondary, mt5Card, histCard].forEach((el) => el.classList.remove("hidden"));
 
         if (view === "pairs") {
-          [main, hist].forEach((el) => el.classList.add("hidden"));
+          [main, secondary].forEach((el) => el.classList.add("hidden"));
+        } else if (view === "chat") {
+          [pairs, execCard, secondary].forEach((el) => el.classList.add("hidden"));
         } else if (view === "execution") {
-          [pairs, mt5Card, hist].forEach((el) => el.classList.add("hidden"));
+          [pairs, chatCard, secondary].forEach((el) => el.classList.add("hidden"));
         } else if (view === "mt5") {
-          [pairs, execCard, hist].forEach((el) => el.classList.add("hidden"));
+          [pairs, main, histCard].forEach((el) => el.classList.add("hidden"));
         } else if (view === "history") {
-          [pairs, main].forEach((el) => el.classList.add("hidden"));
+          [pairs, main, mt5Card].forEach((el) => el.classList.add("hidden"));
         }
       });
     });
@@ -900,7 +999,7 @@
     function renderHistory(items) {
       const el = document.getElementById("historyList");
       if (!Array.isArray(items) || !items.length) {
-        el.innerHTML = `<div class="history-item">Hakuna uchambuzi uliorekodiwa bado.</div>`;
+        el.innerHTML = `<div class="history-item">No analysis recorded yet.</div>`;
         return;
       }
       el.innerHTML = items
@@ -953,6 +1052,57 @@
       } catch (_) {}
     }
 
+    async function runAnalysis() {
+      const symbol = document.getElementById("symbolInput").value.trim();
+      const timeframe = document.getElementById("tfInput").value;
+      let candles = [];
+      try {
+        candles = JSON.parse(document.getElementById("candlesInput").value);
+      } catch (_) {
+        appendChat("sys", "Invalid JSON format in Price Candles.");
+        return;
+      }
+
+      const r = await fetch("/api/commoneyflow/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ symbol, timeframe, candles })
+      });
+      const d = await r.json();
+      if (!d.ok) {
+        appendChat("sys", esc(d.error || "Analysis failed."));
+        return;
+      }
+
+      latestAnalysis = d.analysis;
+      const a = d.analysis;
+      document.getElementById("signalOutput").innerHTML = `
+        <div><strong>${esc(a.symbol)} (${esc(a.timeframe)})</strong> — <span class="${a.side === "BUY" ? "pill-buy" : "pill-sell"}">${esc(a.side)}</span> • <strong>${esc(a.trend)}</strong></div>
+        <div style="margin-top:6px;">Entry: <strong>${esc(a.entry)}</strong> | SL: <strong>${esc(a.stopLoss)}</strong> | TP: <strong>${esc(a.takeProfit)}</strong> | R:R: <strong>1:${esc(a.rrRatio)}</strong></div>
+        <div style="margin-top:4px;color:var(--yellow);">Suggested Lot: <strong>${esc(a.suggestedLot)}</strong></div>
+      `;
+      renderHistory(d.history || []);
+      appendChat("sys", `Signal for <strong>${esc(a.symbol)}</strong> (${esc(a.timeframe)}): <strong>${esc(a.side)}</strong> | Entry ${esc(a.entry)}, SL ${esc(a.stopLoss)}, TP ${esc(a.takeProfit)}, Lot ${esc(a.suggestedLot)}.`);
+    }
+
+    async function sendOrder(side) {
+      const symbol = document.getElementById("symbolInput").value.trim();
+      const lot = latestAnalysis ? latestAnalysis.suggestedLot : 0.01;
+      const stopLoss = latestAnalysis ? latestAnalysis.stopLoss : 0;
+      const takeProfit = latestAnalysis ? latestAnalysis.takeProfit : 0;
+      const r = await fetch("/api/commoneyflow/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ symbol, side, lot, stopLoss, takeProfit })
+      });
+      const d = await r.json();
+      if (d.ok) {
+        appendChat("sys", `<strong>${esc(side)}</strong> order queued for <strong>${esc(symbol)}</strong> (${esc(lot)} lot).`);
+      } else {
+        appendChat("sys", `Order blocked: ${esc(d.error || "Risk Guard check failed.")}`);
+      }
+    }
+
     document.getElementById("connectMt5Btn").addEventListener("click", async () => {
       const login = document.getElementById("mt5Login").value.trim();
       const server = document.getElementById("mt5Server").value.trim();
@@ -963,7 +1113,7 @@
         body: JSON.stringify({ login, server, mode })
       });
       const d = await r.json();
-      alert(d.ok ? "Akaunti ya MT5 imeunganishwa." : (d.error || "Imeshindikana kuunganisha."));
+      appendChat("sys", d.ok ? `MT5 connected (${esc(mode)}).` : esc(d.error || "MT5 connection failed."));
       loadStatus();
     });
 
@@ -977,7 +1127,7 @@
         body: JSON.stringify({ maxRiskPercentPerTrade, maxDailyLossPercent, maxOpenTrades })
       });
       const d = await r.json();
-      alert(d.ok ? "Mipangilio ya Risk Guard imehifadhiwa." : (d.error || "Imeshindikana kuhifadhi."));
+      appendChat("sys", d.ok ? "Risk Guard settings saved." : esc(d.error || "Failed to save Risk Guard."));
       loadStatus();
     });
 
@@ -992,56 +1142,49 @@
       const d = await r.json();
       if (d.ok) {
         autoEnabled = Boolean(d.autoTrader.enabled);
+        appendChat("sys", `Auto-Trader is now <strong>${autoEnabled ? "ACTIVE" : "OFF"}</strong> on ${esc(symbol)}.`);
         loadStatus();
       }
     });
 
-    document.getElementById("analyzeBtn").addEventListener("click", async () => {
-      const symbol = document.getElementById("symbolInput").value.trim();
-      const timeframe = document.getElementById("tfInput").value;
-      let candles = [];
-      try {
-        candles = JSON.parse(document.getElementById("candlesInput").value);
-      } catch (_) {
-        return alert("Muundo wa JSON wa mishumaa si sahihi.");
-      }
-
-      const r = await fetch("/api/commoneyflow/analyze", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ symbol, timeframe, candles })
-      });
-      const d = await r.json();
-      if (!d.ok) return alert(d.error || "Uchambuzi umeshindikana.");
-
-      latestAnalysis = d.analysis;
-      const a = d.analysis;
-      document.getElementById("signalOutput").innerHTML = `
-        <div><strong>${esc(a.symbol)} (${esc(a.timeframe)})</strong> — <span class="${a.side === "BUY" ? "pill-buy" : "pill-sell"}">${esc(a.side)}</span> • <strong>${esc(a.trend)}</strong></div>
-        <div style="margin-top:6px;">Entry: <strong>${esc(a.entry)}</strong> | SL: <strong>${esc(a.stopLoss)}</strong> | TP: <strong>${esc(a.takeProfit)}</strong> | R:R: <strong>1:${esc(a.rrRatio)}</strong></div>
-        <div style="margin-top:4px;color:var(--yellow);">Lot Inayopendekezwa: <strong>${esc(a.suggestedLot)}</strong></div>
-      `;
-      renderHistory(d.history || []);
-    });
-
-    async function sendOrder(side) {
-      const symbol = document.getElementById("symbolInput").value.trim();
-      const lot = latestAnalysis ? latestAnalysis.suggestedLot : 0.01;
-      const stopLoss = latestAnalysis ? latestAnalysis.stopLoss : 0;
-      const takeProfit = latestAnalysis ? latestAnalysis.takeProfit : 0;
-      const r = await fetch("/api/commoneyflow/order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ symbol, side, lot, stopLoss, takeProfit })
-      });
-      const d = await r.json();
-      alert(d.ok ? `Oda ya ${side} imewekwa kwenye foleni ya MT5.` : (d.error || "Oda imekataliwa na Risk Guard."));
-    }
-
+    document.getElementById("analyzeBtn").addEventListener("click", runAnalysis);
     document.getElementById("buyBtn").addEventListener("click", () => sendOrder("BUY"));
     document.getElementById("sellBtn").addEventListener("click", () => sendOrder("SELL"));
 
-    selectInstrument("Gold/USD");
+    document.getElementById("sendChatBtn").addEventListener("click", async () => {
+      const inp = document.getElementById("chatInput");
+      const raw = inp.value.trim();
+      if (!raw) return;
+      appendChat("user", esc(raw));
+      inp.value = "";
+
+      const lower = raw.toLowerCase();
+      const matched = MARKET_INSTRUMENTS.find((x) => lower.includes(x.symbol.toLowerCase()));
+      if (matched) {
+        selectInstrument(matched.symbol, false);
+      }
+
+      if (lower.startsWith("buy")) {
+        await sendOrder("BUY");
+      } else if (lower.startsWith("sell")) {
+        await sendOrder("SELL");
+      } else if (lower.includes("auto on") || lower.includes("enable auto")) {
+        if (!autoEnabled) document.getElementById("toggleAutoBtn").click();
+      } else if (lower.includes("auto off") || lower.includes("disable auto")) {
+        if (autoEnabled) document.getElementById("toggleAutoBtn").click();
+      } else {
+        await runAnalysis();
+      }
+    });
+
+    document.getElementById("chatInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("sendChatBtn").click();
+      }
+    });
+
+    selectInstrument("Gold/USD", false);
     loadStatus();
     loadHistory();
   </script>

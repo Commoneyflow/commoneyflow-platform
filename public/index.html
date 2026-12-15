@@ -514,7 +514,33 @@
     let latestAnalysis = null;
     let autoEnabled = false;
 
-    // Tab switching for Dashboard & Options
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderHistory(items) {
+      const histEl = document.getElementById("historyContainer");
+      if (!Array.isArray(items) || items.length === 0) {
+        histEl.innerHTML = `<div class="history-row">Hakuna uchambuzi uliorekodiwa bado.</div>`;
+        return;
+      }
+      histEl.innerHTML = items
+        .map((h) => `
+          <div class="history-row">
+            <div>
+              <strong>${escapeHtml(h.symbol)}</strong> (${escapeHtml(h.timeframe)}) @ <strong>${escapeHtml(h.entry)}</strong>
+              <span style="color:#94a3b8;">| SL ${escapeHtml(h.stopLoss)} • TP ${escapeHtml(h.takeProfit)}</span>
+            </div>
+            <span class="${h.side === "BUY" ? "pill-buy" : "pill-sell"}">${escapeHtml(h.side)}</span>
+          </div>
+        `)
+        .join("");
+    }
+
     document.querySelectorAll(".opt-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("active"));
@@ -542,6 +568,14 @@
       });
     });
 
+    async function loadHistory() {
+      try {
+        const res = await fetch("/api/commoneyflow/history");
+        const data = await res.json();
+        if (data.ok) renderHistory(data.history || []);
+      } catch (_) {}
+    }
+
     async function loadStatus() {
       try {
         const res = await fetch("/api/commoneyflow/status");
@@ -565,6 +599,16 @@
         document.getElementById("kpiRisk").textContent = `${Number(risk.maxRiskPercentPerTrade || 1).toFixed(1)}% / ${Number(risk.maxDailyLossPercent || 3).toFixed(1)}%`;
         document.getElementById("kpiAuto").textContent = autoEnabled ? "ACTIVE" : "OFF";
         document.getElementById("kpiAutoPair").textContent = `${auto.symbol || "XAUUSD"} • ${auto.timeframe || "1H"}`;
+
+        if (risk.maxRiskPercentPerTrade !== undefined) {
+          document.getElementById("riskPctInput").value = Number(risk.maxRiskPercentPerTrade);
+        }
+        if (risk.maxDailyLossPercent !== undefined) {
+          document.getElementById("dailyLossInput").value = Number(risk.maxDailyLossPercent);
+        }
+        if (risk.maxOpenTrades !== undefined) {
+          document.getElementById("maxOpenInput").value = Number(risk.maxOpenTrades);
+        }
       } catch (_) {}
     }
 
@@ -636,23 +680,12 @@
       latestAnalysis = data.analysis;
       const a = data.analysis;
       document.getElementById("signalBox").innerHTML = `
-        <div><strong>${a.symbol} (${a.timeframe})</strong> — <span class="${a.side === "BUY" ? "pill-buy" : "pill-sell"}">${a.side}</span> • <strong>${a.trend}</strong></div>
-        <div style="margin-top:6px;">Entry: <strong>${a.entry}</strong> | SL: <strong>${a.stopLoss}</strong> | TP: <strong>${a.takeProfit}</strong> | R:R: <strong>1:${a.rrRatio}</strong></div>
-        <div style="margin-top:4px;color:var(--yellow);">Lot Inayopendekezwa: <strong>${a.suggestedLot}</strong></div>
+        <div><strong>${escapeHtml(a.symbol)} (${escapeHtml(a.timeframe)})</strong> — <span class="${a.side === "BUY" ? "pill-buy" : "pill-sell"}">${escapeHtml(a.side)}</span> • <strong>${escapeHtml(a.trend)}</strong></div>
+        <div style="margin-top:6px;">Entry: <strong>${escapeHtml(a.entry)}</strong> | SL: <strong>${escapeHtml(a.stopLoss)}</strong> | TP: <strong>${escapeHtml(a.takeProfit)}</strong> | R:R: <strong>1:${escapeHtml(a.rrRatio)}</strong></div>
+        <div style="margin-top:4px;color:var(--yellow);">Lot Inayopendekezwa: <strong>${escapeHtml(a.suggestedLot)}</strong></div>
       `;
 
-      const histEl = document.getElementById("historyContainer");
-      histEl.innerHTML = (data.history || [])
-        .map((h) => `
-          <div class="history-row">
-            <div>
-              <strong>${h.symbol}</strong> (${h.timeframe}) @ <strong>${h.entry}</strong>
-              <span style="color:#94a3b8;">| SL ${h.stopLoss} • TP ${h.takeProfit}</span>
-            </div>
-            <span class="${h.side === "BUY" ? "pill-buy" : "pill-sell"}">${h.side}</span>
-          </div>
-        `)
-        .join("");
+      renderHistory(data.history || []);
     });
 
     async function dispatchOrder(side) {
@@ -674,6 +707,7 @@
     document.getElementById("sellBtn").addEventListener("click", () => dispatchOrder("SELL"));
 
     loadStatus();
+    loadHistory();
   </script>
 </body>
 </html>

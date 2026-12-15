@@ -219,6 +219,67 @@
       font-weight: 800;
     }
 
+    /* Market Chart Graph */
+    .chart-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chart-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .chart-price {
+      color: var(--yellow);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .chart-mode-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      background: var(--bg-dark);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mini-btn.active {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--bright-blue);
+    }
+
+    .chart-wrap {
+      background: #04070e;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      overflow: hidden;
+    }
+
+    canvas#marketChart {
+      width: 100%;
+      height: 310px;
+      display: block;
+    }
+
     /* Pairs Browser */
     .search-bar {
       display: grid;
@@ -257,7 +318,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
       gap: 9px;
-      max-height: 410px;
+      max-height: 390px;
       overflow-y: auto;
       padding-right: 2px;
     }
@@ -425,46 +486,6 @@
       font-weight: 800;
     }
 
-    /* Chat Screen */
-    .chat-feed {
-      background: var(--bg-dark);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      max-height: 240px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .chat-msg {
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      line-height: 1.45;
-    }
-
-    .chat-msg.sys {
-      background: rgba(14, 165, 233, 0.12);
-      border: 1px solid rgba(14, 165, 233, 0.35);
-      color: #e0f2fe;
-    }
-
-    .chat-msg.user {
-      background: rgba(250, 204, 21, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      color: var(--yellow);
-      align-self: flex-end;
-    }
-
-    .chat-input-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-    }
-
     .history-list {
       display: flex;
       flex-direction: column;
@@ -504,7 +525,7 @@
     <header class="topbar">
       <div>
         <div class="brand-title">&#9889; COMMONEYFLOW</div>
-        <div class="brand-sub">Global Markets, Risk Guard &amp; MT4/MT5 Execution Terminal</div>
+        <div class="brand-sub">Global Markets, Live Movement Chart, Risk Guard &amp; MT4/MT5 Bridge</div>
       </div>
       <div class="header-badges">
         <div id="activePairChip" class="pair-chip">Active Pair: Gold/USD</div>
@@ -518,8 +539,8 @@
     <!-- Navigation -->
     <nav class="nav-tabs" aria-label="Main Navigation">
       <button type="button" class="nav-btn active" data-view="all">Dashboard</button>
+      <button type="button" class="nav-btn" data-view="chart">Market Chart</button>
       <button type="button" class="nav-btn" data-view="pairs">All Pairs</button>
-      <button type="button" class="nav-btn" data-view="chat">Chat Screen</button>
       <button type="button" class="nav-btn" data-view="execution">Signal &amp; Execution</button>
       <button type="button" class="nav-btn" data-view="mt5">MT5 &amp; Risk Guard</button>
       <button type="button" class="nav-btn" data-view="history">History</button>
@@ -549,6 +570,30 @@
       </div>
     </section>
 
+    <!-- Market Movement Chart Graph -->
+    <section id="sec-chart" class="section-card">
+      <div class="section-head">
+        <h2 class="section-title">Market Movement Chart</h2>
+        <span id="chartBadge" class="badge-info">Gold/USD • 1H</span>
+      </div>
+
+      <div class="chart-toolbar">
+        <div class="chart-meta">
+          <span id="chartPairTitle">Gold/USD</span>
+          <span id="chartLivePrice" class="chart-price">3715.53</span>
+          <span id="chartChange" class="up">+1.39%</span>
+        </div>
+        <div class="chart-mode-btns">
+          <button type="button" id="modeCandlesBtn" class="mini-btn active">Candles</button>
+          <button type="button" id="modeLineBtn" class="mini-btn">Line</button>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="marketChart" width="960" height="310"></canvas>
+      </div>
+    </section>
+
     <!-- All Pairs Browser -->
     <section id="sec-pairs" class="section-card">
       <div class="section-head">
@@ -573,27 +618,8 @@
       <div id="pairsList" class="pairs-list"></div>
     </section>
 
-    <!-- Chat Screen & Signal/Execution -->
+    <!-- Signal/Execution & MT5/Risk Guard -->
     <section id="sec-main" class="two-col">
-      <!-- Chat Screen -->
-      <div id="card-chat" class="section-card">
-        <div class="section-head">
-          <h2 class="section-title">Chat Screen</h2>
-          <span class="badge-info">Direct Console</span>
-        </div>
-
-        <div id="chatFeed" class="chat-feed">
-          <div class="chat-msg sys">
-            COMMONEYFLOW Chat ready. Select any pair above or type commands such as <strong>analyze Gold/USD</strong>, <strong>buy</strong>, <strong>sell</strong>, or <strong>auto on</strong>.
-          </div>
-        </div>
-
-        <div class="chat-input-row">
-          <input id="chatInput" type="text" placeholder="Type command (e.g. analyze EUR/USD, buy, sell, status)..." />
-          <button type="button" id="sendChatBtn" class="btn btn-gold">Send</button>
-        </div>
-      </div>
-
       <!-- Signal & Execution -->
       <div id="card-execution" class="section-card">
         <div class="section-head">
@@ -636,10 +662,7 @@
           Select any pair above and click <strong>Analyze Pair</strong> to view trend, Entry, Stop Loss, Take Profit, and suggested lot size.
         </div>
       </div>
-    </section>
 
-    <!-- MT5 & History -->
-    <section id="sec-secondary" class="two-col">
       <!-- MT5 & Risk Guard -->
       <div id="card-mt5" class="section-card">
         <div class="section-head">
@@ -687,16 +710,16 @@
           Always test on <strong>DEMO</strong> first and set strict risk limits before using a LIVE account.
         </div>
       </div>
+    </section>
 
-      <!-- Analysis History -->
-      <div id="card-history" class="section-card">
-        <div class="section-head">
-          <h2 class="section-title">Analysis History</h2>
-          <span class="badge-info">Records</span>
-        </div>
-        <div id="historyList" class="history-list">
-          <div class="history-item">No analysis recorded yet.</div>
-        </div>
+    <!-- History Section -->
+    <section id="sec-history" class="section-card">
+      <div class="section-head">
+        <h2 class="section-title">Analysis History</h2>
+        <span class="badge-info">Records</span>
+      </div>
+      <div id="historyList" class="history-list">
+        <div class="history-item">No analysis recorded yet.</div>
       </div>
     </section>
   </div>
@@ -813,6 +836,8 @@
     let favOnly = false;
     let favorites = new Set(["Gold/USD", "BTC/USD", "EUR/USD", "Volatility 75 (1s) Index", "Boom 1000 Index", "Crash 1000 Index"]);
     let selectedSymbol = "Gold/USD";
+    let chartMode = "candles";
+    let currentCandles = [];
     let latestAnalysis = null;
     let autoEnabled = false;
 
@@ -824,54 +849,165 @@
         .replace(/"/g, "&quot;");
     }
 
-    function appendChat(role, htmlText) {
-      const feed = document.getElementById("chatFeed");
-      const div = document.createElement("div");
-      div.className = `chat-msg ${role}`;
-      div.innerHTML = htmlText;
-      feed.appendChild(div);
-      feed.scrollTop = feed.scrollHeight;
-    }
-
-    function generateSampleCandles(basePriceStr) {
+    function generateSampleCandles(basePriceStr, tf = "1H") {
       const base = Math.max(0.01, Number(String(basePriceStr).replace(/,/g, "")) || 100);
       const decimals = base < 10 ? 5 : 2;
-      const step = Math.max(0.0001, Number((base * 0.0025).toFixed(decimals)));
-      const dirs = [1, 1, -0.6, 1.2, 0.8, -0.5, 0.9, -0.4, 1.1, 0.7];
-      let cur = base - step * 4;
+      const mult = tf === "M15" ? 0.0016 : tf === "4H" ? 0.0042 : 0.0026;
+      const step = Math.max(0.0001, Number((base * mult).toFixed(decimals)));
+      const dirs = [-1.4, -1.1, 0.7, 1.6, 1.3, -0.7, 1.1, -0.5, 1.4, 0.9, -0.4, 1.2, 0.8, -0.6, 1.0, 0.6];
+      let cur = base - step * 3.5;
       const out = [];
       for (let i = 0; i < dirs.length; i++) {
         const open = Number(cur.toFixed(decimals));
         const delta = step * dirs[i];
         const close = Number((open + delta).toFixed(decimals));
-        const high = Number((Math.max(open, close) + step * 0.45).toFixed(decimals));
-        const low = Number((Math.min(open, close) - step * 0.45).toFixed(decimals));
+        const high = Number((Math.max(open, close) + step * 0.55).toFixed(decimals));
+        const low = Number((Math.min(open, close) - step * 0.55).toFixed(decimals));
         out.push({ open, high, low, close });
         cur = close;
       }
       return out;
     }
 
-    function selectInstrument(sym, runAutoAnalyze = false) {
-      selectedSymbol = sym;
-      document.getElementById("symbolInput").value = sym;
-      document.getElementById("activePairChip").textContent = `Active Pair: ${sym}`;
-      document.getElementById("kpiAutoPair").textContent = `${sym} • ${document.getElementById("tfInput").value}`;
-      const found = MARKET_INSTRUMENTS.find((x) => x.symbol === sym);
-      const candles = generateSampleCandles(found ? found.price : "100");
-      document.getElementById("candlesInput").value = JSON.stringify(candles);
-      renderPairs();
-      appendChat("sys", `Selected <strong>${esc(sym)}</strong> (${found ? esc(found.cat) : "Instrument"}) @ <strong>${found ? esc(found.price) : "N/A"}</strong>.`);
-      if (runAutoAnalyze) {
-        runAnalysis();
+    function drawChart() {
+      const canvas = document.getElementById("marketChart");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#04070e";
+      ctx.fillRect(0, 0, w, h);
+
+      const data = currentCandles.length ? currentCandles : generateSampleCandles("3715.53");
+      let minVal = Infinity;
+      let maxVal = -Infinity;
+      data.forEach((c) => {
+        if (c.low < minVal) minVal = c.low;
+        if (c.high > maxVal) maxVal = c.high;
+      });
+      if (!isFinite(minVal) || !isFinite(maxVal) || maxVal === minVal) {
+        minVal = 99;
+        maxVal = 101;
+      }
+      const padRange = (maxVal - minVal) * 0.12;
+      minVal -= padRange;
+      maxVal += padRange;
+
+      const leftPad = 14;
+      const rightPad = 78;
+      const topPad = 16;
+      const bottomPad = 24;
+      const plotW = w - leftPad - rightPad;
+      const plotH = h - topPad - bottomPad;
+
+      const yFor = (val) => topPad + ((maxVal - val) / (maxVal - minVal)) * plotH;
+
+      // Grid lines & price labels
+      ctx.strokeStyle = "#111b30";
+      ctx.lineWidth = 1;
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "11px sans-serif";
+      ctx.textAlign = "left";
+
+      const steps = 5;
+      for (let i = 0; i <= steps; i++) {
+        const ratio = i / steps;
+        const priceVal = maxVal - ratio * (maxVal - minVal);
+        const y = topPad + ratio * plotH;
+        ctx.beginPath();
+        ctx.moveTo(leftPad, y);
+        ctx.lineTo(leftPad + plotW, y);
+        ctx.stroke();
+
+        const label = priceVal < 10 ? priceVal.toFixed(5) : priceVal.toFixed(2);
+        ctx.fillText(label, leftPad + plotW + 8, y + 4);
+      }
+
+      const n = data.length;
+      const slotW = plotW / Math.max(1, n);
+
+      if (chartMode === "line") {
+        ctx.strokeStyle = "#0ea5e9";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        data.forEach((c, idx) => {
+          const x = leftPad + idx * slotW + slotW / 2;
+          const y = yFor(c.close);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      } else {
+        const candleW = Math.max(6, Math.min(26, slotW * 0.58));
+        data.forEach((c, idx) => {
+          const xCenter = leftPad + idx * slotW + slotW / 2;
+          const isBull = c.close >= c.open;
+          const color = isBull ? "#22c55e" : "#ef4444";
+
+          // Wick
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(xCenter, yFor(c.high));
+          ctx.lineTo(xCenter, yFor(c.low));
+          ctx.stroke();
+
+          // Body
+          const yOpen = yFor(c.open);
+          const yClose = yFor(c.close);
+          const bodyTop = Math.min(yOpen, yClose);
+          const bodyH = Math.max(3, Math.abs(yClose - yOpen));
+          ctx.fillStyle = color;
+          ctx.fillRect(xCenter - candleW / 2, bodyTop, candleW, bodyH);
+        });
+      }
+
+      // Current price dashed line
+      const last = data[data.length - 1];
+      if (last) {
+        const lastY = yFor(last.close);
+        ctx.strokeStyle = "#facc15";
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(leftPad, lastY);
+        ctx.lineTo(leftPad + plotW, lastY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = "#facc15";
+        ctx.fillRect(leftPad + plotW + 2, lastY - 10, rightPad - 4, 20);
+        ctx.fillStyle = "#050811";
+        ctx.font = "bold 11px sans-serif";
+        const lastTxt = last.close < 10 ? last.close.toFixed(5) : last.close.toFixed(2);
+        ctx.fillText(lastTxt, leftPad + plotW + 6, lastY + 4);
       }
     }
 
-    function toggleFav(ev, sym) {
-      ev.stopPropagation();
-      if (favorites.has(sym)) favorites.delete(sym);
-      else favorites.add(sym);
+    function selectInstrument(sym) {
+      selectedSymbol = sym;
+      const tf = document.getElementById("tfInput").value;
+      const found = MARKET_INSTRUMENTS.find((x) => x.symbol === sym);
+      const priceStr = found ? found.price : "100.00";
+      const chgStr = found ? found.chg : "+0.00%";
+      const isUp = found ? found.up : true;
+
+      document.getElementById("symbolInput").value = sym;
+      document.getElementById("activePairChip").textContent = `Active Pair: ${sym}`;
+      document.getElementById("kpiAutoPair").textContent = `${sym} • ${tf}`;
+      document.getElementById("chartBadge").textContent = `${sym} • ${tf}`;
+      document.getElementById("chartPairTitle").textContent = sym;
+      document.getElementById("chartLivePrice").textContent = priceStr;
+
+      const chgEl = document.getElementById("chartChange");
+      chgEl.textContent = chgStr;
+      chgEl.className = isUp ? "up" : "dn";
+
+      currentCandles = generateSampleCandles(priceStr, tf);
+      document.getElementById("candlesInput").value = JSON.stringify(currentCandles);
       renderPairs();
+      drawChart();
     }
 
     function renderPairs() {
@@ -926,12 +1062,26 @@
         });
 
         btn.addEventListener("click", () => {
-          selectInstrument(it.symbol, true);
+          selectInstrument(it.symbol);
         });
 
         box.appendChild(btn);
       });
     }
+
+    document.getElementById("modeCandlesBtn").addEventListener("click", () => {
+      chartMode = "candles";
+      document.getElementById("modeCandlesBtn").classList.add("active");
+      document.getElementById("modeLineBtn").classList.remove("active");
+      drawChart();
+    });
+
+    document.getElementById("modeLineBtn").addEventListener("click", () => {
+      chartMode = "line";
+      document.getElementById("modeLineBtn").classList.add("active");
+      document.getElementById("modeCandlesBtn").classList.remove("active");
+      drawChart();
+    });
 
     document.querySelectorAll(".cat-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -955,13 +1105,32 @@
 
     document.getElementById("symbolInput").addEventListener("input", (e) => {
       selectedSymbol = e.target.value.trim() || "Gold/USD";
+      const tf = document.getElementById("tfInput").value;
       document.getElementById("activePairChip").textContent = `Active Pair: ${selectedSymbol}`;
-      document.getElementById("kpiAutoPair").textContent = `${selectedSymbol} • ${document.getElementById("tfInput").value}`;
+      document.getElementById("kpiAutoPair").textContent = `${selectedSymbol} • ${tf}`;
+      document.getElementById("chartBadge").textContent = `${selectedSymbol} • ${tf}`;
+      document.getElementById("chartPairTitle").textContent = selectedSymbol;
       renderPairs();
     });
 
     document.getElementById("tfInput").addEventListener("change", (e) => {
-      document.getElementById("kpiAutoPair").textContent = `${selectedSymbol} • ${e.target.value}`;
+      const tf = e.target.value;
+      document.getElementById("kpiAutoPair").textContent = `${selectedSymbol} • ${tf}`;
+      document.getElementById("chartBadge").textContent = `${selectedSymbol} • ${tf}`;
+      const found = MARKET_INSTRUMENTS.find((x) => x.symbol === selectedSymbol);
+      currentCandles = generateSampleCandles(found ? found.price : "100", tf);
+      document.getElementById("candlesInput").value = JSON.stringify(currentCandles);
+      drawChart();
+    });
+
+    document.getElementById("candlesInput").addEventListener("input", (e) => {
+      try {
+        const parsed = JSON.parse(e.target.value);
+        if (Array.isArray(parsed) && parsed.length) {
+          currentCandles = parsed;
+          drawChart();
+        }
+      } catch (_) {}
     });
 
     // View / Tab Switcher
@@ -972,27 +1141,27 @@
         const view = btn.getAttribute("data-view");
 
         const kpi = document.getElementById("sec-kpi");
+        const chart = document.getElementById("sec-chart");
         const pairs = document.getElementById("sec-pairs");
         const main = document.getElementById("sec-main");
-        const chatCard = document.getElementById("card-chat");
         const execCard = document.getElementById("card-execution");
-        const secondary = document.getElementById("sec-secondary");
         const mt5Card = document.getElementById("card-mt5");
-        const histCard = document.getElementById("card-history");
+        const hist = document.getElementById("sec-history");
 
-        [kpi, pairs, main, chatCard, execCard, secondary, mt5Card, histCard].forEach((el) => el.classList.remove("hidden"));
+        [kpi, chart, pairs, main, execCard, mt5Card, hist].forEach((el) => el.classList.remove("hidden"));
 
-        if (view === "pairs") {
-          [main, secondary].forEach((el) => el.classList.add("hidden"));
-        } else if (view === "chat") {
-          [pairs, execCard, secondary].forEach((el) => el.classList.add("hidden"));
+        if (view === "chart") {
+          [pairs, main, hist].forEach((el) => el.classList.add("hidden"));
+        } else if (view === "pairs") {
+          [chart, main, hist].forEach((el) => el.classList.add("hidden"));
         } else if (view === "execution") {
-          [pairs, chatCard, secondary].forEach((el) => el.classList.add("hidden"));
+          [chart, pairs, mt5Card, hist].forEach((el) => el.classList.add("hidden"));
         } else if (view === "mt5") {
-          [pairs, main, histCard].forEach((el) => el.classList.add("hidden"));
+          [chart, pairs, execCard, hist].forEach((el) => el.classList.add("hidden"));
         } else if (view === "history") {
-          [pairs, main, mt5Card].forEach((el) => el.classList.add("hidden"));
+          [chart, pairs, main].forEach((el) => el.classList.add("hidden"));
         }
+        drawChart();
       });
     });
 
@@ -1052,57 +1221,6 @@
       } catch (_) {}
     }
 
-    async function runAnalysis() {
-      const symbol = document.getElementById("symbolInput").value.trim();
-      const timeframe = document.getElementById("tfInput").value;
-      let candles = [];
-      try {
-        candles = JSON.parse(document.getElementById("candlesInput").value);
-      } catch (_) {
-        appendChat("sys", "Invalid JSON format in Price Candles.");
-        return;
-      }
-
-      const r = await fetch("/api/commoneyflow/analyze", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ symbol, timeframe, candles })
-      });
-      const d = await r.json();
-      if (!d.ok) {
-        appendChat("sys", esc(d.error || "Analysis failed."));
-        return;
-      }
-
-      latestAnalysis = d.analysis;
-      const a = d.analysis;
-      document.getElementById("signalOutput").innerHTML = `
-        <div><strong>${esc(a.symbol)} (${esc(a.timeframe)})</strong> — <span class="${a.side === "BUY" ? "pill-buy" : "pill-sell"}">${esc(a.side)}</span> • <strong>${esc(a.trend)}</strong></div>
-        <div style="margin-top:6px;">Entry: <strong>${esc(a.entry)}</strong> | SL: <strong>${esc(a.stopLoss)}</strong> | TP: <strong>${esc(a.takeProfit)}</strong> | R:R: <strong>1:${esc(a.rrRatio)}</strong></div>
-        <div style="margin-top:4px;color:var(--yellow);">Suggested Lot: <strong>${esc(a.suggestedLot)}</strong></div>
-      `;
-      renderHistory(d.history || []);
-      appendChat("sys", `Signal for <strong>${esc(a.symbol)}</strong> (${esc(a.timeframe)}): <strong>${esc(a.side)}</strong> | Entry ${esc(a.entry)}, SL ${esc(a.stopLoss)}, TP ${esc(a.takeProfit)}, Lot ${esc(a.suggestedLot)}.`);
-    }
-
-    async function sendOrder(side) {
-      const symbol = document.getElementById("symbolInput").value.trim();
-      const lot = latestAnalysis ? latestAnalysis.suggestedLot : 0.01;
-      const stopLoss = latestAnalysis ? latestAnalysis.stopLoss : 0;
-      const takeProfit = latestAnalysis ? latestAnalysis.takeProfit : 0;
-      const r = await fetch("/api/commoneyflow/order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ symbol, side, lot, stopLoss, takeProfit })
-      });
-      const d = await r.json();
-      if (d.ok) {
-        appendChat("sys", `<strong>${esc(side)}</strong> order queued for <strong>${esc(symbol)}</strong> (${esc(lot)} lot).`);
-      } else {
-        appendChat("sys", `Order blocked: ${esc(d.error || "Risk Guard check failed.")}`);
-      }
-    }
-
     document.getElementById("connectMt5Btn").addEventListener("click", async () => {
       const login = document.getElementById("mt5Login").value.trim();
       const server = document.getElementById("mt5Server").value.trim();
@@ -1113,7 +1231,7 @@
         body: JSON.stringify({ login, server, mode })
       });
       const d = await r.json();
-      appendChat("sys", d.ok ? `MT5 connected (${esc(mode)}).` : esc(d.error || "MT5 connection failed."));
+      alert(d.ok ? "MT5 connected." : (d.error || "MT5 connection failed."));
       loadStatus();
     });
 
@@ -1127,7 +1245,7 @@
         body: JSON.stringify({ maxRiskPercentPerTrade, maxDailyLossPercent, maxOpenTrades })
       });
       const d = await r.json();
-      appendChat("sys", d.ok ? "Risk Guard settings saved." : esc(d.error || "Failed to save Risk Guard."));
+      alert(d.ok ? "Risk Guard settings saved." : (d.error || "Failed to save Risk Guard."));
       loadStatus();
     });
 
@@ -1142,49 +1260,56 @@
       const d = await r.json();
       if (d.ok) {
         autoEnabled = Boolean(d.autoTrader.enabled);
-        appendChat("sys", `Auto-Trader is now <strong>${autoEnabled ? "ACTIVE" : "OFF"}</strong> on ${esc(symbol)}.`);
         loadStatus();
       }
     });
 
-    document.getElementById("analyzeBtn").addEventListener("click", runAnalysis);
+    document.getElementById("analyzeBtn").addEventListener("click", async () => {
+      const symbol = document.getElementById("symbolInput").value.trim();
+      const timeframe = document.getElementById("tfInput").value;
+      let candles = [];
+      try {
+        candles = JSON.parse(document.getElementById("candlesInput").value);
+      } catch (_) {
+        return alert("Invalid JSON format in Price Candles.");
+      }
+
+      const r = await fetch("/api/commoneyflow/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ symbol, timeframe, candles })
+      });
+      const d = await r.json();
+      if (!d.ok) return alert(d.error || "Analysis failed.");
+
+      latestAnalysis = d.analysis;
+      const a = d.analysis;
+      document.getElementById("signalOutput").innerHTML = `
+        <div><strong>${esc(a.symbol)} (${esc(a.timeframe)})</strong> — <span class="${a.side === "BUY" ? "pill-buy" : "pill-sell"}">${esc(a.side)}</span> • <strong>${esc(a.trend)}</strong></div>
+        <div style="margin-top:6px;">Entry: <strong>${esc(a.entry)}</strong> | SL: <strong>${esc(a.stopLoss)}</strong> | TP: <strong>${esc(a.takeProfit)}</strong> | R:R: <strong>1:${esc(a.rrRatio)}</strong></div>
+        <div style="margin-top:4px;color:var(--yellow);">Suggested Lot: <strong>${esc(a.suggestedLot)}</strong></div>
+      `;
+      renderHistory(d.history || []);
+    });
+
+    async function sendOrder(side) {
+      const symbol = document.getElementById("symbolInput").value.trim();
+      const lot = latestAnalysis ? latestAnalysis.suggestedLot : 0.01;
+      const stopLoss = latestAnalysis ? latestAnalysis.stopLoss : 0;
+      const takeProfit = latestAnalysis ? latestAnalysis.takeProfit : 0;
+      const r = await fetch("/api/commoneyflow/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ symbol, side, lot, stopLoss, takeProfit })
+      });
+      const d = await r.json();
+      alert(d.ok ? `${side} order queued for MT5.` : (d.error || "Order blocked by Risk Guard."));
+    }
+
     document.getElementById("buyBtn").addEventListener("click", () => sendOrder("BUY"));
     document.getElementById("sellBtn").addEventListener("click", () => sendOrder("SELL"));
 
-    document.getElementById("sendChatBtn").addEventListener("click", async () => {
-      const inp = document.getElementById("chatInput");
-      const raw = inp.value.trim();
-      if (!raw) return;
-      appendChat("user", esc(raw));
-      inp.value = "";
-
-      const lower = raw.toLowerCase();
-      const matched = MARKET_INSTRUMENTS.find((x) => lower.includes(x.symbol.toLowerCase()));
-      if (matched) {
-        selectInstrument(matched.symbol, false);
-      }
-
-      if (lower.startsWith("buy")) {
-        await sendOrder("BUY");
-      } else if (lower.startsWith("sell")) {
-        await sendOrder("SELL");
-      } else if (lower.includes("auto on") || lower.includes("enable auto")) {
-        if (!autoEnabled) document.getElementById("toggleAutoBtn").click();
-      } else if (lower.includes("auto off") || lower.includes("disable auto")) {
-        if (autoEnabled) document.getElementById("toggleAutoBtn").click();
-      } else {
-        await runAnalysis();
-      }
-    });
-
-    document.getElementById("chatInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        document.getElementById("sendChatBtn").click();
-      }
-    });
-
-    selectInstrument("Gold/USD", false);
+    selectInstrument("Gold/USD");
     loadStatus();
     loadHistory();
   </script>

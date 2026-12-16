@@ -34,16 +34,16 @@
         radial-gradient(circle at 10% 0%, rgba(250, 204, 21, 0.10), transparent 34%),
         var(--bg-dark);
       color: var(--text);
-      padding: 14px;
+      padding: 12px;
       min-height: 100vh;
     }
 
     .app {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     /* Top Header */
@@ -51,12 +51,12 @@
       background: linear-gradient(125deg, #091326 0%, #10254a 55%, #0a2d4d 100%);
       border: 1px solid rgba(250, 204, 21, 0.48);
       border-radius: 16px;
-      padding: 14px 18px;
+      padding: 14px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
     }
 
@@ -146,15 +146,15 @@
     /* KPI Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
     }
 
     .kpi-card {
       background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-surface) 100%);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      padding: 13px;
     }
 
     .kpi-card.gold { border-color: rgba(250, 204, 21, 0.5); }
@@ -170,9 +170,9 @@
     }
 
     .kpi-value {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 900;
-      margin-top: 5px;
+      margin-top: 4px;
       color: var(--yellow);
     }
 
@@ -190,7 +190,7 @@
       background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-surface) 100%);
       border: 1px solid var(--border);
       border-radius: 15px;
-      padding: 16px;
+      padding: 14px;
     }
 
     .section-head {
@@ -214,7 +214,7 @@
       border: 1px solid rgba(14, 165, 233, 0.45);
       color: #7dd3fc;
       font-size: 11px;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-weight: 800;
     }
@@ -224,12 +224,12 @@
       border: 1px solid var(--bright-green);
       color: var(--bright-green);
       font-size: 11px;
-      padding: 3px 9px;
+      padding: 4px 9px;
       border-radius: 999px;
       font-weight: 800;
     }
 
-    /* Quick Trade Bar (SELL / Lots / BUY) */
+    /* Quick Trade Bar */
     .quick-trade-bar {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -310,13 +310,13 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 800;
     }
 
     .chart-price {
       color: var(--yellow);
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 900;
     }
 
@@ -359,25 +359,26 @@
     }
 
     .chart-wrap {
+      width: 100%;
       background: #04070e;
-      border: 1px solid var(--border);
+      border: 1px solid #24385c;
       border-radius: 12px;
-      padding: 8px;
+      padding: 6px;
       overflow: hidden;
     }
 
     canvas#marketChart {
       width: 100%;
-      height: 360px;
+      height: 380px;
       display: block;
-      touch-action: pan-y;
+      touch-action: none;
       cursor: crosshair;
     }
 
     /* Drawing Tools & Analysis Drawer */
     .draw-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(82px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
       gap: 6px;
       margin-top: 10px;
     }
@@ -764,10 +765,10 @@
         </div>
       </div>
 
-      <!-- Quick Execution Bar (SELL / Lot / BUY) -->
+      <!-- Quick Execution Bar -->
       <div id="quickTradeBar" class="quick-trade-bar">
         <button type="button" id="qtSellBtn" class="qt-sell">
-          <div id="qtSellPrice">3703.00</div>
+          <div id="qtSellPrice">3703.80</div>
           <div style="font-size:10px;opacity:0.9;">SELL</div>
         </button>
 
@@ -781,7 +782,7 @@
         </div>
 
         <button type="button" id="qtBuyBtn" class="qt-buy">
-          <div id="qtBuyPrice">3703.85</div>
+          <div id="qtBuyPrice">3703.86</div>
           <div style="font-size:10px;opacity:0.9;">BUY</div>
         </button>
       </div>
@@ -791,6 +792,7 @@
           <span id="chartPairTitle">Gold/USD</span>
           <span id="chartLivePrice" class="chart-price">3703.83</span>
           <span id="chartChange" class="up">+1.07%</span>
+          <span id="tfProfileLabel" class="badge-info">1H Swing Profile</span>
         </div>
         <div class="chart-mode-btns">
           <button type="button" id="modeCandlesBtn" class="mini-btn active">Candles</button>
@@ -802,15 +804,17 @@
 
       <div class="chart-controls-row">
         <div class="chart-mode-btns">
+          <button type="button" id="panStartBtn" class="mini-btn">|&#8592; Start</button>
           <button type="button" id="panLeftBtn" class="mini-btn">&#8592; Left</button>
           <button type="button" id="panRightBtn" class="mini-btn">Right &#8594;</button>
+          <button type="button" id="panLatestBtn" class="mini-btn">Latest &#8594;|</button>
           <button type="button" id="togglePanBtn" class="mini-btn">Auto-Pan: OFF</button>
         </div>
         <span id="panPosLabel" class="badge-info">Latest View</span>
       </div>
 
-      <div class="chart-wrap">
-        <canvas id="marketChart" width="960" height="360"></canvas>
+      <div id="chartWrap" class="chart-wrap">
+        <canvas id="marketChart"></canvas>
       </div>
 
       <!-- Drawing Tools -->
@@ -1066,14 +1070,30 @@
       { symbol: "Step Index 300", cat: "Synthetics", price: "13415.5", chg: "-0.09%", up: false },
       { symbol: "Step Index 400", cat: "Synthetics", price: "15210.0", chg: "+0.12%", up: true },
       { symbol: "Step Index 500", cat: "Synthetics", price: "17840.2", chg: "+0.21%", up: true }
-    ];
+    ].map((x) => ({
+      ...x,
+      refPrice: Number(String(x.price).replace(/,/g, "")) || 100
+    }));
+
+    const TF_PROFILES = {
+      "1m":  { stepPct: 0.00022, wickMult: 0.42, newCandleEveryTicks: 3,  tag: "1m Scalping / Micro" },
+      "5m":  { stepPct: 0.00055, wickMult: 0.50, newCandleEveryTicks: 4,  tag: "5m Intraday Flow" },
+      "15m": { stepPct: 0.00110, wickMult: 0.58, newCandleEveryTicks: 5,  tag: "15m Session Structure" },
+      "30m": { stepPct: 0.00185, wickMult: 0.62, newCandleEveryTicks: 6,  tag: "30m Swing Setup" },
+      "1H":  { stepPct: 0.00360, wickMult: 0.72, newCandleEveryTicks: 7,  tag: "1H Major Swings" },
+      "4H":  { stepPct: 0.00680, wickMult: 0.80, newCandleEveryTicks: 9,  tag: "4H Trend Expansion" },
+      "1D":  { stepPct: 0.01150, wickMult: 0.88, newCandleEveryTicks: 11, tag: "1D Daily Range" },
+      "1W":  { stepPct: 0.01800, wickMult: 0.95, newCandleEveryTicks: 14, tag: "1W Macro Cycles" }
+    };
 
     const VISIBLE_CANDLES = 26;
+    const HISTORY_LEN = 120;
     let activeCat = "All";
     let searchTerm = "";
     let favOnly = false;
     let favorites = new Set(["Gold/USD", "BTC/USD", "EUR/USD", "Volatility 75 (1s) Index", "Boom 1000 Index", "Crash 1000 Index"]);
     let selectedSymbol = "Gold/USD";
+    let currentTf = "1H";
     let chartMode = "candles";
     let showSmc = true;
     let showQuickTrade = true;
@@ -1101,6 +1121,15 @@
         .replace(/"/g, "&quot;");
     }
 
+    function symbolSeed(sym) {
+      let h = 2166136261;
+      for (let i = 0; i < sym.length; i++) {
+        h ^= sym.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0) / 4294967295;
+    }
+
     function getDecimals(val) {
       const n = Math.abs(Number(val) || 0);
       if (n < 10) return 5;
@@ -1114,49 +1143,56 @@
       return num.toFixed(dec);
     }
 
-    function tfScale(tf) {
-      const map = {
-        "1m": 0.0007,
-        "5m": 0.0011,
-        "15m": 0.0017,
-        "30m": 0.0022,
-        "1H": 0.0028,
-        "4H": 0.0044,
-        "1D": 0.0068,
-        "1W": 0.0105
-      };
-      return map[tf] || 0.0028;
-    }
-
-    function generateSampleCandles(basePriceStr, tf = "1H") {
+    function buildSeriesCandles(symbol, basePriceStr, tf = "1H", count = HISTORY_LEN) {
       const base = Math.max(0.01, Number(String(basePriceStr).replace(/,/g, "")) || 100);
       const dec = getDecimals(base);
-      const step = Math.max(0.0001, Number((base * tfScale(tf)).toFixed(dec)));
-      const dirs = [
-        1.5, 1.1, -0.8, 1.4, -1.6, -1.2, 0.7, -1.5, -0.9, 1.2,
-        -1.3, 0.8, 1.6, 1.0, -0.7, 1.3, -0.6, 1.1, -1.4, -0.8,
-        0.9, 1.5, -0.5, 1.2, -0.7, 0.8, 1.3, -0.6, 0.9, -0.4,
-        1.1, 0.6, -0.5, 0.8, 0.4, -0.3, 0.7, 0.5, -0.2, 0.4
-      ];
-      let cur = base - step * 3.0;
+      const prof = TF_PROFILES[tf] || TF_PROFILES["1H"];
+      const seed = symbolSeed(symbol);
+      const step = Math.max(0.00005, Number((base * prof.stepPct).toFixed(dec)));
+
+      // Generate distinct wave per symbol + timeframe ending near current base price
+      const rawDeltas = [];
+      for (let i = 0; i < count; i++) {
+        const w1 = Math.sin(i * (0.32 + seed * 0.45) + seed * 12);
+        const w2 = Math.cos(i * (0.78 + seed * 0.6) - seed * 7);
+        const impulse = (i % (5 + Math.floor(seed * 5)) === 0) ? (w1 >= 0 ? 1.45 : -1.45) : 1.0;
+        const microScale = tf === "1m" ? 0.65 : tf === "1H" ? 1.25 : 1.0;
+        rawDeltas.push((w1 * 0.68 + w2 * 0.42) * impulse * microScale);
+      }
+
+      const sumD = rawDeltas.reduce((a, b) => a + b, 0);
+      let cur = base - sumD * step;
       const out = [];
-      for (let i = 0; i < dirs.length; i++) {
+      for (let i = 0; i < count; i++) {
         const open = Number(cur.toFixed(dec));
-        const delta = step * dirs[i];
-        const close = Number((open + delta).toFixed(dec));
-        const high = Number((Math.max(open, close) + step * 0.65).toFixed(dec));
-        const low = Number((Math.min(open, close) - step * 0.65).toFixed(dec));
+        const close = i === count - 1 ? Number(base.toFixed(dec)) : Number((open + rawDeltas[i] * step).toFixed(dec));
+        const high = Number((Math.max(open, close) + step * prof.wickMult * (0.6 + ((i * 7 + Math.floor(seed * 10)) % 5) * 0.15)).toFixed(dec));
+        const low = Number((Math.min(open, close) - step * prof.wickMult * (0.6 + ((i * 3 + Math.floor(seed * 13)) % 5) * 0.15)).toFixed(dec));
         out.push({ open, high, low, close });
         cur = close;
       }
       return out;
     }
 
+    function resizeChartCanvas() {
+      const canvas = document.getElementById("marketChart");
+      const wrap = document.getElementById("chartWrap");
+      if (!canvas || !wrap) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssW = Math.max(280, wrap.clientWidth - 12);
+      const cssH = window.innerWidth < 520 ? 320 : 380;
+      canvas.style.width = `${cssW}px`;
+      canvas.style.height = `${cssH}px`;
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      drawChart();
+    }
+
     function updateQuickTradePrices(priceVal) {
       const num = Math.max(0.00001, Number(priceVal) || 0);
-      const spread = Math.max(0.00005, num * 0.00012);
-      document.getElementById("qtSellPrice").textContent = formatPrice(num - spread * 0.4);
-      document.getElementById("qtBuyPrice").textContent = formatPrice(num + spread * 0.6);
+      const spread = Math.max(0.00004, num * 0.0001);
+      document.getElementById("qtSellPrice").textContent = formatPrice(num - spread * 0.45);
+      document.getElementById("qtBuyPrice").textContent = formatPrice(num + spread * 0.55);
       document.getElementById("qtLotVal").textContent = lotSize.toFixed(2);
     }
 
@@ -1167,7 +1203,14 @@
     function updatePanBadge() {
       const el = document.getElementById("panPosLabel");
       if (!el) return;
-      el.textContent = panOffset <= 0 ? "Latest View" : `-${panOffset} candles`;
+      const maxOff = getMaxPanOffset();
+      if (panOffset <= 0) {
+        el.textContent = "Latest View";
+      } else if (panOffset >= maxOff) {
+        el.textContent = "Start of History";
+      } else {
+        el.textContent = `-${panOffset} / -${maxOff} candles`;
+      }
     }
 
     function panChartCandles(deltaCandles) {
@@ -1221,9 +1264,9 @@
 
       return {
         zones: [
-          { type: "supply", label: "Supply OB", startIdx: maxHIdx, top: supplyTop, bot: supplyBot, fill: "rgba(239, 68, 68, 0.16)", stroke: "rgba(239, 68, 68, 0.7)", textColor: "#fca5a5" },
-          { type: "fvg", label: "Bearish FVG", startIdx: fvgIdx, top: fvgTop, bot: fvgBot, fill: "rgba(250, 204, 21, 0.13)", stroke: "rgba(250, 204, 21, 0.55)", textColor: "#fde047" },
-          { type: "demand", label: "Demand OB", startIdx: minLIdx, top: demandTop, bot: demandBot, fill: "rgba(34, 197, 94, 0.16)", stroke: "rgba(34, 197, 94, 0.7)", textColor: "#86efac" }
+          { type: "supply", label: "Supply OB", startIdx: maxHIdx, top: supplyTop, bot: supplyBot, fill: "rgba(239, 68, 68, 0.16)", stroke: "rgba(239, 68, 68, 0.72)", textColor: "#fca5a5" },
+          { type: "fvg", label: "Bearish FVG", startIdx: fvgIdx, top: fvgTop, bot: fvgBot, fill: "rgba(250, 204, 21, 0.13)", stroke: "rgba(250, 204, 21, 0.58)", textColor: "#fde047" },
+          { type: "demand", label: "Demand OB", startIdx: minLIdx, top: demandTop, bot: demandBot, fill: "rgba(34, 197, 94, 0.16)", stroke: "rgba(34, 197, 94, 0.72)", textColor: "#86efac" }
         ],
         sweep: { idx: swIdx, price: swVal },
         choch: { idx: Math.max(0, swIdx - 2), price: chochPrice },
@@ -1263,14 +1306,17 @@
       const canvas = document.getElementById("marketChart");
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
-      const w = canvas.width;
-      const h = canvas.height;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.width / dpr;
+      const h = canvas.height / dpr;
 
+      ctx.save();
+      ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = "#04070e";
       ctx.fillRect(0, 0, w, h);
 
-      const allData = currentCandles.length ? currentCandles : generateSampleCandles("3703.83");
+      const allData = currentCandles.length ? currentCandles : buildSeriesCandles(selectedSymbol, "3703.83", currentTf);
       const maxOff = Math.max(0, allData.length - VISIBLE_CANDLES);
       if (panOffset > maxOff) panOffset = maxOff;
 
@@ -1292,21 +1338,21 @@
       minVal -= padRange;
       maxVal += padRange;
 
-      const leftPad = 14;
-      const rightPad = 84;
+      const leftPad = 10;
+      const rightPad = 92;
       const topPad = 18;
       const bottomPad = 24;
-      const plotW = w - leftPad - rightPad;
-      const plotH = h - topPad - bottomPad;
+      const plotW = Math.max(80, w - leftPad - rightPad);
+      const plotH = Math.max(80, h - topPad - bottomPad);
 
       const xFor = (localIdx) => leftPad + (localIdx + 0.5) * (plotW / Math.max(1, data.length));
       const yFor = (val) => topPad + ((maxVal - val) / (maxVal - minVal)) * plotH;
 
-      // Grid & price scale
-      ctx.strokeStyle = "#111b30";
+      // Grid & clear price labels on right axis
+      ctx.strokeStyle = "#16233d";
       ctx.lineWidth = 1;
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "11px sans-serif";
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "bold 11px sans-serif";
       ctx.textAlign = "left";
 
       const steps = 6;
@@ -1324,7 +1370,6 @@
 
       const smc = computeSmcZones(data);
 
-      // Draw SMC Supply / FVG / Demand / OTE / Sweep / CHoCH
       if (showSmc) {
         smc.zones.forEach((z) => {
           const x1 = xFor(z.startIdx);
@@ -1403,7 +1448,6 @@
         }
       }
 
-      // Candles or Line
       const n = data.length;
       const slotW = plotW / Math.max(1, n);
 
@@ -1419,7 +1463,7 @@
         });
         ctx.stroke();
       } else {
-        const candleW = Math.max(6, Math.min(22, slotW * 0.58));
+        const candleW = Math.max(5, Math.min(22, slotW * 0.58));
         data.forEach((c, idx) => {
           const xCenter = xFor(idx);
           const isBull = c.close >= c.open;
@@ -1441,7 +1485,6 @@
         });
       }
 
-      // User drawings
       drawings.forEach((d) => {
         ctx.strokeStyle = "#facc15";
         ctx.fillStyle = "rgba(250, 204, 21, 0.14)";
@@ -1477,11 +1520,10 @@
         }
       });
 
-      // Current price line
       const last = data[data.length - 1];
       if (last) {
         const lastY = yFor(last.close);
-        ctx.strokeStyle = "#ef4444";
+        ctx.strokeStyle = "#facc15";
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
         ctx.moveTo(leftPad, lastY);
@@ -1489,23 +1531,28 @@
         ctx.stroke();
         ctx.setLineDash([]);
 
-        ctx.fillStyle = "#ef4444";
-        ctx.fillRect(leftPad + plotW + 2, lastY - 10, rightPad - 4, 20);
-        ctx.fillStyle = "#ffffff";
+        ctx.fillStyle = "#facc15";
+        ctx.fillRect(leftPad + plotW + 2, lastY - 11, rightPad - 4, 22);
+        ctx.fillStyle = "#050811";
         ctx.font = "bold 11px sans-serif";
         ctx.fillText(formatPrice(last.close), leftPad + plotW + 6, lastY + 4);
       }
+
+      ctx.restore();
     }
 
     function syncTimeframe(tf) {
-      document.getElementById("quickTfSelect").value = tf;
-      document.getElementById("tfInput").value = tf;
-      document.getElementById("activePairChip").textContent = `${selectedSymbol} • ${tf}`;
-      document.getElementById("kpiAutoPair").textContent = `${selectedSymbol} • ${tf}`;
+      currentTf = TF_PROFILES[tf] ? tf : "1H";
+      const prof = TF_PROFILES[currentTf];
+      document.getElementById("quickTfSelect").value = currentTf;
+      document.getElementById("tfInput").value = currentTf;
+      document.getElementById("activePairChip").textContent = `${selectedSymbol} • ${currentTf}`;
+      document.getElementById("kpiAutoPair").textContent = `${selectedSymbol} • ${currentTf}`;
+      document.getElementById("tfProfileLabel").textContent = prof.tag;
       panOffset = 0;
       updatePanBadge();
       const found = MARKET_INSTRUMENTS.find((x) => x.symbol === selectedSymbol);
-      currentCandles = generateSampleCandles(found ? found.price : "3703.83", tf);
+      currentCandles = buildSeriesCandles(selectedSymbol, found ? found.price : "3703.83", currentTf, HISTORY_LEN);
       document.getElementById("candlesInput").value = JSON.stringify(currentCandles.slice(-16));
       drawChart();
       renderDrawer();
@@ -1513,17 +1560,18 @@
 
     function selectInstrument(sym) {
       selectedSymbol = sym;
-      const tf = document.getElementById("tfInput").value;
       const found = MARKET_INSTRUMENTS.find((x) => x.symbol === sym);
       const priceStr = found ? found.price : "100.00";
       const chgStr = found ? found.chg : "+0.00%";
       const isUp = found ? found.up : true;
+      const prof = TF_PROFILES[currentTf] || TF_PROFILES["1H"];
 
       panOffset = 0;
       updatePanBadge();
       document.getElementById("symbolInput").value = sym;
-      document.getElementById("activePairChip").textContent = `${sym} • ${tf}`;
-      document.getElementById("kpiAutoPair").textContent = `${sym} • ${tf}`;
+      document.getElementById("activePairChip").textContent = `${sym} • ${currentTf}`;
+      document.getElementById("kpiAutoPair").textContent = `${sym} • ${currentTf}`;
+      document.getElementById("tfProfileLabel").textContent = prof.tag;
       document.getElementById("chartPairTitle").textContent = sym;
       document.getElementById("chartLivePrice").textContent = priceStr;
 
@@ -1532,7 +1580,7 @@
       chgEl.className = isUp ? "up" : "dn";
 
       updateQuickTradePrices(priceStr);
-      currentCandles = generateSampleCandles(priceStr, tf);
+      currentCandles = buildSeriesCandles(sym, priceStr, currentTf, HISTORY_LEN);
       document.getElementById("candlesInput").value = JSON.stringify(currentCandles.slice(-16));
       renderPairs();
       drawChart();
@@ -1602,7 +1650,7 @@
       if (autoPanActive) {
         const maxOff = getMaxPanOffset();
         if (maxOff > 0) {
-          let nextOff = panOffset - panDir * 2;
+          let nextOff = panOffset - panDir * 4;
           if (nextOff >= maxOff) {
             nextOff = maxOff;
             panDir = 1;
@@ -1620,19 +1668,28 @@
         return;
       }
       tickCounter += 1;
+      const prof = TF_PROFILES[currentTf] || TF_PROFILES["1H"];
+      const tickMult = currentTf === "1m" ? 0.35 : currentTf === "1H" ? 1.15 : 0.75;
 
-      MARKET_INSTRUMENTS.forEach((item, idx) => {
-        const curNum = Math.max(0.0001, Number(String(item.price).replace(/,/g, "")) || 100);
-        const dec = getDecimals(curNum);
-        const wave = Math.sin(tickCounter * 0.65 + idx * 0.7) * 0.65 + Math.cos(tickCounter * 0.35 + idx) * 0.35;
-        const pctStep = 0.0006 * wave;
+      MARKET_INSTRUMENTS.forEach((item) => {
+        const seed = symbolSeed(item.symbol);
+        const curNum = Math.max(0.00001, Number(String(item.price).replace(/,/g, "")) || item.refPrice);
+        const refNum = Math.max(0.00001, item.refPrice);
+        const dec = getDecimals(refNum);
+
+        // Mean-reverting realistic tick around reference price so prices stay realistic
+        const pullToRef = ((refNum - curNum) / refNum) * 0.14;
+        const wave = Math.sin(tickCounter * (0.55 + seed * 0.8) + seed * 10) * 0.65 +
+                     Math.cos(tickCounter * (0.95 + seed * 0.5) - seed * 5) * 0.35;
+        const pctStep = (prof.stepPct * 0.25 * tickMult * wave) + pullToRef;
         const nextNum = Math.max(0.00001, curNum * (1 + pctStep));
         item.price = nextNum.toFixed(dec);
 
+        const diffPct = ((nextNum - refNum) / refNum) * 100;
         const baseChg = parseFloat(String(item.chg).replace("%", "")) || 0;
-        const nextChg = Number((baseChg + pctStep * 40).toFixed(2));
-        item.up = nextChg >= 0;
-        item.chg = `${nextChg >= 0 ? "+" : ""}${nextChg.toFixed(2)}%`;
+        const shownChg = Number((baseChg * 0.85 + diffPct * 12).toFixed(2));
+        item.up = shownChg >= 0;
+        item.chg = `${shownChg >= 0 ? "+" : ""}${shownChg.toFixed(2)}%`;
       });
 
       const activeItem = MARKET_INSTRUMENTS.find((x) => x.symbol === selectedSymbol);
@@ -1648,7 +1705,7 @@
         if (currentCandles.length) {
           const lastIdx = currentCandles.length - 1;
           const lastC = { ...currentCandles[lastIdx] };
-          if (tickCounter % 7 === 0) {
+          if (tickCounter % prof.newCandleEveryTicks === 0) {
             const newOpen = Number(lastC.close.toFixed(dec));
             currentCandles.push({
               open: newOpen,
@@ -1656,7 +1713,7 @@
               low: Number(Math.min(newOpen, liveNum).toFixed(dec)),
               close: Number(liveNum.toFixed(dec))
             });
-            if (currentCandles.length > 52) currentCandles.shift();
+            if (currentCandles.length > HISTORY_LEN) currentCandles.shift();
           } else {
             lastC.close = Number(liveNum.toFixed(dec));
             lastC.high = Number(Math.max(lastC.high, liveNum).toFixed(dec));
@@ -1672,21 +1729,20 @@
       renderDrawer();
     }
 
-    // Canvas pointer interaction (pan or draw)
     const chartCanvasEl = document.getElementById("marketChart");
     function canvasPointToData(clientX, clientY) {
       const rect = chartCanvasEl.getBoundingClientRect();
-      const sx = ((clientX - rect.left) / Math.max(1, rect.width)) * chartCanvasEl.width;
-      const sy = ((clientY - rect.top) / Math.max(1, rect.height)) * chartCanvasEl.height;
+      const sx = clientX - rect.left;
+      const sy = clientY - rect.top;
 
-      const leftPad = 14;
-      const rightPad = 84;
+      const leftPad = 10;
+      const rightPad = 92;
       const topPad = 18;
       const bottomPad = 24;
-      const plotW = chartCanvasEl.width - leftPad - rightPad;
-      const plotH = chartCanvasEl.height - topPad - bottomPad;
+      const plotW = Math.max(80, rect.width - leftPad - rightPad);
+      const plotH = Math.max(80, rect.height - topPad - bottomPad);
 
-      const allData = currentCandles.length ? currentCandles : generateSampleCandles("3703.83");
+      const allData = currentCandles.length ? currentCandles : buildSeriesCandles(selectedSymbol, "3703.83", currentTf);
       const endIdx = Math.max(1, allData.length - panOffset);
       const startIdx = Math.max(0, endIdx - VISIBLE_CANDLES);
       const data = allData.slice(startIdx, endIdx);
@@ -1733,7 +1789,7 @@
     window.addEventListener("pointermove", (e) => {
       if (dragStartX === null) return;
       const dx = e.clientX - dragStartX;
-      const candleShift = Math.round(dx / 24);
+      const candleShift = Math.round(dx / 16);
       const maxOff = getMaxPanOffset();
       panOffset = Math.max(0, Math.min(maxOff, dragStartOffset + candleShift));
       updatePanBadge();
@@ -1743,6 +1799,32 @@
 
     window.addEventListener("pointerup", () => {
       dragStartX = null;
+    });
+
+    chartCanvasEl.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const shift = e.deltaY > 0 || e.deltaX < 0 ? 4 : -4;
+      panChartCandles(shift);
+    }, { passive: false });
+
+    document.getElementById("panStartBtn").addEventListener("click", () => {
+      panOffset = getMaxPanOffset();
+      updatePanBadge();
+      drawChart();
+      renderDrawer();
+    });
+    document.getElementById("panLeftBtn").addEventListener("click", () => panChartCandles(6));
+    document.getElementById("panRightBtn").addEventListener("click", () => panChartCandles(-6));
+    document.getElementById("panLatestBtn").addEventListener("click", () => {
+      panOffset = 0;
+      updatePanBadge();
+      drawChart();
+      renderDrawer();
+    });
+    document.getElementById("togglePanBtn").addEventListener("click", (e) => {
+      autoPanActive = !autoPanActive;
+      e.target.textContent = autoPanActive ? "Auto-Pan: ON" : "Auto-Pan: OFF";
+      e.target.classList.toggle("active", autoPanActive);
     });
 
     document.querySelectorAll(".draw-btn[data-tool]").forEach((btn) => {
@@ -1801,14 +1883,6 @@
       renderDrawer();
     });
 
-    document.getElementById("panLeftBtn").addEventListener("click", () => panChartCandles(4));
-    document.getElementById("panRightBtn").addEventListener("click", () => panChartCandles(-4));
-    document.getElementById("togglePanBtn").addEventListener("click", (e) => {
-      autoPanActive = !autoPanActive;
-      e.target.textContent = autoPanActive ? "Auto-Pan: ON" : "Auto-Pan: OFF";
-      e.target.classList.toggle("active", autoPanActive);
-    });
-
     document.getElementById("modeCandlesBtn").addEventListener("click", () => {
       chartMode = "candles";
       document.getElementById("modeCandlesBtn").classList.add("active");
@@ -1852,9 +1926,8 @@
 
     document.getElementById("symbolInput").addEventListener("input", (e) => {
       selectedSymbol = e.target.value.trim() || "Gold/USD";
-      const tf = document.getElementById("tfInput").value;
-      document.getElementById("activePairChip").textContent = `${selectedSymbol} • ${tf}`;
-      document.getElementById("kpiAutoPair").textContent = `${selectedSymbol} • ${tf}`;
+      document.getElementById("activePairChip").textContent = `${selectedSymbol} • ${currentTf}`;
+      document.getElementById("kpiAutoPair").textContent = `${selectedSymbol} • ${currentTf}`;
       document.getElementById("chartPairTitle").textContent = selectedSymbol;
       renderPairs();
     });
@@ -1902,7 +1975,7 @@
         } else if (view === "history") {
           [chart, pairs, main].forEach((el) => el.classList.add("hidden"));
         }
-        drawChart();
+        resizeChartCanvas();
         renderDrawer();
       });
     });
@@ -1955,7 +2028,7 @@
         document.getElementById("kpiFloating").textContent = `Floating P/L: $${Number(acc.floatingPnl || 0).toFixed(2)}`;
         document.getElementById("kpiRisk").textContent = `${Number(risk.maxRiskPercentPerTrade || 1).toFixed(1)}% / ${Number(risk.maxDailyLossPercent || 3).toFixed(1)}%`;
         document.getElementById("kpiAuto").textContent = autoEnabled ? "ACTIVE" : "OFF";
-        document.getElementById("kpiAutoPair").textContent = `${selectedSymbol} • ${document.getElementById("tfInput").value}`;
+        document.getElementById("kpiAutoPair").textContent = `${selectedSymbol} • ${currentTf}`;
 
         if (risk.maxRiskPercentPerTrade !== undefined) document.getElementById("riskPctInput").value = Number(risk.maxRiskPercentPerTrade);
         if (risk.maxDailyLossPercent !== undefined) document.getElementById("dailyLossInput").value = Number(risk.maxDailyLossPercent);
@@ -2053,7 +2126,10 @@
     document.getElementById("qtBuyBtn").addEventListener("click", () => sendOrder("BUY"));
     document.getElementById("qtSellBtn").addEventListener("click", () => sendOrder("SELL"));
 
+    window.addEventListener("resize", resizeChartCanvas);
+
     selectInstrument("Gold/USD");
+    resizeChartCanvas();
     loadStatus();
     loadHistory();
     setInterval(stepLiveMarket, 1000);

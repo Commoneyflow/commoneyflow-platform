@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>COMMONEYFLOW — Global Trading & Execution Terminal</title>
+  <title>COMMONEYFLOW — Smart Money Chart & Execution Terminal</title>
   <style>
     :root {
       --bg-dark: #050811;
@@ -51,7 +51,7 @@
       background: linear-gradient(125deg, #091326 0%, #10254a 55%, #0a2d4d 100%);
       border: 1px solid rgba(250, 204, 21, 0.48);
       border-radius: 16px;
-      padding: 15px 18px;
+      padding: 14px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -61,7 +61,7 @@
     }
 
     .brand-title {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 900;
       letter-spacing: 0.04em;
       color: var(--yellow);
@@ -199,7 +199,7 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .section-title {
@@ -229,6 +229,72 @@
       font-weight: 800;
     }
 
+    /* Quick Trade Bar (SELL / Lots / BUY) */
+    .quick-trade-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+      background: #060b16;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .qt-sell {
+      background: linear-gradient(135deg, #b91c1c 0%, var(--red) 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .qt-buy {
+      background: linear-gradient(135deg, #15803d 0%, var(--bright-green) 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .qt-lot-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 8px;
+    }
+
+    .lot-step-btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      width: 28px;
+      height: 28px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .lot-readout {
+      min-width: 72px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--yellow);
+    }
+
     /* Market Chart Graph */
     .chart-toolbar {
       display: flex;
@@ -236,7 +302,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .chart-meta {
@@ -275,7 +341,7 @@
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 6px 11px;
+      padding: 6px 10px;
       font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
@@ -302,14 +368,87 @@
 
     canvas#marketChart {
       width: 100%;
-      height: 330px;
+      height: 360px;
       display: block;
       touch-action: pan-y;
-      cursor: grab;
+      cursor: crosshair;
     }
 
-    canvas#marketChart:active {
-      cursor: grabbing;
+    /* Drawing Tools & Analysis Drawer */
+    .draw-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(82px, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .draw-btn {
+      background: #070c18;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .draw-btn.active {
+      border-color: var(--gold);
+      background: rgba(250, 204, 21, 0.14);
+      color: var(--yellow);
+    }
+
+    .draw-btn.danger {
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
+    .drawer-box {
+      margin-top: 10px;
+      background: #070c18;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .drawer-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .drawer-tab {
+      background: var(--bg-dark);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .drawer-tab.active {
+      background: var(--gold);
+      color: #050811;
+      border-color: var(--yellow);
+    }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .stat-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
     }
 
     /* Pairs Browser */
@@ -557,10 +696,10 @@
     <header class="topbar">
       <div>
         <div class="brand-title">&#9889; COMMONEYFLOW</div>
-        <div class="brand-sub">Global Markets, Candlestick Movement Chart, Risk Guard &amp; MT4/MT5 Bridge</div>
+        <div class="brand-sub">Smart Money Chart, Liquidity Zones, Risk Guard &amp; MT4/MT5 Bridge</div>
       </div>
       <div class="header-badges">
-        <div id="activePairChip" class="pair-chip">Active Pair: Gold/USD</div>
+        <div id="activePairChip" class="pair-chip">Gold/USD • 1H</div>
         <div id="mt5StatusChip" class="status-chip">
           <span class="dot"></span>
           <span id="mt5StatusText">MT5: DEMO / Ready</span>
@@ -608,19 +747,55 @@
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <h2 class="section-title">Market Movement Chart</h2>
           <span id="liveTickBadge" class="live-pill">LIVE TICKS</span>
+          <span id="smcOverlayBadge" class="badge-info">SMC ZONES: ON</span>
         </div>
-        <span id="chartBadge" class="badge-info">Gold/USD • 1H</span>
+        <div class="chart-mode-btns">
+          <select id="quickTfSelect" aria-label="Chart Timeframe" style="width:auto;padding:5px 9px;font-size:12px;font-weight:800;">
+            <option value="1m">1m</option>
+            <option value="5m">5m</option>
+            <option value="15m">15m</option>
+            <option value="30m">30m</option>
+            <option value="1H" selected>1H</option>
+            <option value="4H">4H</option>
+            <option value="1D">1D</option>
+            <option value="1W">1W</option>
+          </select>
+          <button type="button" id="toggleQuickTradeBtn" class="mini-btn active">Quick Trade</button>
+        </div>
+      </div>
+
+      <!-- Quick Execution Bar (SELL / Lot / BUY) -->
+      <div id="quickTradeBar" class="quick-trade-bar">
+        <button type="button" id="qtSellBtn" class="qt-sell">
+          <div id="qtSellPrice">3703.00</div>
+          <div style="font-size:10px;opacity:0.9;">SELL</div>
+        </button>
+
+        <div class="qt-lot-box">
+          <button type="button" id="lotMinusBtn" class="lot-step-btn">-</button>
+          <div class="lot-readout">
+            <div id="qtLotVal">0.01</div>
+            <div style="font-size:9.5px;color:var(--muted);">Lots</div>
+          </div>
+          <button type="button" id="lotPlusBtn" class="lot-step-btn">+</button>
+        </div>
+
+        <button type="button" id="qtBuyBtn" class="qt-buy">
+          <div id="qtBuyPrice">3703.85</div>
+          <div style="font-size:10px;opacity:0.9;">BUY</div>
+        </button>
       </div>
 
       <div class="chart-toolbar">
         <div class="chart-meta">
           <span id="chartPairTitle">Gold/USD</span>
-          <span id="chartLivePrice" class="chart-price">3715.53</span>
-          <span id="chartChange" class="up">+1.39%</span>
+          <span id="chartLivePrice" class="chart-price">3703.83</span>
+          <span id="chartChange" class="up">+1.07%</span>
         </div>
         <div class="chart-mode-btns">
           <button type="button" id="modeCandlesBtn" class="mini-btn active">Candles</button>
           <button type="button" id="modeLineBtn" class="mini-btn">Line</button>
+          <button type="button" id="toggleSmcBtn" class="mini-btn active">SMC</button>
           <button type="button" id="toggleStreamBtn" class="mini-btn active">Stream: ON</button>
         </div>
       </div>
@@ -635,7 +810,28 @@
       </div>
 
       <div class="chart-wrap">
-        <canvas id="marketChart" width="960" height="330"></canvas>
+        <canvas id="marketChart" width="960" height="360"></canvas>
+      </div>
+
+      <!-- Drawing Tools -->
+      <div class="draw-strip" role="group" aria-label="Drawing Tools">
+        <button type="button" class="draw-btn active" data-tool="none">Cursor / Pan</button>
+        <button type="button" class="draw-btn" data-tool="trendline">Trendline</button>
+        <button type="button" class="draw-btn" data-tool="horizontal">Horizontal</button>
+        <button type="button" class="draw-btn" data-tool="vertical">Vertical</button>
+        <button type="button" class="draw-btn" data-tool="zone">OB / FVG Zone</button>
+        <button type="button" id="undoDrawBtn" class="draw-btn">Undo</button>
+        <button type="button" id="clearDrawBtn" class="draw-btn danger">Clear</button>
+      </div>
+
+      <!-- Analysis / Structure Drawer -->
+      <div class="drawer-box">
+        <div class="drawer-tabs">
+          <button type="button" class="drawer-tab active" data-dtab="structure">SMC Structure</button>
+          <button type="button" class="drawer-tab" data-dtab="annotations">Annotations</button>
+          <button type="button" class="drawer-tab" data-dtab="sr">S/R Levels</button>
+        </div>
+        <div id="drawerContent" class="drawer-grid"></div>
       </div>
     </section>
 
@@ -680,9 +876,14 @@
           <div>
             <label for="tfInput">Timeframe</label>
             <select id="tfInput">
-              <option value="M15">M15</option>
+              <option value="1m">1m</option>
+              <option value="5m">5m</option>
+              <option value="15m">15m</option>
+              <option value="30m">30m</option>
               <option value="1H" selected>1H</option>
               <option value="4H">4H</option>
+              <option value="1D">1D</option>
+              <option value="1W">1W</option>
             </select>
           </div>
         </div>
@@ -771,7 +972,7 @@
 
   <script>
     const MARKET_INSTRUMENTS = [
-      { symbol: "Gold/USD", cat: "Commodities", price: "3715.53", chg: "+1.39%", up: true },
+      { symbol: "Gold/USD", cat: "Commodities", price: "3703.83", chg: "+1.07%", up: true },
       { symbol: "Silver/USD", cat: "Commodities", price: "31.42", chg: "+0.82%", up: true },
       { symbol: "WTI Crude Oil", cat: "Commodities", price: "70.18", chg: "-0.45%", up: false },
       { symbol: "BTC/USD", cat: "Crypto", price: "45619.20", chg: "+2.15%", up: true },
@@ -867,21 +1068,28 @@
       { symbol: "Step Index 500", cat: "Synthetics", price: "17840.2", chg: "+0.21%", up: true }
     ];
 
-    const VISIBLE_CANDLES = 24;
+    const VISIBLE_CANDLES = 26;
     let activeCat = "All";
     let searchTerm = "";
     let favOnly = false;
     let favorites = new Set(["Gold/USD", "BTC/USD", "EUR/USD", "Volatility 75 (1s) Index", "Boom 1000 Index", "Crash 1000 Index"]);
     let selectedSymbol = "Gold/USD";
     let chartMode = "candles";
+    let showSmc = true;
+    let showQuickTrade = true;
+    let lotSize = 0.01;
     let streamActive = true;
     let autoPanActive = false;
-    let panDir = -1; // -1 = scroll back left, +1 = scroll forward right
-    let panOffset = 0; // candles shifted back from the newest candle
+    let panDir = -1;
+    let panOffset = 0;
     let tickCounter = 0;
     let currentCandles = [];
     let latestAnalysis = null;
     let autoEnabled = false;
+    let activeTool = "none";
+    let activeDrawerTab = "structure";
+    let drawings = [];
+    let pendingPoint = null;
     let dragStartX = null;
     let dragStartOffset = 0;
 
@@ -906,29 +1114,50 @@
       return num.toFixed(dec);
     }
 
+    function tfScale(tf) {
+      const map = {
+        "1m": 0.0007,
+        "5m": 0.0011,
+        "15m": 0.0017,
+        "30m": 0.0022,
+        "1H": 0.0028,
+        "4H": 0.0044,
+        "1D": 0.0068,
+        "1W": 0.0105
+      };
+      return map[tf] || 0.0028;
+    }
+
     function generateSampleCandles(basePriceStr, tf = "1H") {
       const base = Math.max(0.01, Number(String(basePriceStr).replace(/,/g, "")) || 100);
       const dec = getDecimals(base);
-      const mult = tf === "M15" ? 0.0018 : tf === "4H" ? 0.0046 : 0.0028;
-      const step = Math.max(0.0001, Number((base * mult).toFixed(dec)));
+      const step = Math.max(0.0001, Number((base * tfScale(tf)).toFixed(dec)));
       const dirs = [
-        -1.3, -0.9, 0.8, 1.5, 1.2, -0.8, 1.4, -0.6, 1.1, 0.7,
-        -1.2, -0.7, 0.9, 1.7, 1.1, -0.5, 1.3, -0.8, 0.6, 1.4,
-        -0.6, 1.0, 0.7, -0.4, 1.2, 0.8, -0.5, 1.1, -0.3, 0.9,
-        0.5, -0.4, 0.8, 0.6, -0.3, 0.7, 0.4, -0.2, 0.6, 0.5
+        1.5, 1.1, -0.8, 1.4, -1.6, -1.2, 0.7, -1.5, -0.9, 1.2,
+        -1.3, 0.8, 1.6, 1.0, -0.7, 1.3, -0.6, 1.1, -1.4, -0.8,
+        0.9, 1.5, -0.5, 1.2, -0.7, 0.8, 1.3, -0.6, 0.9, -0.4,
+        1.1, 0.6, -0.5, 0.8, 0.4, -0.3, 0.7, 0.5, -0.2, 0.4
       ];
-      let cur = base - step * 4.0;
+      let cur = base - step * 3.0;
       const out = [];
       for (let i = 0; i < dirs.length; i++) {
         const open = Number(cur.toFixed(dec));
         const delta = step * dirs[i];
         const close = Number((open + delta).toFixed(dec));
-        const high = Number((Math.max(open, close) + step * 0.55).toFixed(dec));
-        const low = Number((Math.min(open, close) - step * 0.55).toFixed(dec));
+        const high = Number((Math.max(open, close) + step * 0.65).toFixed(dec));
+        const low = Number((Math.min(open, close) - step * 0.65).toFixed(dec));
         out.push({ open, high, low, close });
         cur = close;
       }
       return out;
+    }
+
+    function updateQuickTradePrices(priceVal) {
+      const num = Math.max(0.00001, Number(priceVal) || 0);
+      const spread = Math.max(0.00005, num * 0.00012);
+      document.getElementById("qtSellPrice").textContent = formatPrice(num - spread * 0.4);
+      document.getElementById("qtBuyPrice").textContent = formatPrice(num + spread * 0.6);
+      document.getElementById("qtLotVal").textContent = lotSize.toFixed(2);
     }
 
     function getMaxPanOffset() {
@@ -938,11 +1167,7 @@
     function updatePanBadge() {
       const el = document.getElementById("panPosLabel");
       if (!el) return;
-      if (panOffset <= 0) {
-        el.textContent = "Latest View";
-      } else {
-        el.textContent = `-${panOffset} candles`;
-      }
+      el.textContent = panOffset <= 0 ? "Latest View" : `-${panOffset} candles`;
     }
 
     function panChartCandles(deltaCandles) {
@@ -950,6 +1175,88 @@
       panOffset = Math.max(0, Math.min(maxOff, panOffset + deltaCandles));
       updatePanBadge();
       drawChart();
+      renderDrawer();
+    }
+
+    function computeSmcZones(data) {
+      if (data.length < 6) return { zones: [], sweep: null, choch: null, ote: null, srLevels: [] };
+      let maxH = -Infinity;
+      let minL = Infinity;
+      let maxHIdx = 0;
+      let minLIdx = 0;
+      data.forEach((c, i) => {
+        if (c.high > maxH) { maxH = c.high; maxHIdx = i; }
+        if (c.low < minL) { minL = c.low; minLIdx = i; }
+      });
+
+      const supplyCandle = data[maxHIdx];
+      const demandCandle = data[minLIdx];
+      const supplyTop = supplyCandle.high;
+      const supplyBot = Math.max(supplyCandle.open, supplyCandle.close);
+      const demandBot = demandCandle.low;
+      const demandTop = Math.min(demandCandle.open, demandCandle.close);
+
+      const fvgIdx = Math.min(data.length - 3, Math.max(1, maxHIdx + 1));
+      const fvgTop = Math.min(supplyBot, data[fvgIdx].low);
+      const fvgBot = Math.min(fvgTop, data[Math.min(data.length - 1, fvgIdx + 2)].high);
+
+      const recentStart = Math.max(0, data.length - 7);
+      const recentSlice = data.slice(recentStart);
+      let swIdx = recentStart;
+      let swVal = -Infinity;
+      recentSlice.forEach((c, idx) => {
+        if (c.high > swVal) { swVal = c.high; swIdx = recentStart + idx; }
+      });
+
+      const chochPrice = (recentSlice[0].high + recentSlice[0].low) * 0.5;
+      const oteTop = chochPrice + (swVal - chochPrice) * 0.38;
+      const oteBot = chochPrice - (swVal - chochPrice) * 0.22;
+
+      const mid = (maxH + minL) * 0.5;
+      const srLevels = [
+        { price: maxH * 0.996, label: "S/R • 3 touches" },
+        { price: mid, label: "S/R • 2 touches" },
+        { price: minL * 1.004, label: "S/R • 3 touches" }
+      ];
+
+      return {
+        zones: [
+          { type: "supply", label: "Supply OB", startIdx: maxHIdx, top: supplyTop, bot: supplyBot, fill: "rgba(239, 68, 68, 0.16)", stroke: "rgba(239, 68, 68, 0.7)", textColor: "#fca5a5" },
+          { type: "fvg", label: "Bearish FVG", startIdx: fvgIdx, top: fvgTop, bot: fvgBot, fill: "rgba(250, 204, 21, 0.13)", stroke: "rgba(250, 204, 21, 0.55)", textColor: "#fde047" },
+          { type: "demand", label: "Demand OB", startIdx: minLIdx, top: demandTop, bot: demandBot, fill: "rgba(34, 197, 94, 0.16)", stroke: "rgba(34, 197, 94, 0.7)", textColor: "#86efac" }
+        ],
+        sweep: { idx: swIdx, price: swVal },
+        choch: { idx: Math.max(0, swIdx - 2), price: chochPrice },
+        ote: { startIdx: Math.max(0, swIdx - 2), endIdx: data.length - 1, top: oteTop, bot: oteBot },
+        srLevels
+      };
+    }
+
+    function renderDrawer() {
+      const box = document.getElementById("drawerContent");
+      if (!box) return;
+      const smc = computeSmcZones(currentCandles);
+      const lineCount = drawings.filter((d) => d.kind === "trendline" || d.kind === "horizontal").length;
+      const zoneCount = drawings.filter((d) => d.kind === "zone").length + (showSmc ? smc.zones.length : 0);
+      const markerCount = (showSmc ? 3 : 0) + drawings.filter((d) => d.kind === "vertical").length;
+
+      if (activeDrawerTab === "annotations") {
+        box.innerHTML = `
+          <div class="stat-tile"><strong>Lines:</strong> ${lineCount}</div>
+          <div class="stat-tile"><strong>Zones:</strong> ${zoneCount}</div>
+          <div class="stat-tile"><strong>Markers:</strong> ${markerCount}</div>
+        `;
+      } else if (activeDrawerTab === "sr") {
+        box.innerHTML = smc.srLevels
+          .map((lv) => `<div class="stat-tile"><strong>${esc(lv.label)}</strong><div style="color:var(--yellow);margin-top:3px;">${formatPrice(lv.price)}</div></div>`)
+          .join("");
+      } else {
+        box.innerHTML = `
+          <div class="stat-tile"><strong>CHoCH / OTE</strong><div style="color:#7dd3fc;margin-top:3px;">${smc.choch ? formatPrice(smc.choch.price) : "-"}</div></div>
+          <div class="stat-tile"><strong>Liquidity Sweep</strong><div style="color:#fde047;margin-top:3px;">${smc.sweep ? formatPrice(smc.sweep.price) : "-"}</div></div>
+          <div class="stat-tile"><strong>Active Zones</strong><div style="color:#86efac;margin-top:3px;">Supply • FVG • Demand</div></div>
+        `;
+      }
     }
 
     function drawChart() {
@@ -963,7 +1270,7 @@
       ctx.fillStyle = "#04070e";
       ctx.fillRect(0, 0, w, h);
 
-      const allData = currentCandles.length ? currentCandles : generateSampleCandles("3715.53");
+      const allData = currentCandles.length ? currentCandles : generateSampleCandles("3703.83");
       const maxOff = Math.max(0, allData.length - VISIBLE_CANDLES);
       if (panOffset > maxOff) panOffset = maxOff;
 
@@ -981,26 +1288,28 @@
         minVal = 99;
         maxVal = 101;
       }
-      const padRange = (maxVal - minVal) * 0.12;
+      const padRange = (maxVal - minVal) * 0.14;
       minVal -= padRange;
       maxVal += padRange;
 
       const leftPad = 14;
       const rightPad = 84;
-      const topPad = 16;
+      const topPad = 18;
       const bottomPad = 24;
       const plotW = w - leftPad - rightPad;
       const plotH = h - topPad - bottomPad;
 
+      const xFor = (localIdx) => leftPad + (localIdx + 0.5) * (plotW / Math.max(1, data.length));
       const yFor = (val) => topPad + ((maxVal - val) / (maxVal - minVal)) * plotH;
 
+      // Grid & price scale
       ctx.strokeStyle = "#111b30";
       ctx.lineWidth = 1;
       ctx.fillStyle = "#94a3b8";
       ctx.font = "11px sans-serif";
       ctx.textAlign = "left";
 
-      const steps = 5;
+      const steps = 6;
       for (let i = 0; i <= steps; i++) {
         const ratio = i / steps;
         const priceVal = maxVal - ratio * (maxVal - minVal);
@@ -1013,6 +1322,88 @@
         ctx.fillText(formatPrice(priceVal), leftPad + plotW + 8, y + 4);
       }
 
+      const smc = computeSmcZones(data);
+
+      // Draw SMC Supply / FVG / Demand / OTE / Sweep / CHoCH
+      if (showSmc) {
+        smc.zones.forEach((z) => {
+          const x1 = xFor(z.startIdx);
+          const x2 = leftPad + plotW - 6;
+          const yTop = yFor(Math.max(z.top, z.bot));
+          const yBot = yFor(Math.min(z.top, z.bot));
+          const boxH = Math.max(10, yBot - yTop);
+          const boxW = Math.max(24, x2 - x1);
+
+          ctx.fillStyle = z.fill;
+          ctx.fillRect(x1, yTop, boxW, boxH);
+          ctx.strokeStyle = z.stroke;
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(x1, yTop, boxW, boxH);
+
+          ctx.fillStyle = z.textColor;
+          ctx.font = "bold 10.5px sans-serif";
+          ctx.fillText(z.label, x1 + 6, Math.max(topPad + 11, yTop - 4));
+        });
+
+        if (smc.ote) {
+          const ox1 = xFor(smc.ote.startIdx);
+          const ox2 = xFor(smc.ote.endIdx);
+          const oyTop = yFor(Math.max(smc.ote.top, smc.ote.bot));
+          const oyBot = yFor(Math.min(smc.ote.top, smc.ote.bot));
+          ctx.fillStyle = "rgba(56, 189, 248, 0.14)";
+          ctx.fillRect(ox1, oyTop, Math.max(18, ox2 - ox1), Math.max(10, oyBot - oyTop));
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.65)";
+          ctx.strokeRect(ox1, oyTop, Math.max(18, ox2 - ox1), Math.max(10, oyBot - oyTop));
+          ctx.fillStyle = "#7dd3fc";
+          ctx.font = "bold 10.5px sans-serif";
+          ctx.fillText("OTE", ox1 + 4, oyTop + 12);
+        }
+
+        if (smc.choch) {
+          const cy = yFor(smc.choch.price);
+          const cx = xFor(smc.choch.idx);
+          ctx.strokeStyle = "rgba(248, 250, 252, 0.55)";
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(leftPad + plotW - 10, cy);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "bold 10.5px sans-serif";
+          ctx.fillText("CHoCH", cx + 2, cy - 4);
+        }
+
+        if (smc.sweep) {
+          const sx = xFor(smc.sweep.idx);
+          const sy = yFor(smc.sweep.price);
+          ctx.fillStyle = "#f97316";
+          ctx.beginPath();
+          ctx.arc(sx, sy, 4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#fdba74";
+          ctx.font = "bold 10.5px sans-serif";
+          ctx.fillText("Sweep", sx - 14, sy - 8);
+        }
+
+        if (panOffset > 0) {
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+          ctx.setLineDash([5, 5]);
+          smc.srLevels.forEach((lv) => {
+            const ly = yFor(lv.price);
+            ctx.beginPath();
+            ctx.moveTo(leftPad, ly);
+            ctx.lineTo(leftPad + plotW, ly);
+            ctx.stroke();
+            ctx.fillStyle = "#cbd5e1";
+            ctx.font = "10px sans-serif";
+            ctx.fillText(lv.label, leftPad + 6, ly - 3);
+          });
+          ctx.setLineDash([]);
+        }
+      }
+
+      // Candles or Line
       const n = data.length;
       const slotW = plotW / Math.max(1, n);
 
@@ -1021,16 +1412,16 @@
         ctx.lineWidth = 2.5;
         ctx.beginPath();
         data.forEach((c, idx) => {
-          const x = leftPad + idx * slotW + slotW / 2;
+          const x = xFor(idx);
           const y = yFor(c.close);
           if (idx === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         });
         ctx.stroke();
       } else {
-        const candleW = Math.max(6, Math.min(24, slotW * 0.6));
+        const candleW = Math.max(6, Math.min(22, slotW * 0.58));
         data.forEach((c, idx) => {
-          const xCenter = leftPad + idx * slotW + slotW / 2;
+          const xCenter = xFor(idx);
           const isBull = c.close >= c.open;
           const color = isBull ? "#22c55e" : "#ef4444";
 
@@ -1050,10 +1441,47 @@
         });
       }
 
+      // User drawings
+      drawings.forEach((d) => {
+        ctx.strokeStyle = "#facc15";
+        ctx.fillStyle = "rgba(250, 204, 21, 0.14)";
+        ctx.lineWidth = 1.8;
+        if (d.kind === "horizontal") {
+          const y = yFor(d.p1.price);
+          ctx.beginPath();
+          ctx.moveTo(leftPad, y);
+          ctx.lineTo(leftPad + plotW, y);
+          ctx.stroke();
+        } else if (d.kind === "vertical") {
+          const x = leftPad + d.p1.rx * plotW;
+          ctx.beginPath();
+          ctx.moveTo(x, topPad);
+          ctx.lineTo(x, topPad + plotH);
+          ctx.stroke();
+        } else if (d.kind === "trendline" && d.p2) {
+          const x1 = leftPad + d.p1.rx * plotW;
+          const y1 = yFor(d.p1.price);
+          const x2 = leftPad + d.p2.rx * plotW;
+          const y2 = yFor(d.p2.price);
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        } else if (d.kind === "zone" && d.p2) {
+          const x1 = leftPad + Math.min(d.p1.rx, d.p2.rx) * plotW;
+          const x2 = leftPad + Math.max(d.p1.rx, d.p2.rx) * plotW;
+          const y1 = yFor(Math.max(d.p1.price, d.p2.price));
+          const y2 = yFor(Math.min(d.p1.price, d.p2.price));
+          ctx.fillRect(x1, y1, Math.max(12, x2 - x1), Math.max(10, y2 - y1));
+          ctx.strokeRect(x1, y1, Math.max(12, x2 - x1), Math.max(10, y2 - y1));
+        }
+      });
+
+      // Current price line
       const last = data[data.length - 1];
       if (last) {
         const lastY = yFor(last.close);
-        ctx.strokeStyle = "#facc15";
+        ctx.strokeStyle = "#ef4444";
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
         ctx.moveTo(leftPad, lastY);
@@ -1061,28 +1489,41 @@
         ctx.stroke();
         ctx.setLineDash([]);
 
-        ctx.fillStyle = "#facc15";
+        ctx.fillStyle = "#ef4444";
         ctx.fillRect(leftPad + plotW + 2, lastY - 10, rightPad - 4, 20);
-        ctx.fillStyle = "#050811";
+        ctx.fillStyle = "#ffffff";
         ctx.font = "bold 11px sans-serif";
         ctx.fillText(formatPrice(last.close), leftPad + plotW + 6, lastY + 4);
       }
     }
 
-    function selectInstrument(sym) {
-      selectedSymbol = sym;
+    function syncTimeframe(tf) {
+      document.getElementById("quickTfSelect").value = tf;
+      document.getElementById("tfInput").value = tf;
+      document.getElementById("activePairChip").textContent = `${selectedSymbol} • ${tf}`;
+      document.getElementById("kpiAutoPair").textContent = `${selectedSymbol} • ${tf}`;
       panOffset = 0;
       updatePanBadge();
+      const found = MARKET_INSTRUMENTS.find((x) => x.symbol === selectedSymbol);
+      currentCandles = generateSampleCandles(found ? found.price : "3703.83", tf);
+      document.getElementById("candlesInput").value = JSON.stringify(currentCandles.slice(-16));
+      drawChart();
+      renderDrawer();
+    }
+
+    function selectInstrument(sym) {
+      selectedSymbol = sym;
       const tf = document.getElementById("tfInput").value;
       const found = MARKET_INSTRUMENTS.find((x) => x.symbol === sym);
       const priceStr = found ? found.price : "100.00";
       const chgStr = found ? found.chg : "+0.00%";
       const isUp = found ? found.up : true;
 
+      panOffset = 0;
+      updatePanBadge();
       document.getElementById("symbolInput").value = sym;
-      document.getElementById("activePairChip").textContent = `Active Pair: ${sym}`;
+      document.getElementById("activePairChip").textContent = `${sym} • ${tf}`;
       document.getElementById("kpiAutoPair").textContent = `${sym} • ${tf}`;
-      document.getElementById("chartBadge").textContent = `${sym} • ${tf}`;
       document.getElementById("chartPairTitle").textContent = sym;
       document.getElementById("chartLivePrice").textContent = priceStr;
 
@@ -1090,10 +1531,12 @@
       chgEl.textContent = chgStr;
       chgEl.className = isUp ? "up" : "dn";
 
+      updateQuickTradePrices(priceStr);
       currentCandles = generateSampleCandles(priceStr, tf);
       document.getElementById("candlesInput").value = JSON.stringify(currentCandles.slice(-16));
       renderPairs();
       drawChart();
+      renderDrawer();
     }
 
     function renderPairs() {
@@ -1182,7 +1625,7 @@
         const curNum = Math.max(0.0001, Number(String(item.price).replace(/,/g, "")) || 100);
         const dec = getDecimals(curNum);
         const wave = Math.sin(tickCounter * 0.65 + idx * 0.7) * 0.65 + Math.cos(tickCounter * 0.35 + idx) * 0.35;
-        const pctStep = 0.0007 * wave;
+        const pctStep = 0.0006 * wave;
         const nextNum = Math.max(0.00001, curNum * (1 + pctStep));
         item.price = nextNum.toFixed(dec);
 
@@ -1200,11 +1643,12 @@
         const chgEl = document.getElementById("chartChange");
         chgEl.textContent = activeItem.chg;
         chgEl.className = activeItem.up ? "up" : "dn";
+        updateQuickTradePrices(liveNum);
 
         if (currentCandles.length) {
           const lastIdx = currentCandles.length - 1;
           const lastC = { ...currentCandles[lastIdx] };
-          if (tickCounter % 6 === 0) {
+          if (tickCounter % 7 === 0) {
             const newOpen = Number(lastC.close.toFixed(dec));
             currentCandles.push({
               open: newOpen,
@@ -1212,7 +1656,7 @@
               low: Number(Math.min(newOpen, liveNum).toFixed(dec)),
               close: Number(liveNum.toFixed(dec))
             });
-            if (currentCandles.length > 48) currentCandles.shift();
+            if (currentCandles.length > 52) currentCandles.shift();
           } else {
             lastC.close = Number(liveNum.toFixed(dec));
             lastC.high = Number(Math.max(lastC.high, liveNum).toFixed(dec));
@@ -1225,14 +1669,67 @@
 
       renderPairs();
       drawChart();
+      renderDrawer();
     }
 
-    // Touch / Mouse drag left-right on candlestick canvas
+    // Canvas pointer interaction (pan or draw)
     const chartCanvasEl = document.getElementById("marketChart");
+    function canvasPointToData(clientX, clientY) {
+      const rect = chartCanvasEl.getBoundingClientRect();
+      const sx = ((clientX - rect.left) / Math.max(1, rect.width)) * chartCanvasEl.width;
+      const sy = ((clientY - rect.top) / Math.max(1, rect.height)) * chartCanvasEl.height;
+
+      const leftPad = 14;
+      const rightPad = 84;
+      const topPad = 18;
+      const bottomPad = 24;
+      const plotW = chartCanvasEl.width - leftPad - rightPad;
+      const plotH = chartCanvasEl.height - topPad - bottomPad;
+
+      const allData = currentCandles.length ? currentCandles : generateSampleCandles("3703.83");
+      const endIdx = Math.max(1, allData.length - panOffset);
+      const startIdx = Math.max(0, endIdx - VISIBLE_CANDLES);
+      const data = allData.slice(startIdx, endIdx);
+
+      let minVal = Infinity;
+      let maxVal = -Infinity;
+      data.forEach((c) => {
+        if (c.low < minVal) minVal = c.low;
+        if (c.high > maxVal) maxVal = c.high;
+      });
+      const padRange = ((maxVal - minVal) || 1) * 0.14;
+      minVal -= padRange;
+      maxVal += padRange;
+
+      const rx = Math.max(0, Math.min(1, (sx - leftPad) / Math.max(1, plotW)));
+      const ry = Math.max(0, Math.min(1, (sy - topPad) / Math.max(1, plotH)));
+      const price = maxVal - ry * (maxVal - minVal);
+      return { rx, price };
+    }
+
     chartCanvasEl.addEventListener("pointerdown", (e) => {
-      dragStartX = e.clientX;
-      dragStartOffset = panOffset;
+      const pt = canvasPointToData(e.clientX, e.clientY);
+      if (activeTool === "none") {
+        dragStartX = e.clientX;
+        dragStartOffset = panOffset;
+        return;
+      }
+      if (activeTool === "horizontal" || activeTool === "vertical") {
+        drawings.push({ kind: activeTool, p1: pt });
+        drawChart();
+        renderDrawer();
+        return;
+      }
+      if (!pendingPoint) {
+        pendingPoint = pt;
+      } else {
+        drawings.push({ kind: activeTool, p1: pendingPoint, p2: pt });
+        pendingPoint = null;
+        drawChart();
+        renderDrawer();
+      }
     });
+
     window.addEventListener("pointermove", (e) => {
       if (dragStartX === null) return;
       const dx = e.clientX - dragStartX;
@@ -1241,9 +1738,67 @@
       panOffset = Math.max(0, Math.min(maxOff, dragStartOffset + candleShift));
       updatePanBadge();
       drawChart();
+      renderDrawer();
     });
+
     window.addEventListener("pointerup", () => {
       dragStartX = null;
+    });
+
+    document.querySelectorAll(".draw-btn[data-tool]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".draw-btn[data-tool]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTool = btn.getAttribute("data-tool");
+        pendingPoint = null;
+      });
+    });
+
+    document.getElementById("undoDrawBtn").addEventListener("click", () => {
+      pendingPoint = null;
+      drawings.pop();
+      drawChart();
+      renderDrawer();
+    });
+
+    document.getElementById("clearDrawBtn").addEventListener("click", () => {
+      pendingPoint = null;
+      drawings = [];
+      drawChart();
+      renderDrawer();
+    });
+
+    document.querySelectorAll(".drawer-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".drawer-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeDrawerTab = tab.getAttribute("data-dtab");
+        renderDrawer();
+      });
+    });
+
+    document.getElementById("toggleQuickTradeBtn").addEventListener("click", (e) => {
+      showQuickTrade = !showQuickTrade;
+      e.target.classList.toggle("active", showQuickTrade);
+      document.getElementById("quickTradeBar").classList.toggle("hidden", !showQuickTrade);
+    });
+
+    document.getElementById("lotMinusBtn").addEventListener("click", () => {
+      lotSize = Math.max(0.01, Number((lotSize - 0.01).toFixed(2)));
+      document.getElementById("qtLotVal").textContent = lotSize.toFixed(2);
+    });
+
+    document.getElementById("lotPlusBtn").addEventListener("click", () => {
+      lotSize = Math.min(10.0, Number((lotSize + 0.01).toFixed(2)));
+      document.getElementById("qtLotVal").textContent = lotSize.toFixed(2);
+    });
+
+    document.getElementById("toggleSmcBtn").addEventListener("click", (e) => {
+      showSmc = !showSmc;
+      e.target.classList.toggle("active", showSmc);
+      document.getElementById("smcOverlayBadge").textContent = showSmc ? "SMC ZONES: ON" : "SMC ZONES: OFF";
+      drawChart();
+      renderDrawer();
     });
 
     document.getElementById("panLeftBtn").addEventListener("click", () => panChartCandles(4));
@@ -1298,24 +1853,14 @@
     document.getElementById("symbolInput").addEventListener("input", (e) => {
       selectedSymbol = e.target.value.trim() || "Gold/USD";
       const tf = document.getElementById("tfInput").value;
-      document.getElementById("activePairChip").textContent = `Active Pair: ${selectedSymbol}`;
+      document.getElementById("activePairChip").textContent = `${selectedSymbol} • ${tf}`;
       document.getElementById("kpiAutoPair").textContent = `${selectedSymbol} • ${tf}`;
-      document.getElementById("chartBadge").textContent = `${selectedSymbol} • ${tf}`;
       document.getElementById("chartPairTitle").textContent = selectedSymbol;
       renderPairs();
     });
 
-    document.getElementById("tfInput").addEventListener("change", (e) => {
-      const tf = e.target.value;
-      panOffset = 0;
-      updatePanBadge();
-      document.getElementById("kpiAutoPair").textContent = `${selectedSymbol} • ${tf}`;
-      document.getElementById("chartBadge").textContent = `${selectedSymbol} • ${tf}`;
-      const found = MARKET_INSTRUMENTS.find((x) => x.symbol === selectedSymbol);
-      currentCandles = generateSampleCandles(found ? found.price : "100", tf);
-      document.getElementById("candlesInput").value = JSON.stringify(currentCandles.slice(-16));
-      drawChart();
-    });
+    document.getElementById("quickTfSelect").addEventListener("change", (e) => syncTimeframe(e.target.value));
+    document.getElementById("tfInput").addEventListener("change", (e) => syncTimeframe(e.target.value));
 
     document.getElementById("candlesInput").addEventListener("input", (e) => {
       try {
@@ -1325,6 +1870,7 @@
           panOffset = 0;
           updatePanBadge();
           drawChart();
+          renderDrawer();
         }
       } catch (_) {}
     });
@@ -1357,6 +1903,7 @@
           [chart, pairs, main].forEach((el) => el.classList.add("hidden"));
         }
         drawChart();
+        renderDrawer();
       });
     });
 
@@ -1488,8 +2035,8 @@
     });
 
     async function sendOrder(side) {
-      const symbol = document.getElementById("symbolInput").value.trim();
-      const lot = latestAnalysis ? latestAnalysis.suggestedLot : 0.01;
+      const symbol = document.getElementById("symbolInput").value.trim() || selectedSymbol;
+      const lot = lotSize || (latestAnalysis ? latestAnalysis.suggestedLot : 0.01);
       const stopLoss = latestAnalysis ? latestAnalysis.stopLoss : 0;
       const takeProfit = latestAnalysis ? latestAnalysis.takeProfit : 0;
       const r = await fetch("/api/commoneyflow/order", {
@@ -1498,11 +2045,13 @@
         body: JSON.stringify({ symbol, side, lot, stopLoss, takeProfit })
       });
       const d = await r.json();
-      alert(d.ok ? `${side} order queued for MT5.` : (d.error || "Order blocked by Risk Guard."));
+      alert(d.ok ? `${side} (${lot} lots) queued for MT5.` : (d.error || "Order blocked by Risk Guard."));
     }
 
     document.getElementById("buyBtn").addEventListener("click", () => sendOrder("BUY"));
     document.getElementById("sellBtn").addEventListener("click", () => sendOrder("SELL"));
+    document.getElementById("qtBuyBtn").addEventListener("click", () => sendOrder("BUY"));
+    document.getElementById("qtSellBtn").addEventListener("click", () => sendOrder("SELL"));
 
     selectInstrument("Gold/USD");
     loadStatus();

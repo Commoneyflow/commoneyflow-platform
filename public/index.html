@@ -703,7 +703,7 @@
         <div id="activePairChip" class="pair-chip">Gold/USD • 1H</div>
         <div id="mt5StatusChip" class="status-chip">
           <span class="dot"></span>
-          <span id="mt5StatusText">MT5: DEMO / Ready</span>
+          <span id="mt5StatusText">MT5: DEMO • Deriv.com Limited Ready</span>
         </div>
       </div>
     </header>
@@ -792,7 +792,7 @@
           <span id="chartPairTitle">Gold/USD</span>
           <span id="chartLivePrice" class="chart-price">3703.83</span>
           <span id="chartChange" class="up">+1.07%</span>
-          <span id="tfProfileLabel" class="badge-info">1H Swing Profile</span>
+          <span id="tfProfileLabel" class="badge-info">1H Major Swings</span>
         </div>
         <div class="chart-mode-btns">
           <button type="button" id="modeCandlesBtn" class="mini-btn active">Candles</button>
@@ -920,11 +920,21 @@
           <span class="badge-info">Capital Shield</span>
         </div>
 
+        <label for="mt5Broker">Broker</label>
+        <input id="mt5Broker" type="text" list="brokerSuggestions" value="Deriv.com Limited" placeholder="e.g. Deriv.com Limited" />
+        <datalist id="brokerSuggestions">
+          <option value="Deriv.com Limited"></option>
+          <option value="Exness Technologies Ltd"></option>
+          <option value="IC Markets"></option>
+          <option value="XM Global Limited"></option>
+          <option value="FBS Inc."></option>
+        </datalist>
+
         <label for="mt5Login">MT5 Login</label>
-        <input id="mt5Login" type="text" placeholder="e.g. 50123456" />
+        <input id="mt5Login" type="text" value="32518585" placeholder="e.g. 32518585" />
 
         <label for="mt5Server">MT5 Server</label>
-        <input id="mt5Server" type="text" placeholder="e.g. MetaQuotes-Demo" />
+        <input id="mt5Server" type="text" value="Deriv-Demo" placeholder="e.g. Deriv-Demo" />
 
         <div class="row-2">
           <div>
@@ -1150,7 +1160,6 @@
       const seed = symbolSeed(symbol);
       const step = Math.max(0.00005, Number((base * prof.stepPct).toFixed(dec)));
 
-      // Generate distinct wave per symbol + timeframe ending near current base price
       const rawDeltas = [];
       for (let i = 0; i < count; i++) {
         const w1 = Math.sin(i * (0.32 + seed * 0.45) + seed * 12);
@@ -1348,7 +1357,6 @@
       const xFor = (localIdx) => leftPad + (localIdx + 0.5) * (plotW / Math.max(1, data.length));
       const yFor = (val) => topPad + ((maxVal - val) / (maxVal - minVal)) * plotH;
 
-      // Grid & clear price labels on right axis
       ctx.strokeStyle = "#16233d";
       ctx.lineWidth = 1;
       ctx.fillStyle = "#e2e8f0";
@@ -1677,7 +1685,6 @@
         const refNum = Math.max(0.00001, item.refPrice);
         const dec = getDecimals(refNum);
 
-        // Mean-reverting realistic tick around reference price so prices stay realistic
         const pullToRef = ((refNum - curNum) / refNum) * 0.14;
         const wave = Math.sin(tickCounter * (0.55 + seed * 0.8) + seed * 10) * 0.65 +
                      Math.cos(tickCounter * (0.95 + seed * 0.5) - seed * 5) * 0.35;
@@ -2018,9 +2025,13 @@
         const auto = d.autoTrader || {};
         autoEnabled = Boolean(auto.enabled);
 
+        const brokerVal = acc.broker || document.getElementById("mt5Broker").value.trim();
+        if (acc.broker) document.getElementById("mt5Broker").value = acc.broker;
+        const brokerLabel = brokerVal ? ` • ${brokerVal}` : "";
+
         document.getElementById("mt5StatusText").textContent = acc.connected
-          ? `MT5: ${acc.mode} Connected`
-          : `MT5: ${acc.mode || "DEMO"} Ready`;
+          ? `MT5: ${acc.mode}${brokerLabel} Connected`
+          : `MT5: ${acc.mode || "DEMO"}${brokerLabel} Ready`;
 
         document.getElementById("kpiBalance").textContent = `$${Number(acc.balance || 0).toFixed(2)}`;
         document.getElementById("kpiMode").textContent = `Mode: ${acc.mode || "DEMO"}`;
@@ -2037,13 +2048,14 @@
     }
 
     document.getElementById("connectMt5Btn").addEventListener("click", async () => {
+      const broker = document.getElementById("mt5Broker").value.trim();
       const login = document.getElementById("mt5Login").value.trim();
       const server = document.getElementById("mt5Server").value.trim();
       const mode = document.getElementById("mt5Mode").value;
       const r = await fetch("/api/commoneyflow/mt5/connect", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ login, server, mode })
+        body: JSON.stringify({ broker, login, server, mode })
       });
       const d = await r.json();
       alert(d.ok ? "MT5 connected." : (d.error || "MT5 connection failed."));
